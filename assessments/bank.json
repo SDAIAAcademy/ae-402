@@ -1,0 +1,847 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "d1-sort-budget-cap",
+      "type": "single",
+      "prompt": "The sponsor says: run costs for the first year are capped at SAR 1.2 million, the approved budget line. How do you record it?",
+      "options": [
+        "As a driver, with a scenario that measures spend",
+        "As a constraint, with the sponsor as its owner",
+        "As a concern of the finance and cost lead",
+        "As an assumption to test with the pilot"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The cap is a decision already taken that bounds every option; nobody builds the system to spend it.",
+      "misconceptions": [
+        "Treats a limit as a goal: the system does not exist to spend SAR 1.2 million",
+        "",
+        "Mistakes a fixed decision for a worry: the cap is approved, not feared",
+        "Confuses an approved budget with a belief: nothing about it needs testing"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-hidden-constraint",
+      "type": "single",
+      "prompt": "Three interviews are done. Which note most deserves a second reading before any design is drawn?",
+      "options": [
+        "The sponsor's target for the permit cycle",
+        "The product owner's wish for a dark staff console",
+        "The data protection officer's remark that applicant files do not leave the Kingdom",
+        "The brief's sentence that the assistant must be fast and accurate"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A placement constraint said in passing rules out whole designs, so it is found before options are drawn.",
+      "misconceptions": [
+        "Thinks drivers rule designs out: a target shapes the options but forbids none",
+        "Gives weight to noise: no architecture decision depends on the console colour",
+        "",
+        "Confuses vague targets with constraints: they need numbers, not a second reading"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-measure-oversight",
+      "type": "single",
+      "prompt": "Which response measure turns the inspectors' concern (only an inspector approves) into a testable scenario?",
+      "options": [
+        "The prompt says that only inspectors approve",
+        "Answers never sound like an approval",
+        "At least 99% of all answers include a contact number",
+        "At least 99% of approval questions receive an offer of a person"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It names the slice, the metric, the statistic and the target, so a reviewer can compute it from logs.",
+      "misconceptions": [
+        "Mistakes a design choice for a measured response",
+        "States an intent with no metric or statistic",
+        "Measures the wrong population: approval questions are diluted among all answers",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-privacy-stat",
+      "type": "single",
+      "prompt": "In 400 pilot requests, one answer showed another applicant's deed. Which privacy measure should the scenario use?",
+      "options": [
+        "The number of such answers, with a target of zero",
+        "The mean leak rate, with a target below 1%",
+        "The p95 of leaks per day",
+        "The share of answers that cite a clause"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A single leak is an incident; a sum with a target of zero fails on it, a mean of 0.25% hides it.",
+      "misconceptions": [
+        "",
+        "Lets a rate hide a harm that counts one by one",
+        "Uses a latency statistic for an event count",
+        "Measures transparency, not privacy"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-flow-level",
+      "type": "single",
+      "prompt": "A summary job combines published zoning maps with the names and mobile numbers of engineering office contacts. Under the highest-level principle, what is the job's output?",
+      "options": [
+        "Public, because most of it is published",
+        "Restricted, because it holds personal data",
+        "Secret, because it combines two sources",
+        "Unclassified until the job runs"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A set that combines levels takes the highest; contact persons are personal data and Restricted in the case.",
+      "misconceptions": [
+        "Takes the level of the largest part instead of the highest",
+        "",
+        "Thinks combining raises the level by itself",
+        "Ignores that data is classified when it is created"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-budget-bound",
+      "type": "single",
+      "prompt": "The p95s of the hops of a request add up to 4,290 ms; the end-to-end p95 measured in the pilot is 4,866 ms. What explains the gap?",
+      "options": [
+        "The sum of p95s always overstates, so the measurement is wrong",
+        "Retries and queues add time that no single hop's percentile shows",
+        "The asynchronous log write was left out of the sum",
+        "p50s should have been added instead"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The sum of p95s bounds the hops; retries and queueing between hops add time the per-hop numbers miss.",
+      "misconceptions": [
+        "Trusts the bound over the measurement",
+        "",
+        "Adds a hop users never wait for",
+        "A sum of medians understates the tail even more"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d1-views-hosting",
+      "type": "single",
+      "prompt": "Why does the course write the hosting of every container on the container view?",
+      "options": [
+        "So the sponsor sees which vendor was chosen",
+        "Because Mermaid requires a hosting label",
+        "So a reviewer can check placement against the classified flows by reading the view",
+        "Because the context view cannot show external systems"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Hosting on the boxes lets placement be read and diffed with the view.",
+      "misconceptions": [
+        "Mistakes a vendor choice for the placement question",
+        "Confuses a course convention with a tool rule",
+        "",
+        "The context view does show external systems"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-pattern-letters",
+      "type": "single",
+      "prompt": "The inspections team wants its standard letters drafted in the house style from inspector notes; 9,000 approved letters exist. The building code changes monthly. What does fine-tuning give them, and what must still come from elsewhere?",
+      "options": [
+        "Both the style and the current code requirements",
+        "The style; the facts come from the inspector's notes",
+        "Nothing a prompt cannot give",
+        "The current code requirements; the style comes from a template"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fine-tuning shapes a stable form from many examples; facts that change come from the notes or retrieval.",
+      "misconceptions": [
+        "Thinks tuning keeps knowledge current: the next circular makes a tuned model wrong",
+        "",
+        "Ignores what 9,000 examples make possible; a prompt is a rival to test, not a certainty",
+        "Inverts the two: tuning is for form, retrieval for knowledge that changes"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-unanswered-cost",
+      "type": "single",
+      "prompt": "Option O3 has the lowest build and run cost but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
+      "options": [
+        "Its build cost is paid every year",
+        "Unanswered questions become calls the Ministry also pays for",
+        "Non-generative systems need more servers",
+        "Its token price is higher"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The cost model counts the calls created by unanswered questions; at 30% unanswered they dominate.",
+      "misconceptions": [
+        "Build is a first-year line only",
+        "",
+        "O3 runs on fixed infrastructure with no capacity units",
+        "O3 has no tokens at all"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-sensitivity",
+      "type": "single",
+      "prompt": "Doubling the token price moves O1's three-year total by 3%; the high volume forecast moves it by 58%. What belongs in the decision's review trigger?",
+      "options": [
+        "The token price only",
+        "A monthly request volume, then the price",
+        "The build cost",
+        "Nothing: O1 is cheapest"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The ranking depends most on volume, so the trigger watches volume first and price second.",
+      "misconceptions": [
+        "Watches the input with the least effect",
+        "",
+        "Build is spent and cannot reopen the decision",
+        "A cheapest option today can stop being cheapest; that is what triggers are for"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-flip-weight",
+      "type": "single",
+      "prompt": "With exit cost weighted 0.10, O1 scores 4.20 and O2 4.10; at 0.13, O2 leads. What should the options paper do?",
+      "options": [
+        "Report O1 as the winner and omit the flip",
+        "Raise the exit weight until the preferred option wins",
+        "Report the ranking and the flip weight, and record the fragility as a bad consequence",
+        "Drop weighted scoring from the paper"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Weights are opinions; a close ranking is reported with the weight that reverses it.",
+      "misconceptions": [
+        "Presents an opinion as a fact",
+        "Tunes weights to a conclusion",
+        "",
+        "Throws away a useful method instead of reporting its sensitivity"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-requirement",
+      "type": "single",
+      "prompt": "Which procurement requirement can a reviewer verify?",
+      "options": [
+        "The provider will support a smooth exit",
+        "The provider shall make reasonable efforts to export data",
+        "The provider shall export all indexed documents in JSON Lines within 10 working days of a request",
+        "The provider should prefer open formats"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It uses 'shall', names a format and a time a reviewer can test.",
+      "misconceptions": [
+        "Uses 'will' and no measurable term",
+        "Contains an escape phrase",
+        "",
+        "Uses 'should' and no testable term"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-facade-hold",
+      "type": "single",
+      "prompt": "The reports team moves routing from its rule list to the classifier one report category at a time, behind its intake endpoint. In week 3, roads reports (30% on the classifier) are correct in 0.895 of 200 graded answers against 0.900 for the rule list, and hand over 0.050 to a person against 0.045. The team advances a category when it is within 0.01 and hands over no more, and rolls back when it is more than 0.02 below. What happens to roads?",
+      "options": [
+        "Move roads to the classifier in full, since the gap is within 0.01",
+        "Flip roads back to the rule list",
+        "Switch off the rule list for roads",
+        "Keep roads at 30% and grade another week"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The quality gap passes but the hand-over share is higher, so neither rule to advance nor rule to roll back is met: hold and keep the way back open.",
+      "misconceptions": [
+        "Reads one of the two conditions: the classifier hands more reports to a person than the rule list",
+        "Treats a 0.005 gap as a failure: rolling back is for a gap above 0.02",
+        "Retires the legacy path while 70% of roads reports still use it and the rollback is still needed",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d2-adr-trigger",
+      "type": "single",
+      "prompt": "Which review trigger can fire?",
+      "options": [
+        "If the situation changes materially",
+        "When the team has time to revisit",
+        "If monthly requests exceed 600,000 in the gateway logs",
+        "When quality seems lower than expected"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It names a measurement, a threshold and where it is measured.",
+      "misconceptions": [
+        "No measurement",
+        "No measurement or date",
+        "",
+        "A feeling, not a threshold"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-phase",
+      "type": "single",
+      "prompt": "On a shared AI platform, eight of nine teams use or ask for chat and one team asks for speech. How should the platform serve speech?",
+      "options": [
+        "Give the speech team a paved road to a service it owns, behind the gateway",
+        "Build a shared speech service for all nine teams first",
+        "Refuse speech until more teams ask for it",
+        "Let the speech team call any external provider directly"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "One team's need is served by a golden path the team owns; shared services are for what most teams need.",
+      "misconceptions": [
+        "",
+        "Builds a shared service, with shared cost and an owner, for one team",
+        "Treats a team-owned capability as unsupported",
+        "Bypasses the gateway and its placement policy"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-admit",
+      "type": "single",
+      "prompt": "A candidate model tops a public leaderboard, has no evaluation on the Ministry's Arabic set, and its licence forbids production use. What does admission decide?",
+      "options": [
+        "Admit it for Public data only",
+        "Reject it on the licence, and ask for Arabic evidence if it is proposed again",
+        "Admit it on the leaderboard score and evaluate later",
+        "Admit it for a three-month trial in production"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Admission rests on the licence and the Ministry's own evaluations; a leaderboard is neither.",
+      "misconceptions": [
+        "Data level does not cure a licence that forbids production use",
+        "",
+        "Admits without the evidence the catalogue requires",
+        "A trial in production is still production use"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-label",
+      "type": "single",
+      "prompt": "A request from a Restricted team declares no classification and names an external model. What should the gateway's policy do?",
+      "options": [
+        "Pass it, since nothing says the data is Restricted",
+        "Pass it and log the full prompt for review",
+        "Ask the model whether the prompt holds personal data",
+        "Treat it as Restricted and refuse it"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An undeclared request takes the team's highest level: the policy fails closed.",
+      "misconceptions": [
+        "Fails open: a missing label is not a Public label",
+        "Creates a second copy of possibly Restricted data in the log",
+        "Sends the data to the model to decide whether it may be sent",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-audit",
+      "type": "single",
+      "prompt": "Why does the gateway's audit log store a hash of each prompt instead of the prompt?",
+      "options": [
+        "Hashes are shorter, so the log is cheaper",
+        "The log can prove what was sent without becoming a copy of the data",
+        "A hash lets the platform team read the prompt later",
+        "Regulators require hashing of all logs"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The log must not hold Restricted text; a hash still proves whether a given text was sent.",
+      "misconceptions": [
+        "Size is a side effect, not the reason",
+        "",
+        "A hash cannot be read back into the text",
+        "Invents a requirement; the reason is the data the log would hold"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-tenancy",
+      "type": "single",
+      "prompt": "Under one shared key and budget, a leaked key at one team cuts every team off paid models. Which change contains the leak to that team?",
+      "options": [
+        "A larger shared budget",
+        "A cap on each team's share of the Ministry-hosted model",
+        "A key and budget per team, with revocation of a key that spikes",
+        "A fallback to the Ministry-hosted model"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Per-team keys let one key be revoked without stopping the others; per-key budgets bound the spend.",
+      "misconceptions": [
+        "Only delays the outage",
+        "Contains capacity incidents, not spend",
+        "",
+        "Moves the load to a capacity every team shares, and the leaked key keeps working"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-reconcile",
+      "type": "single",
+      "prompt": "A showback priced with the platform's price card is 10.9% above the provider's September invoice after a price cut. What makes the showback reconcile every month?",
+      "options": [
+        "Allocate each invoice line to the usage it covers",
+        "Update the price card each quarter",
+        "Add the difference to an 'other' line",
+        "Ask the teams to tag every call"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Allocating the invoice reproduces what the Ministry pays, including credits and price changes.",
+      "misconceptions": [
+        "",
+        "Still drifts between updates and misses credits",
+        "Hides the gap instead of explaining it",
+        "Tags decide who pays, not how much"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-alloc-key",
+      "type": "single",
+      "prompt": "The data centre's fixed cost is shared by tokens and the contact team, whose speech model counts many tokens per call, gets 71% of it; by requests it would get 24%. What should the architect do?",
+      "options": [
+        "Use tokens, since it is the default",
+        "Use whichever share the contact team accepts",
+        "Split the difference at 47%",
+        "Choose the key that best tracks server time, measure it, and record the choice"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The allocation key is a decision with consequences; it is measured and recorded, not defaulted.",
+      "misconceptions": [
+        "A default is not a reason",
+        "Negotiation is not measurement",
+        "Averages two keys without a reason for either",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-golden-default",
+      "type": "single",
+      "prompt": "A platform's service template ships with its evaluation gate switched on. What does that default achieve that a recommendation in the template's README does not?",
+      "options": [
+        "Teams that take the easy way get the gate without deciding to",
+        "It makes the gate impossible to switch off",
+        "It removes the need for an evaluation set",
+        "It moves the evaluation to the gateway"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Most teams keep defaults; a recommendation is what gets skipped under a deadline.",
+      "misconceptions": [
+        "",
+        "A good default can still be switched off, visibly, with a reason",
+        "The gate needs the team's evaluation set to run",
+        "The gateway cannot see a service's evaluation"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-template-validator",
+      "type": "single",
+      "prompt": "A team generating a service from the platform's template answers Restricted for its data and an external model for its alias. What should the template do?",
+      "options": [
+        "Generate the service and leave the refusal to the gateway",
+        "Refuse at generation, naming the placement rule the answer breaks",
+        "Generate the service with the evaluation gate off",
+        "Generate the service and email the platform team"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A validator refuses the disallowed placement before any code or data exists.",
+      "misconceptions": [
+        "Lets a non-conforming service be built and deployed first",
+        "",
+        "Switches off an unrelated gate",
+        "Notifies without preventing anything"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-fallback",
+      "type": "single",
+      "prompt": "A design sends Restricted photos to a vision model hosted in the Kingdom, with an external model as its fallback. A placement check looks only at each flow's destination. What happens?",
+      "options": [
+        "The check fails the design, since the fallback is external",
+        "The check fails every design that has a fallback",
+        "The check passes the design, though Restricted photos reach an external model when the first one fails",
+        "The check cannot run on a design with a fallback"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A fallback is a second destination for the same data; a check must follow it to see it.",
+      "misconceptions": [
+        "Credits the check with reading fallbacks it ignores",
+        "Over-reaches: fallbacks within the rule are fine",
+        "",
+        "The check runs; it just checks too little"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-eval-order",
+      "type": "single",
+      "prompt": "A pipeline runs test, deploy, then a non-blocking evaluate stage with a 0.85 threshold on Arabic and English sets. Does it meet a standard that asks for an evaluation gate?",
+      "options": [
+        "Yes: it has an evaluate stage with a threshold",
+        "Yes, if the threshold is raised to 0.90",
+        "No: it needs a third language set",
+        "No: an evaluation after deployment that blocks nothing gates nothing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A gate must block, and before deployment; otherwise users already have the release it measures.",
+      "misconceptions": [
+        "Reads the stage's name, not its order or effect",
+        "The threshold is not the problem",
+        "Language coverage is not the problem here",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-drift-codify",
+      "type": "single",
+      "prompt": "A weekly comparison of Asas's declared settings with the running gateway finds the contracts team's rate limit at 90 calls a minute; the reviewed file says 60. The change was made by hand in a deadline week, under an emergency ticket the platform owner approved. What should the platform team do now?",
+      "options": [
+        "Write 90 into the declared file through a reviewed change, then apply it",
+        "Apply the declared file again, so the limit returns to 60",
+        "Leave it: the approved ticket is the record of the change",
+        "Raise every team's limit by hand so the platform stays consistent"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An approved hand change is brought into the code through review; then the declared file and the running gateway agree again and the checks read the truth.",
+      "misconceptions": [
+        "",
+        "Reverts an approved change and cuts the team back mid-deadline: revert is for changes nobody approved",
+        "Leaves the drift in place: the next apply of the declared file silently undoes the change",
+        "Answers drift with more hand changes, none reviewed and none in the file"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-sensitivity",
+      "type": "single",
+      "prompt": "In a review, the board notes: 'The vision call takes 3,800 ms of the 5,000 ms latency budget.' How should it be tagged?",
+      "options": [
+        "A sensitivity point: the latency scenario depends on that one parameter",
+        "Non-compliance: the budget is nearly spent",
+        "A trade-off point: latency against quality",
+        "A non-risk: the budget is met"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "One parameter decides whether a scenario is met; whether it becomes a risk depends on how much it moves.",
+      "misconceptions": [
+        "",
+        "No written standard is broken",
+        "Names no decision that moves two attributes in opposite directions",
+        "Misses how little room is left"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-utility-tree",
+      "type": "single",
+      "prompt": "A review has an hour. Which scenario should it examine first?",
+      "options": [
+        "Oversight: important, easy to meet",
+        "Arabic answer quality: important, hard to meet",
+        "Latency: of medium importance, hard to meet",
+        "Operability: of low importance, of medium difficulty"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A utility tree leads with scenarios high in both importance and difficulty.",
+      "misconceptions": [
+        "Important but easy: little for the review to find",
+        "",
+        "Hard, but less important than an important and hard scenario",
+        "Least important"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d4-deviation",
+      "type": "single",
+      "prompt": "A deviation lets a team send photos the on-device detector passes as clean to an external model. Which record is complete?",
+      "options": [
+        "Approved; owner named; conditions listed",
+        "Approved for as long as the team needs it, with conditions",
+        "Approved with conditions that carry numbers, the residual risk and who accepts it, an expiry date and reopen triggers",
+        "Refused, because any risk is too much"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A deviation is bounded: verifiable conditions, a stated residual, an owner of that risk and an end.",
+      "misconceptions": [
+        "Has no expiry or residual risk",
+        "Has no end: it becomes the standard",
+        "",
+        "Refusing has a cost too, and the record must state it"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    }
+  ]
+}
