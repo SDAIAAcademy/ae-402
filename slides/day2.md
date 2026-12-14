@@ -151,7 +151,7 @@ Lab 2.1 · 25 min
 
 Match six case needs to patterns, train a classifier on 2,400 citizen reports on a laptop processor and compare it with a recorded generative run on the same 600 test reports.
 
-[D2_1_patterns.ipynb](https://sdaiaacademy.github.io/ae-402/labs/D2_1_patterns.ipynb)
+[D2_1_patterns.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb)
 
 - [ ] Six patterns, six fit questions (4 min)
 - [ ] Match six needs to patterns (6 min)
@@ -253,7 +253,7 @@ Lab 2.2 · 25 min
 
 Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forecast, then move volume and token price one at a time.
 
-[D2_2_three_year_cost.ipynb](https://sdaiaacademy.github.io/ae-402/labs/D2_2_three_year_cost.ipynb)
+[D2_2_three_year_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
 
 - [ ] Read the forecast and the price ranges (3 min)
 - [ ] The cost model, year by year (9 min)
@@ -374,7 +374,7 @@ Lab 2.3 · 25 min
 
 Price each option's exit, fold it into the weighted score, find the weight that flips the ranking and write two requirements that keep the exit open.
 
-[D2_3_exit_cost.ipynb](https://sdaiaacademy.github.io/ae-402/labs/D2_3_exit_cost.ipynb)
+[D2_3_exit_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_3_exit_cost.ipynb)
 
 - [ ] Exit cost per option (6 min)
 - [ ] The weighted score, exit cost included (6 min)
@@ -476,7 +476,7 @@ Lab 2.4 · 25 min
 
 Record where Muyassir's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.
 
-[D2_4_decision_records.ipynb](https://sdaiaacademy.github.io/ae-402/labs/D2_4_decision_records.ipynb)
+[D2_4_decision_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb)
 
 - [ ] Read the template and run the lint (4 min)
 - [ ] Record one: where Muyassir's model runs (8 min)

@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day1.md
   - Describe the architect's loop and where an AI system adds steps to it
   - Separate drivers, constraints, concerns and assumptions in a brief
   - Name the stakeholder who owns each concern
-  - [Lab 1.1: Drivers, constraints and stakeholders (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D1_1_drivers.ipynb)
+  - [Lab 1.1: Drivers, constraints and stakeholders (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
 - **Session 2: Quality attributes with numbers**
   - Write a scenario with its six parts and a measurable response
   - Express answer quality, privacy and human oversight as targets
   - Test a scenario against measurements
-  - [Lab 1.2: Five measurable scenarios (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D1_2_scenarios.ipynb)
+  - [Lab 1.2: Five measurable scenarios (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_2_scenarios.ipynb)
 - **Session 3: Regulation as a design constraint**
   - Classify a data flow by the highest level it carries
   - Derive placement constraints from classification and transfer rules
   - Find the flows a design must change
-  - [Lab 1.3: Classified flows and placement (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D1_3_data_flows.ipynb)
+  - [Lab 1.3: Classified flows and placement (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
 - **Session 4: Views as code**
   - Generate context and container views from a model as code
   - Show hosting and classification on the views
   - Budget one request's latency and cost against the scenarios
-  - [Lab 1.4: Views as code and a request budget (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D1_4_views_budget.ipynb)
+  - [Lab 1.4: Views as code and a request budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
 
 ### Day 2: Options and decisions
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day2.md
   - Match a need to a pattern with fit questions
   - Test a non-generative baseline on the same data as a generative one
   - Explain when a classical model serves a need better
-  - [Lab 2.1: Patterns and a non-generative baseline (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D2_1_patterns.ipynb)
+  - [Lab 2.1: Patterns and a non-generative baseline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb)
 - **Session 2: Total cost over three years**
   - Build a three-year cost model with build, run, people, capacity and unanswered work
   - Compare options per answered question
   - Test the ranking's sensitivity to volume and token price
-  - [Lab 2.2: Three options over three years (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D2_2_three_year_cost.ipynb)
+  - [Lab 2.2: Three options over three years (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
 - **Session 3: Lock-in and exit**
   - Price the exit of an option from its lock-in factors
   - Find the weight at which a weighted ranking flips
   - Write procurement requirements a reviewer can verify
-  - [Lab 2.3: Exit cost, weights and two requirements (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D2_3_exit_cost.ipynb)
+  - [Lab 2.3: Exit cost, weights and two requirements (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_3_exit_cost.ipynb)
 - **Session 4: Decision records**
   - Write a decision record with drivers, options and consequences both ways
   - Set a review trigger someone can test
   - Challenge a peer's record for what a lint cannot see
-  - [Lab 2.4: Two decision records and a challenge (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D2_4_decision_records.ipynb)
+  - [Lab 2.4: Two decision records and a challenge (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb)
 
 ### Day 3: The shared platform
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day3.md
   - Build a demand matrix from usage logs and a team survey
   - Phase platform capabilities by shared demand
   - Spot in the logs what the platform should already prevent
-  - [Lab 3.1: A demand matrix from six months of usage (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D3_1_demand_matrix.ipynb)
+  - [Lab 3.1: A demand matrix from six months of usage (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb)
 - **Session 2: Catalogue, admission and the gateway**
   - Admit models on licence, evaluation and data-term evidence
   - Write catalogue entries with the highest level each model may receive
   - Make a gateway refuse Restricted data to an external model
-  - [Lab 3.2: Model admission and a gateway that refuses (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D3_2_admission_gateway.ipynb)
+  - [Lab 3.2: Model admission and a gateway that refuses (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb)
 - **Session 3: Tenancy and shared capacity**
   - Compare a shared and a per-team tenancy model under incidents
   - Cap a team's share of shared capacity
   - Contain leaked keys and runaway spend with keys and budgets per team
-  - [Lab 3.3: Three incidents, two tenancy models (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D3_3_tenancy.ipynb)
+  - [Lab 3.3: Three incidents, two tenancy models (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
 - **Session 4: Who pays for which tokens**
   - Allocate invoices to teams by usage, credits and fixed costs included
   - Reconcile a showback with each invoice within 2%
   - Name spend that no tag or owner explains
-  - [Lab 3.4: A showback that reconciles (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D3_4_showback.ipynb)
+  - [Lab 3.4: A showback that reconciles (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_showback.ipynb)
 
 ### Day 4: Reference designs and reviews
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day4.md
   - Turn a team's service into a template other teams generate from
   - Put evaluation, classification checks and tracing on by default
   - Make switching a gate off visible to the platform
-  - [Lab 4.1: A golden path from the permits team's service (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D4_1_golden_path.ipynb)
+  - [Lab 4.1: A golden path from the permits team's service (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
 - **Session 2: Fitness functions**
   - Describe a design as data a program can read
   - Write a check for a blocking evaluation gate before deployment
   - Write a placement check that follows fallbacks
-  - [Lab 4.2: Two fitness checks over designs as data (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D4_2_fitness_checks.ipynb)
+  - [Lab 4.2: Two fitness checks over designs as data (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb)
 - **Session 3: Structured architecture review**
   - Prioritise scenarios in a utility tree
   - Tell risks, sensitivity points, trade-off points and non-compliance apart
   - Write a review report with a verdict a team can act on
-  - [Lab 4.3: A structured review of Kashif's design (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D4_3_review.ipynb)
+  - [Lab 4.3: A structured review of Kashif's design (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
 - **Session 4: Deviations and sponsors**
   - Put numbers on what a deviation breaks and what refusing it costs
   - Decide a deviation with verifiable conditions, an expiry and reopen triggers
   - Explain a trade-off on one page for a sponsor
-  - [Lab 4.4: A deviation request, decided and explained on one page (25 min)](https://sdaiaacademy.github.io/ae-402/labs/D4_4_deviation.ipynb)
+  - [Lab 4.4: A deviation request, decided and explained on one page (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_4_deviation.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -212,4 +212,4 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 SDAIA Academy · AI Engineering Track · AI Solution Architecture and Platform Design
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit a1433a1
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 568669e
