@@ -7,12 +7,12 @@
 #
 # Day 4 · Session 1 (Golden paths) · 25 min.
 #
-# The permits team wrote a retrieval service for the permits assistant. It works, and everything another team would change
-# is hard-coded in it; its evaluation is a script someone may run. The head of the platform team wants it as the platform's
-# golden path: a Copier template any team can generate a service from, with the evaluation gate, the
-# classification check and tracing **on by default**, and a way to switch the evaluation off that everyone can
-# see. You write the template's questions and their guard rails, generate the inspections assistant's service from it, and run
-# its gates as the pipeline would.
+# The permits team of a national ministry of municipal services (the case organisation) wrote a retrieval service
+# for the permits assistant. It works, and everything another team would change is hard-coded in it; its evaluation
+# is a script someone may run. The head of the platform team wants it as the platform's golden path: a Copier
+# template any team can generate a service from, with the evaluation gate, the classification check and tracing **on
+# by default**, and a way to switch the evaluation off that everyone can see. You write the template's questions and
+# their guard rails, generate the inspections assistant's service from it, and run its gates as the pipeline would.
 #
 # **Reference state.** `data/services/permits_rag/` (the permits team's service), `data/services/golden_path/`
 # (the service and gates already rewritten to read `service.json`) and `data/services/inspections_kb/`

@@ -7,10 +7,11 @@
 #
 # Day 4 · Session 4 (Deviations and sponsors) · 25 min.
 #
-# The lead of the inspections team asks the board to let the inspections assistant send inspection photos to an
-# external vision model for twelve months. It breaks placement rule P-01, and refusing it has a cost too. You
-# put numbers on both, decide (refuse, approve as asked, or approve with conditions and an expiry), and write
-# the one page the sponsor will read. Then you choose your capstone service.
+# The lead of the inspections team at a national ministry of municipal services (the case organisation) asks the
+# board to let the inspections assistant send inspection photos to an external vision model for twelve months. It
+# breaks placement rule P-01, and refusing it has a cost too. You put numbers on both, decide (refuse, approve as
+# asked, or approve with conditions and an expiry), and write the one page the sponsor will read. Then you choose
+# your capstone service.
 #
 # **Reference state.** `data/deviation/request.md`, `data/deviation/facts.json`,
 # `data/deviation/photo_sample.csv` (400 labelled photos and what the on-device detector flagged, synthetic)

@@ -7,10 +7,10 @@
 #
 # Day 1 · Session 3 (Regulation as a design constraint) · 25 min.
 #
-# Classification is an input to the architecture, not a form filled after it. You complete the ministry's
-# data inventory, give each of the permits assistant's fourteen data flows the level of the most sensitive item it
-# carries, derive where each flow may be processed under the ministry's placement rule, and find the flows
-# that break it.
+# Classification is an input to the architecture, not a form filled after it. You complete the data inventory of a
+# national ministry of municipal services (the case organisation), give each of the permits assistant's fourteen
+# data flows the level of the most sensitive item it carries, derive where each flow may be processed under the
+# ministry's placement rule, and find the flows that break it.
 #
 # **Reference state.** `data/case/data_inventory.csv` (24 items, three without a level) and
 # `data/case/permits_assistant_flows.csv` (14 flows). Nothing from earlier labs.

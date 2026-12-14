@@ -7,10 +7,11 @@
 #
 # Day 4 · Session 3 (Structured architecture review) · 25 min.
 #
-# The inspections team asks the architecture board to approve the inspections assistant, its inspection-report assistant. You run
-# a short review in the manner of ATAM: prioritise the quality scenarios in a utility tree, tag the board's
-# twelve observations as risks, non-risks, sensitivity points, trade-off points or non-compliance, group the
-# risks into themes tied to the scenarios they threaten, and write the review report with a verdict.
+# The inspections team of a national ministry of municipal services (the case organisation) asks the architecture
+# board to approve the inspections assistant, which drafts its inspection reports. You run a short review in the
+# manner of ATAM: prioritise the quality scenarios in a utility tree, tag the board's twelve observations as risks,
+# non-risks, sensitivity points, trade-off points or non-compliance, group the risks into themes tied to the
+# scenarios they threaten, and write the review report with a verdict.
 #
 # **Reference state.** `data/designs/inspections.json` (the inspections assistant's design), `data/review/scenarios.csv` (eight
 # scenarios with importance and difficulty), `data/review/notes.csv` (the board's observations) and

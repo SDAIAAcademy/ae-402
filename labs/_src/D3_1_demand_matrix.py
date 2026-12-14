@@ -7,10 +7,10 @@
 #
 # Day 3 · Session 1 (The platform is a product) · 25 min.
 #
-# The platform has nine teams as its users. Before the platform team builds anything more, you find out what they use
-# and what they ask for: a demand matrix of teams against capabilities from six months of gateway logs and the
-# teams' survey, a phasing of the platform's capabilities, and one thing in the logs the platform should
-# already have stopped.
+# The shared AI platform of a national ministry of municipal services (the case organisation) has nine teams as its
+# users. Before the platform team builds anything more, you find out what they use and what they ask for: a demand
+# matrix of teams against capabilities from six months of gateway logs and the teams' survey, a phasing of the
+# platform's capabilities, and one thing in the logs the platform should already have stopped.
 #
 # **Reference state.** `data/platform/usage.csv` (one row per day, key, model and capability, May to October
 # 2026, synthetic), `data/platform/teams.csv` (nine teams, their highest classification level and their survey

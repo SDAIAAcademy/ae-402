@@ -7,9 +7,10 @@
 #
 # Day 2 · Session 4 (Decision records) · 25 min.
 #
-# You record two of the permits assistant's decisions in the course's template (MADR with a review trigger), check them with
-# a lint, then challenge a peer's record the way the room will: is every consequence there, the bad ones
-# included, and would anyone know when to reopen it?
+# You record two decisions on the permits assistant of a national ministry of municipal services (the case
+# organisation) in the course's template (MADR with a review trigger), check them with a lint, then challenge a
+# peer's record the way the room will: is every consequence there, the bad ones included, and would anyone know when
+# to reopen it?
 #
 # **Reference state.** `data/decisions/template.md`, a peer's record `data/decisions/0007-peer-cache-answers.md`,
 # and the numbers of Days 1 and 2 quoted below. Nothing from earlier labs is loaded.

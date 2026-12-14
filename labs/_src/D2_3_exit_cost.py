@@ -7,9 +7,10 @@
 #
 # Day 2 · Session 3 (Lock-in and exit) · 25 min.
 #
-# Lock-in is the cost of leaving, paid later. You price the exit of each option from its lock-in factors, fold
-# the exit cost into the weighted score of the options paper, find the weight at which the ranking flips, and
-# write two procurement requirements that keep O1's exit open.
+# Lock-in is the cost of leaving, paid later. For a national ministry of municipal services (the case organisation),
+# you price the exit of each option from its lock-in factors, fold the exit cost into the weighted score of the
+# options paper, find the weight at which the ranking flips, and write two procurement requirements that keep O1's
+# exit open.
 #
 # **Reference state.** `data/options/exit_factors.csv` (nine factors with person-months and fees) and
 # `data/options/criteria.json` (weights and scores of the three options, the exit score left for you). Nothing

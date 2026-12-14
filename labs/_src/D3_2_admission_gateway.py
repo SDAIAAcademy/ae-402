@@ -7,10 +7,11 @@
 #
 # Day 3 · Session 2 (Catalogue, admission and the gateway) · 25 min.
 #
-# Six models are proposed for the platform catalogue. You admit them on evidence (licence, the ministry's own
-# Arabic and English evaluations, data terms), write each admitted model's catalogue entry with the highest
-# level of data it may receive, then give the supplied gateway the policy it lacks: Restricted data never
-# reaches an external model, whatever the request is labelled.
+# Six models are proposed for the platform catalogue of a national ministry of municipal services (the case
+# organisation). You admit them on evidence (licence, the ministry's own Arabic and English evaluations, data
+# terms), write each admitted model's catalogue entry with the highest level of data it may receive, then give the
+# supplied gateway the policy it lacks: Restricted data never reaches an external model, whatever the request is
+# labelled.
 #
 # **Reference state.** `data/platform/model_candidates.json`, `data/platform/teams.csv`,
 # `data/platform/gateway_tests.json` (nine test requests with the status each must get) and `gateway.py`,

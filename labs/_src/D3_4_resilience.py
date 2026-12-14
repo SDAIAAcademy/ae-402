@@ -7,11 +7,12 @@
 #
 # Day 3 · Session 4 (Resilience across sites and zones) · 25 min.
 #
-# The permits assistant's own containers and stores run at the ministry's main data centre; its answer model runs in one zone of
-# a cloud region in the Kingdom. The sponsor's new scenario R1 asks for 99.95% of the year's minutes and no
-# interruption longer than 30 minutes. You compute what the textbook formulas promise, replay a year of outages
-# against five topologies, check each data store's recovery targets, remove what the placement rule forbids, and
-# record the choice with the drill that keeps it true.
+# The permits assistant's own containers and stores run at the main data centre of a national ministry of municipal
+# services (the case organisation); its answer model runs in one zone of a cloud region in the Kingdom. The
+# sponsor's new scenario R1 asks for 99.95% of the year's minutes and no interruption longer than 30 minutes. You
+# compute what the textbook formulas promise, replay a year of outages against five topologies, check each data
+# store's recovery targets, remove what the placement rule forbids, and record the choice with the drill that keeps
+# it true.
 #
 # **Reference state.** `data/resilience/`: sites, a designed year of outages, five topologies with monthly prices,
 # three data stores and scenario R1, all synthetic. Nothing from earlier labs.

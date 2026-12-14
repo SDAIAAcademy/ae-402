@@ -7,11 +7,11 @@
 #
 # Day 3 · Session 3 (Tenancy and shared capacity) · 25 min.
 #
-# In the pilot, all nine teams shared one gateway key, one budget and the ministry-hosted model's capacity. You
-# replay one working hour three times, with a leaked key, a noisy neighbour and a runaway agent, first under
-# the pilot's shared model, then under a tenancy model you design: a key per team, a cap on each team's share of
-# the ministry-hosted model, a budget per key and revocation of a key that spikes. The measure is what happens
-# to the teams that did nothing wrong.
+# In the pilot, all nine teams of a national ministry of municipal services (the case organisation) shared one
+# gateway key, one budget and the ministry-hosted model's capacity. You replay one working hour three times, with a
+# leaked key, a noisy neighbour and a runaway agent, first under the pilot's shared model, then under a tenancy
+# model you design: a key per team, a cap on each team's share of the ministry-hosted model, a budget per key and
+# revocation of a key that spikes. The measure is what happens to the teams that did nothing wrong.
 #
 # **Reference state.** `tenancy.py`: a deterministic minute-by-minute replay of nine teams' demand, with
 # the three incidents. No data from earlier labs.

@@ -7,10 +7,10 @@
 #
 # Day 2 · Session 1 (Patterns and when each fits) · 25 min.
 #
-# Six needs from the ministry's teams, six patterns. You match them with fit questions instead of habit, then
-# test the one match that surprises people: routing citizen reports to departments. You train a small classical
-# classifier on 2,400 labelled reports on a laptop processor and compare it, on the same 600 test reports, with
-# a recorded run of a generative model asked the same question.
+# Six needs from the teams of a national ministry of municipal services (the case organisation), six patterns. You
+# match them with fit questions instead of habit, then test the one match that surprises people: routing citizen
+# reports to departments. You train a small classical classifier on 2,400 labelled reports on a laptop processor and
+# compare it, on the same 600 test reports, with a recorded run of a generative model asked the same question.
 #
 # **Reference state.** `data/options/needs.csv`, `data/options/citizen_reports.csv` (3,000 synthetic reports,
 # Arabic and English, six categories, 3% labelling noise) and `data/options/recorded_generative_run.csv`

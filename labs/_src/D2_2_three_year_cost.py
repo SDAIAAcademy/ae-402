@@ -7,12 +7,13 @@
 #
 # Day 2 · Session 2 (Three-year cost of ownership) · 25 min.
 #
-# Three ways to build the permits assistant: O1, a generative assistant on a model hosted in the Kingdom and paid per token;
-# O2, the same on an open-weight model the ministry hosts; O3, a non-generative guided search with a document
-# checklist. You write one cost model with every line the ministry pays, the people who run each option and the
-# cost to leave it included, run it on the three-year forecast, then move volume, staffing and token price one at
-# a time and see which assumption the ranking really depends on. The running cost of self-hosting against paying
-# per token is AE-312's subject; here it is one line of seven.
+# Three ways to build the permits assistant of a national ministry of municipal services (the case organisation):
+# O1, a generative assistant on a model hosted in the Kingdom and paid per token; O2, the same on an open-weight
+# model the ministry hosts; O3, a non-generative guided search with a document checklist. You write one cost model
+# with every line the ministry pays, the people who run each option and the cost to leave it included, run it on the
+# three-year forecast, then move volume, staffing and token price one at a time and see which assumption the ranking
+# really depends on. The running cost of self-hosting against paying per token is AE-312's subject; here it is one
+# line of seven.
 #
 # **Reference state.** `data/options/forecast.csv` (36 months, low, base and high) and
 # `data/options/prices.json` (the case's price ranges: **synthetic, not vendor prices**; `exit_sar` is the cost to
