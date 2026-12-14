@@ -161,56 +161,64 @@
 
 <section class="slide" id="cost-lines" data-lo="LO3" data-label="Cost lines">
   <div class="kicker">Total cost of ownership</div>
-  <h2>Five lines make a three-year cost, and the last one is often forgotten</h2>
+  <h2>Six lines make a three-year cost; the token bill is one of them</h2>
   <table class="t small">
     <tr><th>Line</th><th>What it holds</th><th>Moves with</th></tr>
     <tr><td>Build</td><td>first year only</td><td>scope</td></tr>
-    <tr><td>Run and people</td><td>platform fees, the team that operates it</td><td>time</td></tr>
-    <tr><td>Tokens</td><td>requests × tokens × price</td><td>volume and price</td></tr>
-    <tr><td>Capacity units</td><td>servers sized for the peak month</td><td>peak volume, in steps</td></tr>
-    <tr class="hl"><td>Unanswered work</td><td>questions not answered become calls</td><td>volume and coverage</td></tr>
+    <tr><td>Run</td><td>platform fees, support contracts</td><td>time</td></tr>
+    <tr class="hl"><td>People</td><td>the team that operates and changes it</td><td>the option's skills, and the market</td></tr>
+    <tr><td>Usage</td><td>tokens, or servers sized for the peak month</td><td>volume and price</td></tr>
+    <tr><td>Unanswered work</td><td>questions not answered become calls</td><td>volume and coverage</td></tr>
+    <tr class="hl"><td>Exit</td><td>the cost to leave at the end of the period</td><td>lock-in, priced in session 3</td></tr>
   </table>
-  <aside class="notes"><p>The last line is where non-generative options look cheaper than they are: the Ministry pays the contact centre too. The call cost (SAR 9 a call, with half of the unanswered questions turning into calls) is the case's assumption; in a real paper, the contact-centre lead owns that number.</p></aside>
+  <aside class="notes"><p>The lab keeps tokens and capacity units as two lines and adds run and people separately, so seven lines in all. The running cost of self-hosting against paying per token is AE-312's subject; an architect adds the lines AE-312 does not price: the team each option needs, the work it pushes elsewhere and the cost to leave. The call cost (SAR 9 a call, with half of the unanswered questions turning into calls) is the case's assumption; in a real paper, the contact-centre lead owns that number.</p></aside>
 </section>
 
 <section class="slide" id="base-result" data-lo="LO3" data-label="Base forecast">
-  <div class="kicker">Measured in Lab 2.2</div>
-  <h2>At the base forecast, O1 costs least over three years</h2>
-  <table class="t">
-    <tr><th>Option</th><th class="num">Three years, SAR</th><th class="num">Per answered question</th><th class="num">Year-1 run, SAR</th></tr>
-    <tr class="hl"><td>O1 hosted in the Kingdom</td><td class="num">6.25 million</td><td class="num">1.08</td><td class="num">1.40 million</td></tr>
-    <tr><td>O2 Ministry-hosted</td><td class="num">7.59 million</td><td class="num">1.31</td><td class="num">1.71 million</td></tr>
-    <tr><td>O3 non-generative</td><td class="num">11.92 million</td><td class="num">2.71</td><td class="num">2.27 million</td></tr>
+  <div class="kicker">Measured in Lab 2.2, SAR million over three years</div>
+  <h2>O1's team costs twelve times its tokens, and leaving it costs more than all its tokens</h2>
+  <table class="t small">
+    <tr><th>Line</th><th class="num">O1 hosted in the Kingdom</th><th class="num">O2 Ministry-hosted</th><th class="num">O3 non-generative</th></tr>
+    <tr><td>Build and run</td><td class="num">1.26</td><td class="num">1.58</td><td class="num">1.55</td></tr>
+    <tr class="hl"><td>People</td><td class="num">2.52</td><td class="num">3.15</td><td class="num">1.89</td></tr>
+    <tr><td>Usage</td><td class="num">0.21</td><td class="num">0.60</td><td class="num">0</td></tr>
+    <tr><td>Unanswered work</td><td class="num">2.26</td><td class="num">2.26</td><td class="num">8.48</td></tr>
+    <tr class="hl"><td>Exit</td><td class="num">0.54</td><td class="num">0.32</td><td class="num">0.36</td></tr>
+    <tr><td><b>Total</b></td><td class="num"><b>6.79</b></td><td class="num">7.91</td><td class="num">12.28</td></tr>
   </table>
-  <p class="small mt">Year-1 run includes the calls from unanswered questions. Without them, O1 runs at about SAR 1.0 million, under the SAR 1.2 million cap.</p>
-  <aside class="notes"><p>Copied from the solution run. The cap question (S04) is a good moment to ask which lines the sponsor's budget covers. The answer belongs in the options paper, not in the architect's head.</p></aside>
+  <p class="small mt">Per answered question: SAR 1.18, 1.37 and 2.79. O1's first-year run without the calls is about SAR 1.0 million, under the SAR 1.2 million cap.</p>
+  <aside class="notes"><p>Copied from the solution run. Usage is 3% of O1's total and people 37%. O3 is the cheapest to build, run and staff, and the dearest in total, because 30% of questions become work for the contact centre. The exit figures come from Lab 2.3's exit factors; the slide shows them here so the total is the total. The cap question (S04) is a good moment to ask which lines the sponsor's budget covers.</p></aside>
 </section>
 
 <section class="slide" id="tornado" data-lo="LO3" data-label="Sensitivity">
   <div class="kicker">Sensitivity, one assumption at a time</div>
-  <h2>Volume moves O1's total by half; token price by 3%</h2>
+  <h2>Staffing moves O1's total six times more than the token price</h2>
   <div class="bars">
-    <div class="row"><span>Volume high</span><div class="bar c-coral" style="--w:100%"></div><span class="val">+58%</span></div>
-    <div class="row"><span>Volume low</span><div class="bar c-teal" style="--w:35%"></div><span class="val">-20%</span></div>
+    <div class="row"><span>Volume high</span><div class="bar c-coral" style="--w:100%"></div><span class="val">+54%</span></div>
+    <div class="row"><span>People ×1.5</span><div class="bar c-purple" style="--w:35%"></div><span class="val">+19%</span></div>
+    <div class="row"><span>Volume low</span><div class="bar c-teal" style="--w:35%"></div><span class="val">-19%</span></div>
     <div class="row"><span>Token price ×2</span><div class="bar c-amber" style="--w:6%"></div><span class="val">+3%</span></div>
     <div class="row"><span>Token price ×0.5</span><div class="bar c-cyan" style="--w:4%"></div><span class="val">-2%</span></div>
   </div>
-  <p class="caption">O1's three-year total against its base of SAR 6.25 million (Lab 2.2, step 4).</p>
-  <aside class="notes"><p>Base 6,251,418; high volume 9,906,174; low volume 4,984,171; double price 6,461,933; half price 6,146,161. The lesson: debate the forecast and the coverage, not the token price, at this volume. With long agent loops, tokens per request would grow and the picture changes; that is why the model is code, not a slide.</p></aside>
+  <p class="caption">O1's three-year total against its base of SAR 6.79 million (Lab 2.2, step 4).</p>
+  <aside class="notes"><p>Base 6,791,418; high volume 10,446,174; people at 1.5 times 8,051,418; low volume 5,524,171; double price 7,001,933; half price 6,686,161. People at 1.5 times stands for contractors or market salaries for skills the Ministry does not have; O2 needs the most of them. The lesson: debate the forecast, the coverage and the team, not the token price, at this volume.</p></aside>
 </section>
 
 <section class="slide" id="crossover" data-lo="LO3" data-label="Crossover">
-  <div class="kicker">When would O2 win?</div>
-  <h2>The Ministry-hosted model wins only at high volume and double prices</h2>
+  <div class="kicker">When would O2 win? At double the token price</div>
+  <h2>On the usage bill alone, self-hosting wins at 250,000 requests a month; on the full cost, at 810,000</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">900,000</div><div class="lbl">requests a month, steady, at double the token price: O2 matches O1</div></div>
+    <div class="stack">
+      <div class="stat center"><div class="big">250,000</div><div class="lbl">tokens against servers: the running-cost comparison of AE-312</div></div>
+      <div class="stat center"><div class="big">810,000</div><div class="lbl">build, people, usage, unanswered work and exit</div></div>
+    </div>
     <ul class="bullets small">
       <li>At the base price there is no crossover below three million a month.</li>
-      <li>The high forecast reaches 900,000 only in its last month.</li>
-      <li>So the decision has a trigger: volume, then price.</li>
+      <li>The high forecast passes 810,000 only in its last months.</li>
+      <li>The trigger watches volume first, then price.</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the stretch of Lab 2.2. This is the number that goes into the review trigger of decision record 1: reopen if monthly requests exceed 600,000 or the input price rises above SAR 12 per million, before the crossover is reached.</p></aside>
+  <aside class="notes"><p>From the stretch of Lab 2.2. The gap between the two numbers is the architect's part of the decision: O2 costs a bigger build, half a person more every year and a server bought in steps. Decision record 1 reopens at 600,000 requests a month or an input price above SAR 12 per million, before the crossover is reached.</p></aside>
 </section>
 
 <section class="slide" id="ranges-not-points" data-lo="LO3" data-label="Ranges">
@@ -224,21 +232,21 @@
     </ul>
     <div class="callout warn small"><b>What goes wrong.</b> An options paper that costs the favourite option in detail and the others on a napkin. Reviewers spot it from the number of lines.</div>
   </div>
-  <aside class="notes"><p>Hosting cost per request at different volumes and serving optimisation are AE-401's subject; here the architect needs the shape of the curve, not the engine settings.</p></aside>
+  <aside class="notes"><p>The cost per request of each hosting at different volumes is AE-312's subject, and serving optimisation AE-401's; here the architect needs the shape of the curve and the lines those courses leave out, not the engine settings.</p></aside>
 </section>
 
 <section class="slide" id="check-tco" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>What should the options paper argue about?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">In Lab 2.2, doubling the token price moves O1's three-year total by 3%, the high forecast by 58%, and O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?</p>
+    <p class="lead">In Lab 2.2, doubling the token price moves O1's three-year total by 3%, staffing at 1.5 times by 19% and the high forecast by 54%; O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?</p>
     <div class="opts">
       <div class="opt" data-why="Debates the input with the least effect: the token price barely moves the ranking at this volume">Negotiating the token price</div>
       <div class="opt" data-why="Ignores that build is a small share of three years and similar across options">Cutting the build cost of O1</div>
       <div class="opt" data-why="Treats O3 as cheapest because it is cheapest to run: its unanswered calls dominate">Choosing O3 because it is cheapest to run</div>
-      <div class="opt" data-ok>The volume forecast and how many questions each option answers</div>
+      <div class="opt" data-ok>The volume forecast, how many questions each option answers, and the team each needs</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The ranking depends on volume and coverage; the sensitivity table shows it, so the meeting argues about those.</div>
+    <div class="callout tip why"><b>Why.</b> The ranking depends on volume, coverage and staffing; the sensitivity table shows it, so the meeting argues about those.</div>
   </div>
   <aside class="notes"><p>Answer: D.</p></aside>
 </section>
@@ -414,7 +422,7 @@
   <h2>Record one names the fragile ranking as a bad consequence</h2>
   <pre class="code s" data-file="0001.md"><code class="language-markdown">## Decision outcome
 Chosen option: "O1", because it is the cheapest over three years
-(SAR 6.25 million against 7.59 and 11.92), meets S12 and goes live first.
+(SAR 6.79 million against 7.91 and 12.28), meets S12 and goes live first.
 
 ### Consequences
 - Good, because no accelerator servers to buy or operate

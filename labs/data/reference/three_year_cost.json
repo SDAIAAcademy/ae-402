@@ -1,49 +1,81 @@
 {
  "base": {
-  "O1": 6251418,
-  "O2": 7590903,
-  "O3": 11918386
+  "O1": 6791418,
+  "O2": 7913403,
+  "O3": 12275886
+ },
+ "lines": {
+  "O1": {
+   "build": 900000,
+   "run": 360000,
+   "people": 2520000,
+   "tokens": 210515,
+   "capacity_units": 0,
+   "unanswered_calls": 2260903,
+   "exit": 540000
+  },
+  "O2": {
+   "build": 1400000,
+   "run": 180000,
+   "people": 3150000,
+   "tokens": 0,
+   "capacity_units": 600000,
+   "unanswered_calls": 2260903,
+   "exit": 322500
+  },
+  "O3": {
+   "build": 1100000,
+   "run": 450000,
+   "people": 1890000,
+   "tokens": 0,
+   "capacity_units": 0,
+   "unanswered_calls": 8478386,
+   "exit": 357500
+  }
  },
  "base_years": {
   "O1": {
    "1": 2295130,
    "2": 1773195,
-   "3": 2183093
+   "3": 2723093
   },
   "O2": {
    "1": 3108066,
    "2": 2053927,
-   "3": 2428910
+   "3": 2751410
   },
   "O3": {
    "1": 3372746,
    "2": 3569728,
-   "3": 4975912
+   "3": 5333412
   }
  },
  "tornado": {
   "O1": {
-   "volume_low": 4984171,
-   "volume_high": 9906174,
-   "price_low": 6146161,
-   "price_high": 6461933
+   "volume_low": 5524171,
+   "volume_high": 10446174,
+   "price_low": 6686161,
+   "price_high": 7001933,
+   "people_high": 8051418
   },
   "O2": {
-   "volume_low": 6431600,
-   "volume_high": 11334347,
-   "price_low": 7590903,
-   "price_high": 7590903
+   "volume_low": 6754100,
+   "volume_high": 11656847,
+   "price_low": 7913403,
+   "price_high": 7913403,
+   "people_high": 9488403
   },
   "O3": {
-   "volume_low": 7571000,
-   "volume_high": 24456300,
-   "price_low": 11918386,
-   "price_high": 11918386
+   "volume_low": 7928500,
+   "volume_high": 24813800,
+   "price_low": 12275886,
+   "price_high": 12275886,
+   "people_high": 13220886
   }
  },
  "high_volume_high_price": {
-  "O1": 10428001,
-  "O2": 11334347,
-  "O3": 24456300
+  "O1": 10968001,
+  "O2": 11656847,
+  "O3": 24813800
  }
 }

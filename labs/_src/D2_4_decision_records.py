@@ -88,8 +88,8 @@ def lint(md: str) -> list[str]:
 # ## 2 · Record one: where Muyassir's model runs (8')
 #
 # The facts. Lab 2.2: at the base forecast O1 (a model hosted in the Kingdom, paid per token) costs about
-# SAR 6.25 million over three years, O2 (Ministry-hosted) SAR 7.59 million; O2 catches up only near 900,000
-# requests a month at double the token price. Lab 2.3: O1 is the dearest to leave (SAR 540,000) and the
+# SAR 6.79 million over three years with people and exit, O2 (Ministry-hosted) SAR 7.91 million; O2 catches up only
+# near 810,000 requests a month at double the token price. Lab 2.3: O1 is the dearest to leave (SAR 540,000) and the
 # ranking flips to O2 when exit cost weighs 0.13 instead of 0.10. Lab 1.3: Restricted prompts may go to a cloud
 # region in the Kingdom (S12 holds). ✏️ **Exercise** · Fill the record as a dict with the keys `render` uses.
 
@@ -106,7 +106,7 @@ def record_hosting() -> dict:
         "options": ["O1: model hosted in the Kingdom, paid per token", "O2: open-weight model hosted by the Ministry",
                     "O3: guided search and a document checklist"],
         "chosen": "O1",
-        "because": "it is the cheapest over three years (SAR 6.25 million against 7.59 and 11.92), meets S12 and "
+        "because": "it is the cheapest over three years (SAR 6.79 million against 7.91 and 12.28), meets S12 and "
                    "goes live first.",
         "good": ["first-year run cost is under the cap without the contact-centre line",
                  "no accelerator servers to buy or operate"],
