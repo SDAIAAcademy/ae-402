@@ -1,0 +1,21 @@
+site,day,start_minute,minutes,cause
+dc1,40,58200,95,power maintenance overran
+dc1,155,223800,240,cooling failure
+dc1,300,432600,40,core switch upgrade
+dc2,80,115800,60,power maintenance
+dc2,210,303000,180,storage controller failure
+zone-a,20,29400,35,host failure
+zone-a,101,146040,50,storage fault
+zone-a,190,274200,70,network fault
+zone-a,333,480120,45,host failure
+zone-b,60,87000,25,network fault
+zone-b,230,331800,90,power fault
+zone-b,280,403800,30,host failure
+zone-c,15,22200,40,storage fault
+zone-c,120,173400,55,network fault
+zone-c,250,360600,65,power fault
+zone-c,345,497400,20,host failure
+region,172,248280,110,network control plane of the region
+region,268,386520,170,identity service of the region
+external,90,130200,120,network fault
+external,315,454200,45,storage fault

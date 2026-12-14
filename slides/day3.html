@@ -317,85 +317,106 @@
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="showback-first" data-lo="LO4" data-label="Showback">
-  <div class="kicker">Cost attribution</div>
-  <h2>Show teams their costs before anyone is charged</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Showback</h4><p class="small mb0">Each team sees what its use cost, at any granularity. Nothing moves between budgets.</p></div>
-    <div class="card c-coral"><h4>Chargeback</h4><p class="small mb0">The costs are sent to the teams' budgets. Allocation keys now move money.</p></div>
-  </div>
-  <div class="callout tip mt"><b>Order.</b> Run showback until the teams stop disputing the allocation keys; then decide about chargeback.</div>
-  <aside class="notes"><p>The FinOps Framework distinguishes the two: chargeback is the formal sending of costs to accounting budgets, showback is reporting without it. The finance and cost lead asked for showback first; the lab shows why the keys need arguing before money moves.</p><p>Sources: FinOps Framework, invoicing and chargeback.</p></aside>
-</section>
-
-<section class="slide" id="card-drift" data-lo="LO4" data-label="Price card">
-  <div class="kicker">Measured in Lab 3.4</div>
-  <h2>A showback priced with a price card drifts from the bill</h2>
+<section class="slide" id="failure-domains" data-lo="LO4" data-label="Failure domains">
+  <div class="kicker">Resilience as a quality attribute</div>
+  <h2>A failure domain is everything that fails together</h2>
   <table class="t small">
-    <tr><th>Invoice</th><th class="num">Showback by card</th><th class="num">Invoice</th><th class="num">Off by</th><th>Why</th></tr>
-    <tr><td>In-Kingdom Cloud, August</td><td class="num">5,136</td><td class="num">4,636</td><td class="num">10.8%</td><td>an onboarding credit</td></tr>
-    <tr><td>External Provider, September</td><td class="num">3,772</td><td class="num">3,401</td><td class="num">10.9%</td><td>output price cut</td></tr>
-    <tr><td>External Provider, October</td><td class="num">3,935</td><td class="num">3,550</td><td class="num">10.9%</td><td>output price cut</td></tr>
+    <tr><th>Domain</th><th>Fails together</th><th>Hosting under P-01</th></tr>
+    <tr><td>A zone of the cloud region</td><td>hosts, power and network of one zone</td><td>in the Kingdom</td></tr>
+    <tr class="hl"><td>The cloud region</td><td>every zone, through its control plane or identity service</td><td>in the Kingdom</td></tr>
+    <tr><td>A Ministry site</td><td>everything in one data centre</td><td>Ministry</td></tr>
+    <tr><td>A provider region abroad</td><td>its own zones</td><td>outside the Kingdom</td></tr>
   </table>
-  <aside class="notes"><p>SAR, from the solution run on the synthetic invoices. The card was last updated in May. Finance stops trusting a showback the first month it disagrees with the bill.</p></aside>
+  <div class="callout note mt"><b>Muyassir crosses two domains today:</b> its stack at the Ministry's main site, its answer model in one zone.</div>
+  <aside class="notes"><p>The sponsor added scenario R1: 99.95% of the year's minutes, and no interruption longer than 30 minutes, when one site or one region fails. 99.95% of 525,600 minutes leaves about 263 minutes a year. Running the service against its objectives, incidents and degraded modes is AE-403's subject; here the architect chooses where the copies go, before anything runs.</p></aside>
 </section>
 
-<section class="slide" id="allocate-invoice" data-lo="LO4" data-label="Allocate">
-  <div class="kicker">Allocate, do not reprice</div>
-  <h2>Share each invoice line by the usage it covers</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>Token lines</b>by the rows' tokens of that model</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Credits</b>by the rows' value on that provider</div>
-    <div class="arrow">→</div>
-    <div class="step c-navy"><b>Fixed cost</b>by an allocation key you defend</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Team</b>by the key's owner</div>
+<section class="slide" id="series-and-parallel" data-lo="LO4" data-label="The formulas">
+  <div class="kicker">Measured in Lab 3.4, step 1</div>
+  <h2>The formulas promise six nines for a standby site and three zones</h2>
+  <div class="cols cols-2 mid">
+    <pre class="code s" data-file="availability"><code class="language-text">series   = a1 × a2 × ...
+parallel = 1 − (1 − a1) × (1 − a2) × ...
+
+stack  = parallel(dc1 99.929%, dc2 99.954%)
+model  = parallel(zone a, b, c, about 99.91% each)
+T3     = series(stack, model) = 99.99997%</code></pre>
+    <ul class="bullets small">
+      <li>Parts that must all work are in <b>series</b>.</li>
+      <li>Copies of which one is enough are in <b>parallel</b>.</li>
+      <li>Parallel assumes the copies fail <b>independently</b> and switch <b>at once</b>.</li>
+    </ul>
   </div>
-  <div class="stat center mt"><div class="big">0.00%</div><div class="lbl">difference from each of the 18 invoices after allocation; the outcome asks for 2% or less</div></div>
-  <aside class="notes"><p>From Lab 3.4 step 3. The allocation sums to the invoice by construction, so reconciliation is a test that the code covers every line, not a coincidence.</p></aside>
+  <aside class="notes"><p>Each site's availability is its share of the year's minutes up, from the designed year of outages; a zone counts the region's outages as its own. Ask the room which assumption they trust less before showing the next slide.</p></aside>
 </section>
 
-<section class="slide" id="untagged" data-lo="LO4" data-label="Untagged">
-  <div class="kicker">Untagged spend</div>
-  <h2>Untagged spend comes in two kinds, and only one has an owner</h2>
+<section class="slide" id="year-of-outages" data-lo="LO4" data-label="A year">
+  <div class="kicker">The same year replayed against five topologies</div>
+  <h2>The year gives T3 99.935%: the region failed as one, and each failover took 20 minutes</h2>
+  <table class="t small">
+    <tr><th>Topology</th><th class="num">Minutes down</th><th class="num">Availability</th><th class="num">Longest, min</th><th class="num">SAR a month</th></tr>
+    <tr><td>T1 one site, one zone</td><td class="num">855</td><td class="num">99.837%</td><td class="num">240</td><td class="num">70,000</td></tr>
+    <tr><td>T2 model in three zones</td><td class="num">655</td><td class="num">99.875%</td><td class="num">240</td><td class="num">82,000</td></tr>
+    <tr class="hl"><td>T3 plus a standby site</td><td class="num">340</td><td class="num">99.935%</td><td class="num">170</td><td class="num">118,000</td></tr>
+    <tr><td>T4 plus a fallback model abroad</td><td class="num">64</td><td class="num">99.988%</td><td class="num">20</td><td class="num">124,000</td></tr>
+    <tr><td>T5 plus a fallback model at the standby site</td><td class="num">64</td><td class="num">99.988%</td><td class="num">20</td><td class="num">141,000</td></tr>
+  </table>
+  <aside class="notes"><p>Lab 3.4, step 2. The region was down twice, for 110 and 170 minutes, and all three zones with it; three copies in one region are one copy against that failure. The main site failed three times and the standby took 20 minutes each time. Only a fallback outside the region keeps the model answering.</p></aside>
+</section>
+
+<section class="slide" id="rto-rpo" data-lo="LO4" data-label="RTO and RPO">
+  <div class="kicker">Recovery targets, set per data store</div>
+  <h2>RTO is how long a store may be down; RPO is how much data a failover may lose</h2>
+  <table class="t small">
+    <tr><th>Store</th><th class="num">RPO</th><th class="num">RTO</th><th>Plan</th><th>Result</th></tr>
+    <tr><td>Conversation store</td><td class="num">5 min</td><td class="num">30 min</td><td>async, 2 min lag</td><td>meets both</td></tr>
+    <tr class="hl"><td>Gateway decision log</td><td class="num">0</td><td class="num">60 min</td><td>async, 1 min lag</td><td>loses up to 1 min</td></tr>
+    <tr class="hl"><td>Regulations index</td><td class="num">1 day</td><td class="num">30 min</td><td>rebuild from documents</td><td>takes 6 hours</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Fixes:</b> write the decision log to both sites before answering; keep a nightly copy of the index at the second site.</div>
+  <aside class="notes"><p>The definitions follow NIST SP 800-34 Rev. 1: the recovery time objective is how long a resource may stay unavailable before the impact is unacceptable; the recovery point objective is the point in time to which data must be recoverable. The decision log may lose nothing because every refusal is evidence; a synchronous write to the second site costs a few milliseconds against Q2's 4,000.</p><p>Sources: NIST SP 800-34 Rev. 1.</p></aside>
+</section>
+
+<section class="slide" id="placement-rules-the-standby" data-lo="LO4" data-label="Placement first">
+  <div class="kicker">Lab 3.4, step 4</div>
+  <h2>The cheapest topology that meets R1 sends Restricted prompts out of the Kingdom</h2>
   <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Blank tag, known key</h4><p class="small mb0">116 rows, SAR 13,950: the key's owner is known, so the gateway attributes them.</p></div>
-    <div class="card c-coral"><h4>Orphan key</h4><p class="small mb0"><code>k-legacy-01</code>: SAR 558 over six months, chat on a cloud model, owned by nobody.</p></div>
+    <div class="card c-coral"><h4>T4 · SAR 124,000 a month</h4><p class="small mb0">Meets R1. Its fallback model sits in a provider region abroad: P-01 removes it before price is compared.</p></div>
+    <div class="card c-teal"><h4>T5 · SAR 141,000 a month</h4><p class="small mb0">Meets R1. Its fallback is a smaller model at the Ministry's second site: fewer questions answered well while it runs.</p></div>
   </div>
-  <div class="callout warn mt"><b>The fix is a rule, not a report.</b> No key without an owner, and a key without one is revoked.</div>
-  <aside class="notes"><p>The orphan's spend is 0.14% of the six months, small enough to be ignored, which is why it matters: nobody would notice it grow, and it can reach a model that receives Restricted data.</p></aside>
+  <div class="callout note mt"><b>In-Kingdom hosting is a quality attribute of the design.</b> It decides where the copies may go, and so what resilience costs.</div>
+  <aside class="notes"><p>Muyassir's prompts carry application status, so they are Restricted, and P-01 allows Restricted data only at Ministry sites and in a cloud region in the Kingdom. The national transfer rules set the minimum; P-01 is the case's own, stricter rule. A degraded answer from a smaller model is measured and disclosed while it runs: how to do that is AE-403's degraded modes.</p></aside>
 </section>
 
-<section class="slide" id="allocation-key" data-lo="LO4" data-label="Allocation key">
-  <div class="kicker">The data centre's fixed cost</div>
-  <h2>The allocation key is a decision: tokens and requests disagree</h2>
-  <div class="cols cols-2">
-    <div class="stat"><div class="big">70.7%</div><div class="lbl">of the data centre's cost to the contact team, by tokens</div></div>
-    <div class="stat"><div class="big">24.1%</div><div class="lbl">of it to the same team, by requests</div></div>
+<section class="slide" id="drill-or-it-is-paper" data-lo="LO4" data-label="Drill">
+  <div class="kicker">The decision, its trigger and its drill</div>
+  <h2>A failover nobody has rehearsed is a plan on paper</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-navy"><h4>Decision</h4><p class="small mb0">T5, with the two store changes, because it is the cheapest permitted topology that meets R1.</p></div>
+    <div class="card c-amber"><h4>Trigger</h4><p class="small mb0">Reopen if a failover takes over 30 minutes, or the region is down over 300 minutes in a year.</p></div>
+    <div class="card c-teal"><h4>Drill</h4><p class="small mb0">Twice a year, fail over to the second site and the fallback; record minutes and data lost.</p></div>
   </div>
-  <p class="small mt">Speech counts many tokens per call. Which key reflects what the servers actually spend their time on? Measure it, then record the choice.</p>
-  <aside class="notes"><p>From the stretch of Lab 3.4. A third key, accelerator time per team, would be the most defensible and needs metering the platform does not have yet. Tools such as OpenCost allocate cluster costs from measured resource use; the decision of which key to use stays the architect's.</p><p>Sources: OpenCost documentation.</p></aside>
+  <aside class="notes"><p>Lab 3.4, step 5. The 20-minute failover and the 2-minute lag are assumptions until a drill measures them. The stretch asks what each avoided minute costs: T5 against T3 is SAR 23,000 a month for 276 fewer minutes a year, about SAR 1,000 a minute. Whether that is worth it is the sponsor's call, made with the number in front of them.</p></aside>
 </section>
 
-<section class="slide" id="check-showback" data-lo="LO4">
+<section class="slide" id="check-resilience" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>Why does the August showback miss the invoice?</h2>
+  <h2>Three zones, and still down for hours</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Priced with the platform's card, August's In-Kingdom Cloud showback is SAR 500 above the invoice. Every token is accounted for. What is the right fix?</p>
+    <p class="lead">A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%. The year's log shows 280 minutes without the model. What explains the gap?</p>
     <div class="opts">
-      <div class="opt" data-why="Hides a gap instead of explaining it: a fudge line makes the next month's gap invisible too">Add a correction line of SAR -500 to the unallocated bucket</div>
-      <div class="opt" data-why="Updates a card that was right: the provider's prices did not change in August">Update the price card for August</div>
-      <div class="opt" data-why="Blames tags for a pricing gap: tags decide who pays, not how much">Ask teams to tag their calls better</div>
-      <div class="opt" data-ok>Allocate the invoice lines, the credit included, to the usage they cover</div>
+      <div class="opt" data-why="Blames the arithmetic: the formula is right for copies that fail independently">The parallel formula was applied with the wrong zone figures</div>
+      <div class="opt" data-ok>The region failed as one domain, taking all three zones down together</div>
+      <div class="opt" data-why="Adds copies inside the same failure domain: a fourth zone fails with the other three">Three zones are too few; a fourth zone would close the gap</div>
+      <div class="opt" data-why="Confuses capacity with availability: a busy zone is slow, not down">Each zone was too busy to take the others' traffic</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The invoice holds a credit the card cannot know; allocating the invoice passes it to the teams in proportion to their use.</div>
+    <div class="callout tip why"><b>Why.</b> Parallel copies help only against failures they do not share. A region outage is shared by every zone in it.</div>
   </div>
-  <aside class="notes"><p>Answer: D.</p></aside>
+  <aside class="notes"><p>Answer: B.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>The credit line has no model; a blank cell reads as missing in pandas, which is the usual trip. Attribute by key owner, not by tag: grouping by tag loses SAR 13,950 to "untagged".</p></aside>
+  <aside class="notes"><p>The usual trip in step 2 is counting a failover as instant, which turns T3 into a pass; the check against the reference catches it. In step 4, some participants choose T4 on price and availability alone: ask them which data its fallback receives, then send them to P-01.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up" data-label="Wrap-up">
@@ -404,9 +425,9 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Build from demand</h4><p class="small mb0">Shared services for most teams, paved roads for the rest.</p></div>
     <div class="card c-coral"><h4>Policy at the door</h4><p class="small mb0">The gateway refuses by classification, content included, and logs no text.</p></div>
-    <div class="card c-purple"><h4>Contain and attribute</h4><p class="small mb0">Per-team controls keep incidents local; showback allocates the real bill.</p></div>
+    <div class="card c-purple"><h4>Contain and survive</h4><p class="small mb0">Per-team controls keep incidents local; copies in other failure domains, inside the rule, keep the service up.</p></div>
   </div>
-  <aside class="notes"><p>The platform slice of the capstone is today's four labs: a catalogue entry, the gateway with its refusal test, and a showback that reconciles. Tomorrow adds the golden path.</p></aside>
+  <aside class="notes"><p>The platform slice of the capstone is today's labs: a catalogue entry, the gateway with its refusal test, and the resilience decision. Tomorrow adds the golden path.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

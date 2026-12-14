@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-402 · Level 400
 
 Turn requirements into tested scenarios, costed options and recorded decisions, then design the shared AI platform many teams build on
 
-Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and showback, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation and reliability engineering are left to AE-401 and AE-403.
+Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -21,7 +21,7 @@ Participants practise the architect's loop on AI systems and apply it to the sha
 | LO1 | Prepare quality-attribute scenarios with measurable targets for answer quality, latency, cost, privacy and human oversight, given the case brief, three interview notes and the data inventory | Applied | a scenario sheet a reviewer can test a design against |
 | LO2 | Design an end-to-end architecture with context, container and data-flow views and a per-request latency and cost budget, given the scenario sheet and the classification of each data flow | Performance | an architecture document with views as code and one request traced end to end |
 | LO3 | Evaluate at least three solution options, including a non-generative baseline, and record the resulting decisions, given weighted criteria, a three-year volume forecast and price ranges | Performance | an options paper with total cost, lock-in and sensitivity analysis, and at least six decision records |
-| LO4 | Design a shared AI platform covering model admission, gateway, tenancy, golden paths and cost attribution, given nine teams, three classification levels, synthetic usage logs and invoices | Performance | a design and a working slice whose gateway refuses restricted data to an external model and whose showback reconciles within 2% |
+| LO4 | Design a shared AI platform covering model admission, gateway, tenancy, golden paths and resilience across sites, given nine teams, three classification levels, synthetic usage logs and a year of outages | Performance | a design and a working slice whose gateway refuses restricted data to an external model, and a topology that meets an availability scenario inside the placement rule |
 | LO5 | Design a reference architecture with fitness functions that check conformance automatically, given a recurring pattern: retrieval over classified documents | Performance | a template and two automated checks that fail on a non-conforming design |
 | LO6 | Review a peer's architecture with a structured trade-off method and decide on a requested deviation, given a peer design, the reference designs and a deviation request | Performance | a review report naming risks, sensitivity points and non-compliance, with a recorded decision |
 
@@ -31,15 +31,15 @@ Participants practise the architect's loop on AI systems and apply it to the sha
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | From requirements to architecture | The architect's loop for AI systems; Quality attributes with numbers; Regulation as a design constraint; Views as code | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Options and decisions | Patterns and when each fits; Total cost over three years; Lock-in and exit; Decision records | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | The shared platform | The platform is a product; Catalogue, admission and the gateway; Tenancy and shared capacity; Who pays for which tokens | [`slides/day3.html`](slides/day3.html) |
+| Day 2 | Options and decisions | Patterns and when each fits; Three-year cost of ownership; Lock-in and exit; Decision records | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | The shared platform | The platform is a product; Catalogue, admission and the gateway; Tenancy and shared capacity; Resilience across sites and zones | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Reference designs and reviews | Golden paths; Fitness functions; Structured architecture review; Deviations and sponsors | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
 
-**Ministry of Municipal Services (fictional).** Nine product teams build on Asas, the Ministry's shared AI platform, with data at three national classification levels (Public, Restricted, Secret). Days 1 and 2 architect Muyassir, the building-permits assistant: drivers and constraints from a brief and three interview notes, five measurable scenarios tested on 400 pilot requests, fourteen classified data flows, views generated as code, three options costed over three years (one of them non-generative) and a decision log. Days 3 and 4 design Asas itself: a demand matrix from six months of usage logs, model admission, a gateway that refuses Restricted data to an external model, a tenancy model walked through three incidents, a showback that reconciles with the invoices, a golden-path template, fitness checks and a structured review of the inspections team's design with its deviation request.
+**Ministry of Municipal Services (fictional).** Nine product teams build on Asas, the Ministry's shared AI platform, with data at three national classification levels (Public, Restricted, Secret). Days 1 and 2 architect Muyassir, the building-permits assistant: drivers and constraints from a brief and three interview notes, five measurable scenarios tested on 400 pilot requests, fourteen classified data flows, views generated as code, three options costed over three years with their people and exit (one of them non-generative) and a decision log. Days 3 and 4 design Asas itself: a demand matrix from six months of usage logs, model admission, a gateway that refuses Restricted data to an external model, a tenancy model walked through three incidents, a topology replayed against a year of outages and chosen inside the placement rule, a golden-path template, fitness checks and a structured review of the inspections team's design with its deviation request.
 
 All data is synthetic and written by `labs/prepare_data.py` with a fixed seed; model ids, prices and people are invented. The placement rule the labs enforce (Public anywhere, Restricted in the Ministry or a cloud region in the Kingdom, Secret in the Ministry only) is the case's own policy, stricter by choice than the minimum the national texts set.
 
@@ -61,7 +61,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.1 | Day 3 · Session 1 | A demand matrix from six months of usage | [`D3_1_demand_matrix.ipynb`](labs/D3_1_demand_matrix.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb) |
 | 3.2 | Day 3 · Session 2 | Model admission and a gateway that refuses | [`D3_2_admission_gateway.ipynb`](labs/D3_2_admission_gateway.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb) |
 | 3.3 | Day 3 · Session 3 | Three incidents, two tenancy models | [`D3_3_tenancy.ipynb`](labs/D3_3_tenancy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb) |
-| 3.4 | Day 3 · Session 4 | A showback that reconciles | [`D3_4_showback.ipynb`](labs/D3_4_showback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_showback.ipynb) |
+| 3.4 | Day 3 · Session 4 | Resilience inside the placement rule | [`D3_4_resilience.ipynb`](labs/D3_4_resilience.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb) |
 | 4.1 | Day 4 · Session 1 | A golden path from the permits team's service | [`D4_1_golden_path.ipynb`](labs/D4_1_golden_path.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb) |
 | 4.2 | Day 4 · Session 2 | Two fitness checks over designs as data | [`D4_2_fitness_checks.ipynb`](labs/D4_2_fitness_checks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb) |
 | 4.3 | Day 4 · Session 3 | A structured review of Kashif's design | [`D4_3_review.ipynb`](labs/D4_3_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb) |
@@ -70,7 +70,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 ## Capstone
 
-An architecture for one ministry service and the platform slice it runs on (scenarios, views, options paper, at least six decision records, and a working gateway, catalogue entry, golden path and showback) in a public repository, defended before a panel that includes a data architect. The follow-up task writes three decision records for a system from the participant's own work
+An architecture for one ministry service and the platform slice it runs on (scenarios, views, options paper, at least six decision records, and a working gateway, catalogue entry, golden path and resilience decision) in a public repository, defended before a panel that includes a data architect. The follow-up task writes three decision records for a system from the participant's own work
 
 **Submission:** a public GitHub repository link, sent before the defence; `labs/capstone/README.md` lists what it holds and `labs/capstone/briefs/` the three services to choose from. The defence is a 10-minute talk and 8 minutes of questions before a panel that includes a data architect.
 
@@ -137,6 +137,7 @@ Each line is a capability; the examples are interchangeable.
 - [Architectural fitness function (Thoughtworks Technology Radar)](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function)
 - [CNCF Platforms White Paper (TAG App Delivery)](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
 - [Strangler Fig (Martin Fowler)](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- [Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1 (NIST)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf)
 
 ### Platform tools (examples, interchangeable)
 

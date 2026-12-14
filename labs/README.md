@@ -8,7 +8,7 @@ lab starts from a supplied reference state in `data/`, so none depends on an ear
 
 **No model, no key, no download.** These are architecture labs: they compute costs, check designs, run a
 gateway and replay incidents. Where a model would answer, a scripted stand-in (`asas.StandInModel`) returns a
-labelled text and counts tokens, which is all a gateway, a quota or a showback needs. A laptop CPU or a Colab
+labelled text and counts tokens, which is all a gateway or a quota needs. A laptop CPU or a Colab
 CPU runtime is enough.
 
 ## Quick start
@@ -38,13 +38,13 @@ end. `ASAS_QUICK=1` shortens the few loops that take more than a second.
 | 1 | Regulation as a design constraint | [`D1_3_data_flows.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb) | fourteen classified flows and their placement |
 | 1 | Views as code | [`D1_4_views_budget.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb) | context and container views, a per-request budget |
 | 2 | Patterns and when each fits | [`D2_1_patterns.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb) | a classifier against a recorded generative run |
-| 2 | Total cost over three years | [`D2_2_three_year_cost.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb) | three options costed, with sensitivity |
+| 2 | Three-year cost of ownership | [`D2_2_three_year_cost.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb) | three options costed with people and exit, with sensitivity |
 | 2 | Lock-in and exit | [`D2_3_exit_cost.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_3_exit_cost.ipynb) | exit cost and a weighted score that can flip |
 | 2 | Decision records | [`D2_4_decision_records.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb) | decision records, and a flawed peer record |
 | 3 | The platform is a product | [`D3_1_demand_matrix.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb) | a demand matrix from six months of usage |
 | 3 | Catalogue, admission and the gateway | [`D3_2_admission_gateway.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb) | model admission and a gateway that refuses |
 | 3 | Tenancy and shared capacity | [`D3_3_tenancy.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb) | three incidents under two tenancy models |
-| 3 | Who pays for which tokens | [`D3_4_showback.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_showback.ipynb) | a showback that reconciles with the invoices |
+| 3 | Resilience across sites and zones | [`D3_4_resilience.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb) | a year of outages replayed against five topologies, and a choice inside the placement rule |
 | 4 | Golden paths | [`D4_1_golden_path.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb) | a Copier template with its gates on |
 | 4 | Fitness functions | [`D4_2_fitness_checks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb) | two checks over five design files |
 | 4 | Structured architecture review | [`D4_3_review.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb) | a review of Kashif's design with a verdict |
@@ -72,6 +72,7 @@ the rule P-01 below is the case's own, stricter than the national minimum.
 | Options | `data/options/` | needs, 3,000 labelled citizen reports, a recorded generative run (**synthetic**), forecast, prices, exit factors, criteria |
 | Decisions | `data/decisions/` | the decision record template and a peer's flawed record |
 | Platform | `data/platform/` | nine teams, keys, six months of usage, invoices of three providers, the price card, model candidates, gateway tests |
+| Resilience | `data/resilience/` | six sites, a designed year of outages, five topologies with monthly prices, three data stores, availability scenario R1 |
 | Services | `data/services/` | the permits team's retrieval service, the golden path's service and gates, Kashif's documents and evaluation set |
 | Designs | `data/designs/` | five teams' designs as JSON |
 | Review | `data/review/` | Kashif's scenarios and the board's twelve observations |
@@ -109,7 +110,8 @@ virtual environment in a short folder: set `UV_PROJECT_ENVIRONMENT` to a short p
 - Lab 2.4: the peer's record 0007 has flaws the lab lists in `reference/peer_record_flaws.json`.
 - Lab 3.1: the reports team sent 47,556 requests to the external model in May and June; `k-legacy-01` has no owner.
 - Lab 3.2: the supplied gateway lets four forbidden requests through (G2, G3, G4, G6).
-- Lab 3.4: the price card misses an August credit and a September price cut.
+- Lab 3.4: the formulas promise T3 better than 99.9999% and the year gives 99.935%; the cheapest topology that
+  meets R1 (T4) sends Restricted prompts outside the Kingdom; the decision log and the index miss their recovery targets.
 - Lab 4.2: reports_triage evaluates after deployment; staff_assistant and inspections (through a fallback) send
   Restricted data out.
 - Lab 4.3: Kashif uses a vision model that was not admitted, and evaluates in English only.

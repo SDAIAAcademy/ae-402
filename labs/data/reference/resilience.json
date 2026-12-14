@@ -1,0 +1,70 @@
+{
+ "site_availability": {
+  "dc1": 0.999287,
+  "dc2": 0.999543,
+  "zone-a": 0.999087,
+  "zone-b": 0.999191,
+  "zone-c": 0.999125,
+  "external": 0.999686
+ },
+ "naive_t3": 0.99999967,
+ "replay": {
+  "T1": {
+   "down_min": 855,
+   "availability": 0.998373,
+   "longest_min": 240
+  },
+  "T2": {
+   "down_min": 655,
+   "availability": 0.998754,
+   "longest_min": 240
+  },
+  "T3": {
+   "down_min": 340,
+   "availability": 0.999353,
+   "longest_min": 170
+  },
+  "T4": {
+   "down_min": 64,
+   "availability": 0.999878,
+   "longest_min": 20
+  },
+  "T5": {
+   "down_min": 64,
+   "availability": 0.999878,
+   "longest_min": 20
+  }
+ },
+ "meets_target": [
+  "T4",
+  "T5"
+ ],
+ "permitted": [
+  "T1",
+  "T2",
+  "T3",
+  "T5"
+ ],
+ "chosen": "T5",
+ "stores": [
+  {
+   "store": "Conversation store",
+   "worst_loss_min": 2,
+   "recovery_min": 20,
+   "meets": true
+  },
+  {
+   "store": "Gateway decision log",
+   "worst_loss_min": 1,
+   "recovery_min": 20,
+   "meets": false
+  },
+  {
+   "store": "Regulations index",
+   "worst_loss_min": 0,
+   "recovery_min": 360,
+   "meets": false
+  }
+ ],
+ "sar_per_minute_avoided_t5_vs_t3": 1000
+}

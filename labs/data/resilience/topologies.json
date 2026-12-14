@@ -1,0 +1,98 @@
+{
+ "note": "Synthetic topologies and monthly prices. Not vendor prices.",
+ "topologies": [
+  {
+   "id": "T1",
+   "name": "As built: one site, the model in one zone",
+   "stack": {
+    "sites": [
+     "dc1"
+    ]
+   },
+   "model": {
+    "sites": [
+     "zone-a"
+    ]
+   },
+   "monthly_sar": 70000
+  },
+  {
+   "id": "T2",
+   "name": "The model across three zones",
+   "stack": {
+    "sites": [
+     "dc1"
+    ]
+   },
+   "model": {
+    "sites": [
+     "zone-a",
+     "zone-b",
+     "zone-c"
+    ]
+   },
+   "monthly_sar": 82000
+  },
+  {
+   "id": "T3",
+   "name": "A warm standby at the second site",
+   "stack": {
+    "sites": [
+     "dc1",
+     "dc2"
+    ],
+    "failover_min": 20
+   },
+   "model": {
+    "sites": [
+     "zone-a",
+     "zone-b",
+     "zone-c"
+    ]
+   },
+   "monthly_sar": 118000
+  },
+  {
+   "id": "T4",
+   "name": "T3, and a fallback model in a provider region outside the Kingdom",
+   "stack": {
+    "sites": [
+     "dc1",
+     "dc2"
+    ],
+    "failover_min": 20
+   },
+   "model": {
+    "sites": [
+     "zone-a",
+     "zone-b",
+     "zone-c"
+    ],
+    "fallback": "external",
+    "fallback_min": 2
+   },
+   "monthly_sar": 124000
+  },
+  {
+   "id": "T5",
+   "name": "T3, and a smaller fallback model at the second site",
+   "stack": {
+    "sites": [
+     "dc1",
+     "dc2"
+    ],
+    "failover_min": 20
+   },
+   "model": {
+    "sites": [
+     "zone-a",
+     "zone-b",
+     "zone-c"
+    ],
+    "fallback": "dc2",
+    "fallback_min": 2
+   },
+   "monthly_sar": 141000
+  }
+ ]
+}

@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ae-402",
   "code": "AE-402",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "AI Solution Architecture and Platform Design",
     "ar": "معمارية حلول الذكاء الاصطناعي وتصميم المنصات"
   },
   "tagline": "Turn requirements into tested scenarios, costed options and recorded decisions, then design the shared AI platform many teams build on",
-  "description": "Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and showback, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation and reliability engineering are left to AE-401 and AE-403.",
+  "description": "Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.",
   "track": "ai-engineering",
   "level": 400,
   "badge": {
@@ -22,6 +22,7 @@
     "AE-305 Operating Machine Learning and Language Model Systems",
     "AE-308 Securing Language Model and Agent Applications",
     "AE-311 Shaping the Build: Product Sense and Delivery Practice",
+    "AE-312 AI Cost Engineering and Model Routing",
     "Has built and deployed at least one AI service that other people used",
     "Reads a cloud usage export or bill",
     "Can name the four national data classification levels"
@@ -51,9 +52,9 @@
     },
     {
       "id": "LO4",
-      "text": "Design a shared AI platform covering model admission, gateway, tenancy, golden paths and cost attribution, given nine teams, three classification levels, synthetic usage logs and invoices",
+      "text": "Design a shared AI platform covering model admission, gateway, tenancy, golden paths and resilience across sites, given nine teams, three classification levels, synthetic usage logs and a year of outages",
       "level": "Performance",
-      "evidence": "a design and a working slice whose gateway refuses restricted data to an external model and whose showback reconciles within 2%"
+      "evidence": "a design and a working slice whose gateway refuses restricted data to an external model, and a topology that meets an availability scenario inside the placement rule"
     },
     {
       "id": "LO5",
@@ -70,7 +71,7 @@
   ],
   "case_study": {
     "name": "Ministry of Municipal Services",
-    "summary": "The Ministry of Municipal Services is a fictional ministry whose nine product teams build on Asas, its shared AI platform, with data at three classification levels. Participants architect Muyassir, its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design Asas itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, showback, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed."
+    "summary": "The Ministry of Municipal Services is a fictional ministry whose nine product teams build on Asas, its shared AI platform, with data at three classification levels. Participants architect Muyassir, its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design Asas itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -290,12 +291,12 @@
           }
         },
         {
-          "title": "Total cost over three years",
-          "summary": "Three-year total cost with every line the Ministry pays, and the assumptions the ranking depends on",
+          "title": "Three-year cost of ownership",
+          "summary": "Every line the Ministry pays for three years, the team and the cost to leave included, and the assumptions the ranking depends on",
           "outcomes": [
-            "Build a three-year cost model with build, run, people, capacity and unanswered work",
-            "Compare options per answered question",
-            "Test the ranking's sensitivity to volume and token price"
+            "Build a three-year cost model with build, run, people, usage, unanswered work and exit",
+            "Compare options per answered question and by where the money goes",
+            "Test the ranking against volume, staffing and token price"
           ],
           "lo": [
             "LO3"
@@ -303,7 +304,7 @@
           "lab": {
             "id": "2.2",
             "title": "Three options over three years",
-            "summary": "Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forecast, then move volume and token price one at a time.",
+            "summary": "Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forecast with seven lines, people and exit included, then move volume, staffing and token price one at a time.",
             "minutes": 25,
             "href": "D2_2_three_year_cost.ipynb",
             "steps": [
@@ -312,19 +313,19 @@
                 "minutes": 3
               },
               {
-                "text": "The cost model, year by year",
+                "text": "The cost model, year by year, people and exit included",
                 "minutes": 9
               },
               {
-                "text": "Three options at the base forecast",
+                "text": "Three options and where their money goes",
                 "minutes": 5
               },
               {
-                "text": "Sensitivity to volume and token price",
+                "text": "Sensitivity to volume, staffing and token price",
                 "minutes": 8
               }
             ],
-            "stretch": "The crossover volume"
+            "stretch": "Break-even on the usage bill against the full cost"
           }
         },
         {
@@ -527,45 +528,49 @@
           }
         },
         {
-          "title": "Who pays for which tokens",
-          "summary": "Cost attribution that reconciles with the invoices, shown to teams before anyone is charged",
+          "title": "Resilience across sites and zones",
+          "summary": "Availability of a request path across sites and zones, recovery targets per data store, and a topology the placement rule allows",
           "outcomes": [
-            "Allocate invoices to teams by usage, credits and fixed costs included",
-            "Reconcile a showback with each invoice within 2%",
-            "Name spend that no tag or owner explains"
+            "Compute the availability of a request path in series and in parallel, and test it against a year of outages",
+            "Set recovery point and recovery time objectives per data store and check a replication plan against them",
+            "Choose the cheapest topology that meets an availability scenario among those the placement rule allows"
           ],
           "lo": [
             "LO4"
           ],
           "lab": {
             "id": "3.4",
-            "title": "A showback that reconciles",
-            "summary": "Build a showback from synthetic invoices, usage and tags, see a price-card version fail to reconcile, allocate the invoices instead within 2% and name the untagged spend.",
+            "title": "Resilience inside the placement rule",
+            "summary": "Compute what the formulas promise for five topologies, replay a designed year of outages against them, check three data stores against their recovery targets, remove the topology the placement rule forbids and record the choice with a drill.",
             "minutes": 25,
-            "href": "D3_4_showback.ipynb",
+            "href": "D3_4_resilience.ipynb",
             "steps": [
               {
-                "text": "A showback priced with the price card",
-                "minutes": 6
-              },
-              {
-                "text": "Reconcile it with each invoice",
+                "text": "What the formulas promise",
                 "minutes": 5
               },
               {
-                "text": "Allocate the invoices instead",
-                "minutes": 8
+                "text": "Replay a year of outages",
+                "minutes": 7
               },
               {
-                "text": "Name the untagged spend",
-                "minutes": 6
+                "text": "Recovery targets for each data store",
+                "minutes": 5
+              },
+              {
+                "text": "Remove what the placement rule forbids, then choose",
+                "minutes": 5
+              },
+              {
+                "text": "The decision, its trigger and its drill",
+                "minutes": 3
               }
             ],
-            "stretch": "Is token count the right key for the data centre?"
+            "stretch": "What does a minute of avoided downtime cost?"
           }
         }
       ],
-      "subtitle": "Asas as a product: demand, admission, a gateway that refuses, tenancy and showback"
+      "subtitle": "Asas as a product: demand, admission, a gateway that refuses, tenancy and resilience"
     },
     {
       "id": "day4",
@@ -738,8 +743,8 @@
     }
   ],
   "capstone": {
-    "summary": "An architecture for one ministry service and the platform slice it runs on (scenarios, views, options paper, at least six decision records, and a working gateway, catalogue entry, golden path and showback) in a public repository, defended before a panel that includes a data architect. The follow-up task writes three decision records for a system from the participant's own work",
-    "submission": "A public GitHub repository link, sent before the defence. The repository holds the scenario sheet, the architecture document with views as code and one request traced end to end, the options paper with total cost, lock-in and sensitivity, at least six dated decision records, and the platform slice (gateway with its refusal test and logs, catalogue entry, golden-path template, showback that reconciles within 2%), with the fitness checks running in its pipeline.",
+    "summary": "An architecture for one ministry service and the platform slice it runs on (scenarios, views, options paper, at least six decision records, and a working gateway, catalogue entry, golden path and resilience decision) in a public repository, defended before a panel that includes a data architect. The follow-up task writes three decision records for a system from the participant's own work",
+    "submission": "A public GitHub repository link, sent before the defence. The repository holds the scenario sheet, the architecture document with views as code and one request traced end to end, the options paper with total cost, lock-in and sensitivity, at least six dated decision records, and the platform slice (gateway with its refusal test and logs, catalogue entry, golden-path template, the resilience decision with its replayed availability, recovery targets per data store and drill), with the fitness checks running in its pipeline.",
     "rubric": [
       {
         "criterion": "Scenarios and views",
@@ -878,6 +883,10 @@
         {
           "title": "Strangler Fig (Martin Fowler)",
           "url": "https://martinfowler.com/bliki/StranglerFigApplication.html"
+        },
+        {
+          "title": "Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1 (NIST)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"
         }
       ]
     },

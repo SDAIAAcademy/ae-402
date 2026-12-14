@@ -1,0 +1,4 @@
+store,classification,rpo_target_min,rto_target_min,replication,lag_min,restore_min
+Conversation store,Restricted,5,30,async,2,0
+Gateway decision log,Restricted,0,60,async,1,0
+Regulations index,Public,1440,30,rebuild,0,360

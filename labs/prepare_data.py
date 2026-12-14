@@ -395,28 +395,36 @@ TAILS_EN = ["please fix", "since last week", "it is dangerous", "urgent", "for t
 TAILS_AR = ["نرجو الإصلاح", "منذ أسبوع", "خطر على المارة", "عاجل", "", "شكرا"]
 
 
-def options_costs(prices, forecast, volume="base", price_mult=1.0):
-    """Reference three-year cost of each option (the same model the solution of Lab 2.2 writes)."""
+def options_costs(prices, forecast, volume="base", price_mult=1.0, people_mult=1.0):
+    """Reference three-year cost of ownership of each option (the same model the solution of Lab 2.2 writes):
+    build, run, people, tokens, capacity units, unanswered calls and, in year 3, the cost to leave."""
     out = {}
-    ppl = prices["person_year_sar"]
+    ppl = prices["person_year_sar"] * people_mult
     calls = prices["call_cost_sar"] * prices["call_share_of_unanswered"]
     months = forecast
     for o in prices["options"]:
         total = 0.0
         years = {}
+        lines = dict.fromkeys(("build", "run", "people", "tokens", "capacity_units", "unanswered_calls", "exit"), 0.0)
         for y in (1, 2, 3):
             ms = [m for m in months if m["year"] == y]
             vol = sum(m[volume] for m in ms)
             peak = max(m[volume] for m in ms)
-            c = o["build_sar"] if y == 1 else 0.0
-            c += o["fixed_run_sar_per_year"] + o["people_fte"] * ppl
-            c += vol * (o["in_tokens"] * o["sar_per_m_in"] + o["out_tokens"] * o["sar_per_m_out"]) / 1e6 * price_mult
-            if o.get("unit_capacity_per_month"):
-                c += math.ceil(peak / o["unit_capacity_per_month"]) * o["unit_sar_per_year"]
-            c += vol * (1 - o["coverage"]) * calls
-            years[y] = c
-            total += c
-        out[o["id"]] = {"years": years, "total": total}
+            ly = {
+                "build": o["build_sar"] if y == 1 else 0.0,
+                "run": o["fixed_run_sar_per_year"],
+                "people": o["people_fte"] * ppl,
+                "tokens": vol * (o["in_tokens"] * o["sar_per_m_in"] + o["out_tokens"] * o["sar_per_m_out"]) / 1e6 * price_mult,
+                "capacity_units": (math.ceil(peak / o["unit_capacity_per_month"]) * o["unit_sar_per_year"]
+                                   if o.get("unit_capacity_per_month") else 0.0),
+                "unanswered_calls": vol * (1 - o["coverage"]) * calls,
+                "exit": o["exit_sar"] if y == 3 else 0.0,
+            }
+            for k, v in ly.items():
+                lines[k] += v
+            years[y] = sum(ly.values())
+            total += years[y]
+        out[o["id"]] = {"years": years, "total": total, "lines": lines}
     return out
 
 
@@ -462,20 +470,21 @@ def day2(rng: random.Random) -> None:
                    "high": int(70000 + 830000 * g ** 1.3)})
     write_csv("options/forecast.csv", fc)
     prices = {
-        "note": "Synthetic price ranges for the case. Not vendor prices.",
+        "note": "Synthetic price ranges for the case. Not vendor prices. exit_sar is the cost to leave each option "
+                "at the end of year 3, as Lab 2.3 derives it from options/exit_factors.csv.",
         "person_year_sar": 420000, "call_cost_sar": 9.0, "call_share_of_unanswered": 0.5,
         "token_price_range": {"low": 0.5, "base": 1.0, "high": 2.0},
         "options": [
             {"id": "O1", "name": "Generative, model hosted in the Kingdom, paid per token", "build_sar": 900000,
              "fixed_run_sar_per_year": 120000, "people_fte": 2.0, "in_tokens": 3200, "out_tokens": 330,
-             "sar_per_m_in": 8.0, "sar_per_m_out": 24.0, "coverage": 0.92},
+             "sar_per_m_in": 8.0, "sar_per_m_out": 24.0, "coverage": 0.92, "exit_sar": 540000},
             {"id": "O2", "name": "Generative, open-weight model hosted by the Ministry", "build_sar": 1400000,
              "fixed_run_sar_per_year": 60000, "people_fte": 2.5, "in_tokens": 0, "out_tokens": 0,
              "sar_per_m_in": 0.0, "sar_per_m_out": 0.0, "unit_capacity_per_month": 450000,
-             "unit_sar_per_year": 200000, "coverage": 0.92},
+             "unit_sar_per_year": 200000, "coverage": 0.92, "exit_sar": 322500},
             {"id": "O3", "name": "Non-generative: guided search and a document checklist", "build_sar": 1100000,
              "fixed_run_sar_per_year": 150000, "people_fte": 1.5, "in_tokens": 0, "out_tokens": 0,
-             "sar_per_m_in": 0.0, "sar_per_m_out": 0.0, "coverage": 0.70},
+             "sar_per_m_in": 0.0, "sar_per_m_out": 0.0, "coverage": 0.70, "exit_sar": 357500},
         ],
     }
     write_json("options/prices.json", prices)
@@ -487,9 +496,11 @@ def day2(rng: random.Random) -> None:
             "volume_high": options_costs(prices, fc, "high")[o]["total"],
             "price_low": options_costs(prices, fc, "base", 0.5)[o]["total"],
             "price_high": options_costs(prices, fc, "base", 2.0)[o]["total"],
+            "people_high": options_costs(prices, fc, "base", 1.0, 1.5)[o]["total"],
         }
     both = options_costs(prices, fc, "high", 2.0)
     ref("three_year_cost", {"base": {k: round(v["total"]) for k, v in base.items()},
+                            "lines": {k: {n: round(x) for n, x in v["lines"].items()} for k, v in base.items()},
                             "base_years": {k: {y: round(c) for y, c in v["years"].items()} for k, v in base.items()},
                             "tornado": {k: {s: round(x) for s, x in v.items()} for k, v in tornado.items()},
                             "high_volume_high_price": {k: round(v["total"]) for k, v in both.items()}})
@@ -512,6 +523,7 @@ def day2(rng: random.Random) -> None:
     exit_cost = {}
     for o, _, pm, fee in exits:
         exit_cost[o] = exit_cost.get(o, 0) + pm * rate + fee
+    assert all(exit_cost[o["id"]] == o["exit_sar"] for o in prices["options"]), "prices.json exit_sar must match the exit factors"
     ref("exit_cost", exit_cost)
     criteria = {
         "note": "Scores from 1 (worst) to 5 (best). The exit-cost score is yours to fill from the exit cost.",
@@ -1255,12 +1267,182 @@ ask inspectors to avoid people in photos.
 
 
 # ======================================================================================
+# Day 3 · Session 4 · resilience across sites inside the placement rule (Lab 3.4)
+# ======================================================================================
+
+YEAR_MIN = 365 * 1440
+
+# Where each failure domain sits, as a hosting of the placement rule P-01.
+RES_SITES = [
+    {"site": "dc1", "hosting": "ministry", "what": "Ministry data centre, main site"},
+    {"site": "dc2", "hosting": "ministry", "what": "Ministry data centre, second site"},
+    {"site": "zone-a", "hosting": "ksa_cloud", "what": "Cloud region in the Kingdom, zone a"},
+    {"site": "zone-b", "hosting": "ksa_cloud", "what": "Cloud region in the Kingdom, zone b"},
+    {"site": "zone-c", "hosting": "ksa_cloud", "what": "Cloud region in the Kingdom, zone c"},
+    {"site": "external", "hosting": "external", "what": "Provider region outside the Kingdom"},
+]
+
+# A designed year of outages (not sampled). "region" takes zones a, b and c down together.
+RES_OUTAGES = [
+    ("dc1", 40, 95, "power maintenance overran"), ("dc1", 155, 240, "cooling failure"),
+    ("dc1", 300, 40, "core switch upgrade"),
+    ("dc2", 80, 60, "power maintenance"), ("dc2", 210, 180, "storage controller failure"),
+    ("zone-a", 20, 35, "host failure"), ("zone-a", 101, 50, "storage fault"), ("zone-a", 190, 70, "network fault"),
+    ("zone-a", 333, 45, "host failure"),
+    ("zone-b", 60, 25, "network fault"), ("zone-b", 230, 90, "power fault"), ("zone-b", 280, 30, "host failure"),
+    ("zone-c", 15, 40, "storage fault"), ("zone-c", 120, 55, "network fault"), ("zone-c", 250, 65, "power fault"),
+    ("zone-c", 345, 20, "host failure"),
+    ("region", 172, 110, "network control plane of the region"), ("region", 268, 170, "identity service of the region"),
+    ("external", 90, 120, "network fault"), ("external", 315, 45, "storage fault"),
+]
+
+RES_TOPOLOGIES = [
+    {"id": "T1", "name": "As built: one site, the model in one zone",
+     "stack": {"sites": ["dc1"]}, "model": {"sites": ["zone-a"]}, "monthly_sar": 70000},
+    {"id": "T2", "name": "The model across three zones",
+     "stack": {"sites": ["dc1"]}, "model": {"sites": ["zone-a", "zone-b", "zone-c"]}, "monthly_sar": 82000},
+    {"id": "T3", "name": "A warm standby at the second site",
+     "stack": {"sites": ["dc1", "dc2"], "failover_min": 20}, "model": {"sites": ["zone-a", "zone-b", "zone-c"]},
+     "monthly_sar": 118000},
+    {"id": "T4", "name": "T3, and a fallback model in a provider region outside the Kingdom",
+     "stack": {"sites": ["dc1", "dc2"], "failover_min": 20},
+     "model": {"sites": ["zone-a", "zone-b", "zone-c"], "fallback": "external", "fallback_min": 2}, "monthly_sar": 124000},
+    {"id": "T5", "name": "T3, and a smaller fallback model at the second site",
+     "stack": {"sites": ["dc1", "dc2"], "failover_min": 20},
+     "model": {"sites": ["zone-a", "zone-b", "zone-c"], "fallback": "dc2", "fallback_min": 2}, "monthly_sar": 141000},
+]
+
+RES_STORES = [
+    {"store": "Conversation store", "classification": "Restricted", "rpo_target_min": 5, "rto_target_min": 30,
+     "replication": "async", "lag_min": 2, "restore_min": 0},
+    {"store": "Gateway decision log", "classification": "Restricted", "rpo_target_min": 0, "rto_target_min": 60,
+     "replication": "async", "lag_min": 1, "restore_min": 0},
+    {"store": "Regulations index", "classification": "Public", "rpo_target_min": 1440, "rto_target_min": 30,
+     "replication": "rebuild", "lag_min": 0, "restore_min": 360},
+]
+
+RES_SCENARIO = {
+    "id": "R1", "attribute": "availability", "source": "the sponsor", "stimulus": "one site or one cloud region fails",
+    "environment": "a year of normal operation", "artefact": "Muyassir",
+    "response": "keeps answering, with a smaller model if it must",
+    "measure": {"availability_min": 0.9995, "longest_interruption_max_min": 30},
+    "note": "Availability is the share of the year's 525,600 minutes in which Muyassir answers.",
+}
+
+
+def res_down_minutes():
+    """Minutes of the year in which each site is down; a region outage takes every zone down."""
+    down = {s["site"]: set() for s in RES_SITES}
+    for site, day, minutes, _ in RES_OUTAGES:
+        start = day * 1440 + 600
+        span = set(range(start, start + minutes))
+        for target in (["zone-a", "zone-b", "zone-c"] if site == "region" else [site]):
+            down[target] |= span
+    return down
+
+
+def res_run_length(down_set):
+    """For each down minute, how many minutes the site has been down up to and including it."""
+    run = {}
+    for m in sorted(down_set):
+        run[m] = run.get(m - 1, 0) + 1
+    return run
+
+
+def res_replay(t, down):
+    stack, model = t["stack"], t["model"]
+    s0 = stack["sites"][0]
+    s0_run = res_run_length(down[s0])
+    zones_down = set.intersection(*(down[z] for z in model["sites"]))
+    zones_run = res_run_length(zones_down)
+    minutes = set().union(*down.values())
+    out = set()
+    for m in minutes:
+        stack_down = False
+        if m in down[s0]:
+            if len(stack["sites"]) == 1 or m in down[stack["sites"][1]]:
+                stack_down = True
+            else:
+                stack_down = s0_run[m] <= stack["failover_min"]
+        model_down = False
+        if m in zones_down:
+            fb = model.get("fallback")
+            if fb is None or m in down[fb]:
+                model_down = True
+            else:
+                model_down = zones_run[m] <= model["fallback_min"]
+        if stack_down or model_down:
+            out.add(m)
+    runs = res_run_length(out)
+    return {"down_min": len(out), "availability": round(1 - len(out) / YEAR_MIN, 6),
+            "longest_min": max(runs.values()) if runs else 0}
+
+
+def res_store(row, failover_min=20):
+    rep = row["replication"]
+    loss = {"sync": 0, "async": row["lag_min"], "nightly copy": 1440, "rebuild": 0}[rep]
+    recovery = failover_min if rep in ("sync", "async") else row["restore_min"]
+    return {"store": row["store"], "worst_loss_min": loss, "recovery_min": recovery,
+            "meets": loss <= row["rpo_target_min"] and recovery <= row["rto_target_min"]}
+
+
+def day3_resilience() -> None:
+    write_csv("resilience/sites.csv", RES_SITES)
+    write_csv("resilience/outages.csv", [{"site": s, "day": d, "start_minute": d * 1440 + 600, "minutes": m, "cause": c}
+                                         for s, d, m, c in RES_OUTAGES])
+    write_json("resilience/topologies.json", {"note": "Synthetic topologies and monthly prices. Not vendor prices.",
+                                              "topologies": RES_TOPOLOGIES})
+    write_csv("resilience/stores.csv", RES_STORES)
+    write_json("resilience/scenario.json", RES_SCENARIO)
+    down = res_down_minutes()
+    avail = {s: 1 - len(v) / YEAR_MIN for s, v in down.items()}
+
+    def series(xs):
+        p = 1.0
+        for x in xs:
+            p *= x
+        return p
+
+    def parallel(xs):
+        q = 1.0
+        for x in xs:
+            q *= 1 - x
+        return 1 - q
+
+    naive_t3 = series([parallel([avail["dc1"], avail["dc2"]]), parallel([avail[z] for z in ("zone-a", "zone-b", "zone-c")])])
+    replay = {t["id"]: res_replay(t, down) for t in RES_TOPOLOGIES}
+    hosting = {s["site"]: s["hosting"] for s in RES_SITES}
+
+    def permitted(t):
+        sites = t["stack"]["sites"] + t["model"]["sites"] + ([t["model"]["fallback"]] if t["model"].get("fallback") else [])
+        return all(hosting[s] in ALLOWED["Restricted"] for s in sites)
+
+    target = RES_SCENARIO["measure"]
+    meets = [t["id"] for t in RES_TOPOLOGIES if replay[t["id"]]["availability"] >= target["availability_min"]
+             and replay[t["id"]]["longest_min"] <= target["longest_interruption_max_min"]]
+    allowed_ids = [t["id"] for t in RES_TOPOLOGIES if permitted(t)]
+    price = {t["id"]: t["monthly_sar"] for t in RES_TOPOLOGIES}
+    chosen = min((i for i in meets if i in allowed_ids), key=price.get)
+    stores = [res_store(r) for r in RES_STORES]
+    assert chosen == "T5" and meets == ["T4", "T5"] and [s["meets"] for s in stores] == [True, False, False]
+    ref("resilience", {
+        "site_availability": {s: round(a, 6) for s, a in avail.items()},
+        "naive_t3": round(naive_t3, 8),
+        "replay": replay, "meets_target": meets, "permitted": allowed_ids, "chosen": chosen,
+        "stores": stores,
+        "sar_per_minute_avoided_t5_vs_t3": round((price["T5"] - price["T3"]) * 12
+                                                 / (replay["T3"]["down_min"] - replay["T5"]["down_min"])),
+    })
+
+
+# ======================================================================================
 
 def main() -> None:
     rng = random.Random(SEED)
     day1(rng)
     day2(random.Random(SEED + 2))
     day3(random.Random(SEED + 3))
+    day3_resilience()
     day4(random.Random(SEED + 4))
     print("wrote", sum(1 for p in DATA.rglob("*") if p.is_file()), "files under labs/data")
 
