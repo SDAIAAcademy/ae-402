@@ -7,9 +7,9 @@
 #
 # Day 2 · Session 2 (Three-year cost of ownership) · 25 min.
 #
-# Three ways to build Muyassir: O1, a generative assistant on a model hosted in the Kingdom and paid per token;
-# O2, the same on an open-weight model the Ministry hosts; O3, a non-generative guided search with a document
-# checklist. You write one cost model with every line the Ministry pays, the people who run each option and the
+# Three ways to build the permits assistant: O1, a generative assistant on a model hosted in the Kingdom and paid per token;
+# O2, the same on an open-weight model the ministry hosts; O3, a non-generative guided search with a document
+# checklist. You write one cost model with every line the ministry pays, the people who run each option and the
 # cost to leave it included, run it on the three-year forecast, then move volume, staffing and token price one at
 # a time and see which assumption the ranking really depends on. The running cost of self-hosting against paying
 # per token is AE-312's subject; here it is one line of seven.
@@ -43,7 +43,7 @@ sys.path.insert(0, os.getcwd())
 
 import math
 import pandas as pd
-import asas as A
+import labkit as A
 
 forecast = A.read_csv("options/forecast.csv")
 prices = A.read_json("options/prices.json")
@@ -68,10 +68,10 @@ print({k: v for k, v in prices.items() if k not in ("options",)})
 # 2. **run**: the fixed platform cost of the year;
 # 3. **people**: `people_fte` times `person_year_sar`, times `people_mult`;
 # 4. **tokens**: requests times tokens per request times price per million, times `price_mult`;
-# 5. **capacity units** for a Ministry-hosted model: enough units for the **peak** month;
+# 5. **capacity units** for a ministry-hosted model: enough units for the **peak** month;
 # 6. **unanswered questions**: requests not covered by the option become calls for a share of them
 #    (`call_share_of_unanswered` times `call_cost_sar`). A cheap option that answers less moves cost to the
-#    contact centre; the Ministry pays both;
+#    contact centre; the ministry pays both;
 # 7. **exit**: `exit_sar` in year 3, the cost to leave the option at the end of the period.
 #
 # Return a dict of the seven lines.
@@ -158,11 +158,11 @@ if "build" in base:
 # 🔍 **Look at** O1's lines. Its people cost about twelve times its tokens over three years, and the cost to leave
 # it is larger than three years of its token bill. Then O3: the cheapest to build and to run, and the most expensive
 # in total, because 30% of questions go unanswered and a share of them become calls. The non-generative baseline is
-# a real option for Muyassir and it loses here on coverage, the way the generative router lost to the classifier in
+# a real option for the permits assistant and it loses here on coverage, the way the generative router lost to the classifier in
 # Lab 2.1.
 #
 # Look also at the first-year run cost of O1 against the SAR 1.2 million cap: the unanswered calls are counted
-# here because the Ministry pays them, though not from the run budget. Say which line the cap covers.
+# here because the ministry pays them, though not from the run budget. Say which line the cap covers.
 
 # %% [markdown]
 # ## 4 · Sensitivity to volume, staffing and token price (8')
@@ -208,7 +208,7 @@ print("high volume and double price together:", both.astype(int).to_dict())
 # %% [markdown]
 # ## ✱ Stretch · Break-even on the usage bill against the full cost
 #
-# At what steady monthly volume would O2 (Ministry-hosted) cost the same as O1? Compare only the usage lines
+# At what steady monthly volume would O2 (ministry-hosted) cost the same as O1? Compare only the usage lines
 # (tokens against capacity units, the comparison of AE-312), then the full three-year cost. Try both at double
 # the token price.
 
@@ -246,9 +246,9 @@ except NotImplementedError:
 #
 # <details><summary>Answers</summary>
 #
-# 1. The Ministry pays for the calls that a low-coverage option creates; leaving them out favours O3.
+# 1. The ministry pays for the calls that a low-coverage option creates; leaving them out favours O3.
 # 2. Argue about the forecast, the coverage and the team each option needs, not the token price.
-# 3. Leaving is a cost the Ministry will pay one day, and it differs by option: O1 is the dearest to leave.
+# 3. Leaving is a cost the ministry will pay one day, and it differs by option: O1 is the dearest to leave.
 # </details>
 #
 # **Carry forward.** The options table and the sensitivity table are the cost section of the options paper.

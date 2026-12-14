@@ -7,18 +7,18 @@
 #
 # Day 3 · Session 3 (Tenancy and shared capacity) · 25 min.
 #
-# In the pilot, all nine teams shared one gateway key, one budget and the Ministry-hosted model's capacity. You
+# In the pilot, all nine teams shared one gateway key, one budget and the ministry-hosted model's capacity. You
 # replay one working hour three times, with a leaked key, a noisy neighbour and a runaway agent, first under
 # the pilot's shared model, then under a tenancy model you design: a key per team, a cap on each team's share of
-# the Ministry-hosted model, a budget per key and revocation of a key that spikes. The measure is what happens
+# the ministry-hosted model, a budget per key and revocation of a key that spikes. The measure is what happens
 # to the teams that did nothing wrong.
 #
-# **Reference state.** `asas_tenancy.py`: a deterministic minute-by-minute replay of nine teams' demand, with
+# **Reference state.** `tenancy.py`: a deterministic minute-by-minute replay of nine teams' demand, with
 # the three incidents. No data from earlier labs.
 #
 # **Tasks**
 # - [ ] 1 · Replay the three incidents on the shared model (5')
-# - [ ] 2 · A capped share of the Ministry-hosted model (7')
+# - [ ] 2 · A capped share of the ministry-hosted model (7')
 # - [ ] 3 · Your tenancy model: keys, budgets, revocation (6')
 # - [ ] 4 · The incident table: who was harmed (7')
 # - [ ] ✱ Stretch · The cap that costs the culprit least
@@ -40,8 +40,8 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import asas as A
-import asas_tenancy as T
+import labkit as A
+import tenancy as T
 
 INCIDENTS = list(T.INCIDENTS)
 print("own-model capacity:", T.OWN_CAPACITY, "requests a minute; incidents:")
@@ -62,12 +62,12 @@ for inc in INCIDENTS:
     print(f"{inc:16s}", T.bystanders(T.run(shared, inc)))
 
 # %% [markdown]
-# 🔍 **Look at** the leaked key and the runaway agent: neither touches the Ministry-hosted model, and both cut
+# 🔍 **Look at** the leaked key and the runaway agent: neither touches the ministry-hosted model, and both cut
 # every team off paid models, because one shared budget runs out for everyone. With one shared key, the only
 # way to stop the leak is to revoke the key all nine teams use.
 
 # %% [markdown]
-# ## 2 · A capped share of the Ministry-hosted model (7')
+# ## 2 · A capped share of the ministry-hosted model (7')
 #
 # ✏️ **Exercise** · Write `capped(demand, capacity, cap)`: no team gets more than `cap` times the capacity in a
 # minute; capacity a team does not use goes to the others, still under the cap (fill the smallest demands

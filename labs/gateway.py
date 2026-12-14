@@ -1,4 +1,4 @@
-"""The Asas gateway: a small, in-process AI gateway for the AE-402 labs.
+"""The platform gateway: a small, in-process AI gateway for the AE-402 labs.
 
 It does what a gateway product does (LiteLLM and agentgateway are examples), in about 150 lines a
 participant can read: one door for every model call, with keys per team, rate limits and budgets,
@@ -13,7 +13,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
-import asas as A
+import labkit as A
 
 NATIONAL_ID = re.compile(r"\b[12]\d{9}\b")      # the ten-digit identity number format
 SECRET_MARK = re.compile(r"\[SECRET\]|tender \d+", re.I)

@@ -1,4 +1,4 @@
-# 7. Cache Muyassir's answers to frequent questions
+# 7. Cache the permits assistant's answers to frequent questions
 
 - Status: accepted
 - Date: 2026-10-20

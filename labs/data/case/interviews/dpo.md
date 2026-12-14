@@ -2,7 +2,7 @@
 
 Interviewer: the solution architect. Duration 30 minutes.
 
-- "Most of what Muyassir reads is the building code and the regulations. Those are published."
+- "Most of what the permits assistant reads is the building code and the regulations. Those are published."
 - [S15] "So I assume the documents can go to any model the platform offers; please confirm with me which
   ones are really published."
 - [S12] "Applicant files are a different matter. They hold national identity numbers, property deeds and

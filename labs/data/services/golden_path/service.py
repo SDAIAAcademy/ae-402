@@ -1,4 +1,4 @@
-"""A retrieval service on the Asas golden path (synthetic).
+"""A retrieval service on the platform golden path (synthetic).
 
 Its settings live in service.json, which the template writes from the team's answers. Every answer is
 traced to traces.jsonl with a hash of the question, never its text.

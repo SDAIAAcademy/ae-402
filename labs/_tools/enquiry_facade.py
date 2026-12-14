@@ -1,6 +1,6 @@
 """Synthetic week-5 log of the enquiry facade, and the decision each capability's numbers support.
 
-Muyassir takes over from the Ministry's guided search capability by capability, behind one
+The permits assistant takes over from the ministry's guided search capability by capability, behind one
 enquiry endpoint that routes each question by its capability. This script writes the facade's
 routing table and one week of graded samples (seed 402), then applies the course's rules:
 
@@ -28,7 +28,7 @@ OUT = LABS / "data" / "migration"
 SEED = 402
 SAMPLE = 200
 
-# capability, weekly requests, share routed to Muyassir in week 5, true correct rate new/legacy,
+# capability, weekly requests, share routed to the permits assistant in week 5, true correct rate new/legacy,
 # true hand-over rate new/legacy, weeks with no legacy traffic, rollback window open (weeks left)
 CAPS = [
     ("status", 5200, 1.00, 0.95, 0.90, 0.03, 0.06, 4, 0),
@@ -97,8 +97,8 @@ def main() -> None:
     routes = [
         {
             "capability": r["capability"],
-            "route": "muyassir" if r["share_new"] == 1 else ("split" if r["share_new"] > 0 else "legacy"),
-            "share_to_muyassir": r["share_new"],
+            "route": "permits_assistant" if r["share_new"] == 1 else ("split" if r["share_new"] > 0 else "legacy"),
+            "share_to_permits_assistant": r["share_new"],
             "rollback": "flip route to legacy" if r["share_new"] > 0 else "none needed",
         }
         for r in rows
@@ -112,7 +112,7 @@ def main() -> None:
               f"hand-over new {r['new_handover']} legacy {r['legacy_handover']}  -> {r['decision']}")
     total = sum(r["requests"] for r in rows)
     to_new = sum(r["requests"] * r["share_new"] for r in rows)
-    print(f"  share of all enquiries on Muyassir: {to_new / total:.3f} of {total}")
+    print(f"  share of all enquiries on the permits assistant: {to_new / total:.3f} of {total}")
 
     # Parallel case: the reports team moves routing from a rule list to the classifier,
     # category by category, behind its intake endpoint.

@@ -7,9 +7,9 @@
 #
 # Day 1 · Session 2 (Quality attributes with numbers) · 25 min.
 #
-# The brief says Muyassir must be "fast, accurate and available at all times". None of that can be tested. You
+# The brief says the permits assistant must be "fast, accurate and available at all times". None of that can be tested. You
 # turn it into quality-attribute scenarios with six parts and a number, write five of them (answer quality and
-# human oversight included), and test each one against 400 measured requests of the Muyassir pilot. The result
+# human oversight included), and test each one against 400 measured requests of the permits-assistant pilot. The result
 # is a scenario sheet a reviewer can test any later design against.
 #
 # **Reference state.** The reference sort of Lab 1.1 (`data/reference/drivers_key.json`), the pilot
@@ -42,7 +42,7 @@ sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import asas as A
+import labkit as A
 
 pilot = A.read_csv("pilot/pilot_requests.csv")
 print(pilot.head().to_string(index=False))
@@ -83,7 +83,7 @@ def lint(s: dict) -> list[str]:
 
 REFERENCE = {s["id"]: s for s in A.reference("scenarios")}
 print("Q2:", lint(REFERENCE["Q2"]) or "testable")
-brief = {"source": "users", "stimulus": "use Muyassir", "environment": "always", "artefact": "Muyassir",
+brief = {"source": "users", "stimulus": "use the permits assistant", "environment": "always", "artefact": "The permits assistant",
          "response": "it must be fast, accurate and available", "measure": None}
 print("brief:", lint(brief))
 
@@ -100,15 +100,15 @@ def fix_vague() -> list[dict]:
     # BEGIN SOLUTION
     return [
         {"id": "V1", "attribute": "latency", "source": "an engineering office", "stimulus": "asks a question",
-         "environment": "a normal working day", "artefact": "Muyassir", "response": "returns a complete answer",
+         "environment": "a normal working day", "artefact": "The permits assistant", "response": "returns a complete answer",
          "measure": {"metric": "latency_ms", "stat": "p95", "op": "<=", "target": 4000, "where": ""}},
         {"id": "V2", "attribute": "answer quality", "source": "an applicant",
-         "stimulus": "asks a requirements question", "environment": "normal operation", "artefact": "Muyassir",
+         "stimulus": "asks a requirements question", "environment": "normal operation", "artefact": "The permits assistant",
          "response": "answers and cites the clause it used",
          "measure": {"metric": "correct", "stat": "mean", "op": ">=", "target": 0.90,
                      "where": "question_type == 'requirements'"}},
         {"id": "V3", "attribute": "availability", "source": "an applicant", "stimulus": "opens the assistant",
-         "environment": "working hours over a month", "artefact": "Muyassir and the Asas gateway",
+         "environment": "working hours over a month", "artefact": "The permits assistant and the platform gateway",
          "response": "accepts the question",
          "measure": {"metric": "availability", "stat": "mean", "op": ">=", "target": 0.995, "where": ""}},
     ]
@@ -132,7 +132,7 @@ A.check(all(not lint(s) for s in fixed if s["measure"]["metric"] in pilot.column
 # %% [markdown]
 # ## 3 · Write five scenarios (8')
 #
-# ✏️ **Exercise** · Five scenarios for Muyassir, one each for **answer quality**, **latency**, **cost**,
+# ✏️ **Exercise** · Five scenarios for the permits assistant, one each for **answer quality**, **latency**, **cost**,
 # **privacy** and **human oversight**, each passing `lint` with a metric the pilot measures. Use the
 # statements of Lab 1.1: S05, S07, S12, S14 and the SAR 1.2 million cap are all in here somewhere. `where`
 # narrows the measure to some rows (a pandas query), or is empty.
@@ -218,7 +218,7 @@ def peak_scenario() -> dict:
     # BEGIN SOLUTION
     return {"id": "Q6", "attribute": "latency under peak", "source": "an engineering office",
             "stimulus": "asks a question", "environment": "twice the normal traffic, two weeks after a fee change",
-            "artefact": "Muyassir through the Asas gateway", "response": "returns a complete answer",
+            "artefact": "The permits assistant through the platform gateway", "response": "returns a complete answer",
             "measure": {"metric": "latency_ms", "stat": "p95", "op": "<=", "target": 6000, "where": ""}}
     # END SOLUTION
 

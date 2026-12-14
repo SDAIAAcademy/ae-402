@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 4 (Decision records) · 25 min.
 #
-# You record two of Muyassir's decisions in the course's template (MADR with a review trigger), check them with
+# You record two of the permits assistant's decisions in the course's template (MADR with a review trigger), check them with
 # a lint, then challenge a peer's record the way the room will: is every consequence there, the bad ones
 # included, and would anyone know when to reopen it?
 #
@@ -18,7 +18,7 @@
 #
 # **Tasks**
 # - [ ] 1 · Read the template and run the lint (4')
-# - [ ] 2 · Record one: where Muyassir's model runs (8')
+# - [ ] 2 · Record one: where the permits assistant's model runs (8')
 # - [ ] 3 · Record two: no reranking for status questions (6')
 # - [ ] 4 · Challenge a peer's record (7')
 # - [ ] ✱ Stretch · The decision log index
@@ -40,7 +40,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import re
-import asas as A
+import labkit as A
 
 # %% [markdown]
 # ## 1 · Read the template and run the lint (4')
@@ -85,10 +85,10 @@ def lint(md: str) -> list[str]:
     return problems
 
 # %% [markdown]
-# ## 2 · Record one: where Muyassir's model runs (8')
+# ## 2 · Record one: where the permits assistant's model runs (8')
 #
 # The facts. Lab 2.2: at the base forecast O1 (a model hosted in the Kingdom, paid per token) costs about
-# SAR 6.79 million over three years with people and exit, O2 (Ministry-hosted) SAR 7.91 million; O2 catches up only
+# SAR 6.79 million over three years with people and exit, O2 (ministry-hosted) SAR 7.91 million; O2 catches up only
 # near 810,000 requests a month at double the token price. Lab 2.3: O1 is the dearest to leave (SAR 540,000) and the
 # ranking flips to O2 when exit cost weighs 0.13 instead of 0.10. Lab 1.3: Restricted prompts may go to a cloud
 # region in the Kingdom (S12 holds). ✏️ **Exercise** · Fill the record as a dict with the keys `render` uses.
@@ -97,13 +97,13 @@ def lint(md: str) -> list[str]:
 def record_hosting() -> dict:
     # BEGIN SOLUTION
     return {
-        "number": 1, "title": "Host Muyassir's answer model in a cloud region in the Kingdom (O1)",
-        "status": "accepted", "date": "2026-11-17", "deciders": "Solution architect, head of the Asas platform team",
-        "context": "Muyassir needs a generative answer model for Restricted prompts. Three options were costed over "
+        "number": 1, "title": "Host the permits assistant's answer model in a cloud region in the Kingdom (O1)",
+        "status": "accepted", "date": "2026-11-17", "deciders": "Solution architect, head of the platform team",
+        "context": "The permits assistant needs a generative answer model for Restricted prompts. Three options were costed over "
                    "three years on the base forecast (Lab 2.2) and scored with exit cost (Lab 2.3).",
         "drivers": ["S12: applicant files stay in the Kingdom", "S04: first-year run cost under SAR 1.2 million",
                     "Q1 answer quality and Q2 latency", "Three-year cost and exit cost"],
-        "options": ["O1: model hosted in the Kingdom, paid per token", "O2: open-weight model hosted by the Ministry",
+        "options": ["O1: model hosted in the Kingdom, paid per token", "O2: open-weight model hosted by the ministry",
                     "O3: guided search and a document checklist"],
         "chosen": "O1",
         "because": "it is the cheapest over three years (SAR 6.79 million against 7.91 and 12.28), meets S12 and "
@@ -216,7 +216,7 @@ A.check(len(lint(peer)) >= 2, "the lint finds at least two problems in record 00
 # ## ✱ Stretch · The decision log index
 #
 # The outcome asks for at least six records. Write the index of the log: number, title, status, date and
-# trigger of each record you have, in a Markdown table, and list four more decisions Muyassir needs.
+# trigger of each record you have, in a Markdown table, and list four more decisions the permits assistant needs.
 
 # %%
 def log_index() -> str:

@@ -7,22 +7,22 @@
 #
 # Day 4 · Session 1 (Golden paths) · 25 min.
 #
-# The permits team wrote a retrieval service for Muyassir. It works, and everything another team would change
+# The permits team wrote a retrieval service for the permits assistant. It works, and everything another team would change
 # is hard-coded in it; its evaluation is a script someone may run. The head of the platform team wants it as the platform's
 # golden path: a Copier template any team can generate a service from, with the evaluation gate, the
 # classification check and tracing **on by default**, and a way to switch the evaluation off that everyone can
-# see. You write the template's questions and their guard rails, generate Kashif's service from it, and run
+# see. You write the template's questions and their guard rails, generate the inspections assistant's service from it, and run
 # its gates as the pipeline would.
 #
 # **Reference state.** `data/services/permits_rag/` (the permits team's service), `data/services/golden_path/`
 # (the service and gates already rewritten to read `service.json`) and `data/services/inspections_kb/`
-# (Kashif's documents and evaluation set), all synthetic. Model calls are scripted stand-ins: no key, no
+# (the inspections assistant's documents and evaluation set), all synthetic. Model calls are scripted stand-ins: no key, no
 # download. Nothing from Day 3.
 #
 # **Tasks**
 # - [ ] 1 · What the permits team hard-coded (4')
 # - [ ] 2 · The template: questions with guard rails (9')
-# - [ ] 3 · Generate Kashif's service and run its gates (7')
+# - [ ] 3 · Generate the inspections assistant's service and run its gates (7')
 # - [ ] 4 · A register of the gates switched off (5')
 # - [ ] ✱ Stretch · Refuse an evaluation set without Arabic
 
@@ -44,7 +44,7 @@ sys.path.insert(0, os.getcwd())
 
 import json, re, shutil
 import copier
-import asas as A
+import labkit as A
 
 SRC = A.DATA / "services"
 print((SRC / "permits_rag/service.py").read_text(encoding="utf-8")[:900])
@@ -147,7 +147,7 @@ gate_off_reason:
 
 # %%
 OUT = A.lab_dir("D4_1", reset=True)
-TPL = OUT / "asas-retrieval-template"
+TPL = OUT / "platform-retrieval-template"
 
 
 def build_template(files: dict[str, str]) -> Path:
@@ -191,17 +191,17 @@ if files:
     A.check(len(refused) == 2, "the template refuses Restricted data to an external model and a score below 0.80")
 
 # %% [markdown]
-# ## 3 · Generate Kashif's service and run its gates (7')
+# ## 3 · Generate the inspections assistant's service and run its gates (7')
 #
-# ✏️ **Exercise** · Generate `kashif-kb` for the inspections team (T03, Restricted, `ksa-general-m`, default
-# gates), replace the template's example document and evaluation set with Kashif's from
+# ✏️ **Exercise** · Generate `inspections-kb` for the inspections team (T03, Restricted, `ksa-general-m`, default
+# gates), replace the template's example document and evaluation set with the inspections assistant's from
 # `inspections_kb/`, and run `python checks.py` in the generated folder as the pipeline would. Return the
 # process's exit code and output.
 
 # %%
-def kashif_service() -> tuple[int, str]:
+def inspections_service() -> tuple[int, str]:
     # BEGIN SOLUTION
-    svc = generate("kashif-kb", {"team": "T03", "classification": "Restricted", "model_alias": "ksa-general-m"})
+    svc = generate("inspections-kb", {"team": "T03", "classification": "Restricted", "model_alias": "ksa-general-m"})
     shutil.rmtree(svc / "docs")
     shutil.copytree(SRC / "inspections_kb/docs", svc / "docs")
     shutil.copy(SRC / "inspections_kb/eval_set.jsonl", svc / "eval_set.jsonl")
@@ -212,12 +212,12 @@ def kashif_service() -> tuple[int, str]:
 # %%
 if files:
     try:
-        code, output = kashif_service()
+        code, output = inspections_service()
         print(output)
-        A.check(code == 0 and "evaluation      pass" in output, "Kashif's service passes its three gates")
-        cfg = json.loads((OUT / "services/kashif-kb/service.json").read_text(encoding="utf-8"))
+        A.check(code == 0 and "evaluation      pass" in output, "The inspections assistant's service passes its three gates")
+        cfg = json.loads((OUT / "services/inspections-kb/service.json").read_text(encoding="utf-8"))
         A.check(cfg["evaluation"]["enabled"] and cfg["tracing"], "the gates are on without anyone asking for them")
-        print((OUT / "services/kashif-kb/traces.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+        print((OUT / "services/inspections-kb/traces.jsonl").read_text(encoding="utf-8").splitlines()[-1])
     except NotImplementedError:
         print("(exercise not done)")
 
@@ -271,7 +271,7 @@ if files:
 # %% [markdown]
 # ## ✱ Stretch · Refuse an evaluation set without Arabic
 #
-# Kashif's evaluation set is in English, and its users read Arabic. Add a question `eval_languages` (choices
+# The inspections assistant's evaluation set is in English, and its users read Arabic. Add a question `eval_languages` (choices
 # `ar`, `en`, `ar+en`, default `ar+en`) whose validator refuses `en`, and show that the template now refuses it.
 
 # %%
@@ -281,7 +281,7 @@ def arabic_required() -> str:
   type: str
   choices: [ar, en, ar+en]
   default: ar+en
-  validator: "{% if 'ar' not in eval_languages %}the Ministry's users read Arabic: evaluate in Arabic{% endif %}"
+  validator: "{% if 'ar' not in eval_languages %}the ministry's users read Arabic: evaluate in Arabic{% endif %}"
 """
     (TPL / "copier.yml").write_text(files["copier.yml"] + extra, encoding="utf-8")
     try:
@@ -312,5 +312,5 @@ except (NotImplementedError, TypeError):
 #    services; a copy has no way back to the template.
 # </details>
 #
-# **Carry forward.** `artifacts/D4_1/asas-retrieval-template/` is the golden-path template of the capstone's
+# **Carry forward.** `artifacts/D4_1/platform-retrieval-template/` is the golden-path template of the capstone's
 # platform slice.

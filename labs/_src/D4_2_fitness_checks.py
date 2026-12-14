@@ -40,7 +40,7 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import asas as A
+import labkit as A
 
 DESIGNS = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((A.DATA / "designs").glob("*.json"))}
 print(list(DESIGNS))

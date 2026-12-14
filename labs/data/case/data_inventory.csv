@@ -5,7 +5,7 @@ D03,Permit fee schedule (published),permits,0,Public
 D04,"Applicant files: forms, national identity numbers",permits,1,Restricted
 D05,Property deeds and site plans attached to applications,permits,1,Restricted
 D06,Application status records,permits,1,Restricted
-D07,Muyassir conversation logs,permits,1,
+D07,Permits-assistant conversation logs,permits,1,
 D08,Inspector notes on applications,inspections,1,Restricted
 D09,Draft circulars not yet published,permits,0,
 D10,Anonymised monthly permit statistics,permits,0,Public
@@ -21,5 +21,5 @@ D19,Survey records of state land,land,0,Secret
 D20,Call-centre recordings,contact,1,Restricted
 D21,Staff HR policies,staff,0,Public
 D22,Staff leave and payroll questions,staff,1,Restricted
-D23,"Asas usage logs (key, team, tokens)",platform,0,Restricted
+D23,"Platform usage logs (key, team, tokens)",platform,0,Restricted
 D24,Model evaluation results,platform,0,Public

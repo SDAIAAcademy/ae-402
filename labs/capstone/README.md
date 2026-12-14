@@ -1,6 +1,6 @@
 # Capstone · an architecture for one ministry service and its platform slice
 
-Choose one of the three services in `briefs/` (Lab 4.4, step 4). All of them run on Asas; all data is
+Choose one of the three services in `briefs/` (Lab 4.4, step 4). All of them run on the platform; all data is
 synthetic. You work alone, in a public GitHub repository of your own, and defend it before a panel that
 includes a data architect: 10 minutes of talk, 8 of questions.
 

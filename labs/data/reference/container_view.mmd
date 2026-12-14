@@ -1,10 +1,10 @@
 flowchart LR
   applicant(["Applicant"])
   inspector(["Inspector"])
-  subgraph muyassir["Muyassir"]
+  subgraph permits_assistant["Permits assistant"]
     portal["Permits portal widget<br/>Web<br/>hosting: ministry"]
-    orchestrator["Muyassir service<br/>Python<br/>hosting: ministry"]
-    gateway["Asas gateway<br/>AI gateway<br/>hosting: ministry"]
+    orchestrator["Permits-assistant service<br/>Python<br/>hosting: ministry"]
+    gateway["Platform gateway<br/>AI gateway<br/>hosting: ministry"]
     index["Regulations index<br/>Vector and keyword index<br/>hosting: ministry"]
     reranker["Reranker<br/>Cross-encoder<br/>hosting: ministry"]
     answer_model["Answer model<br/>ksa-general-m<br/>hosting: ksa_cloud"]

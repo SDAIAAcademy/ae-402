@@ -7,16 +7,16 @@
 #
 # Day 1 · Session 4 (Views as code) · 25 min.
 #
-# You generate Muyassir's context and container views as Mermaid text from one model file, so the diagrams
+# You generate the permits assistant's context and container views as Mermaid text from one model file, so the diagrams
 # change in a pull request like any other code, then trace one request through every hop and add up its
 # latency and its cost against scenario Q2 (p95 under 4,000 ms) and Q3 (under SAR 0.05).
 #
-# **Reference state.** `data/case/muyassir_model.json` (people, external systems, containers, relations) and
+# **Reference state.** `data/case/permits_assistant_model.json` (people, external systems, containers, relations) and
 # `data/case/request_hops.csv` (measured p50 and p95 per hop, tokens, the case's price card). Nothing from
 # earlier labs.
 #
 # **Tasks**
-# - [ ] 1 · Read the model of Muyassir (3')
+# - [ ] 1 · Read the model of the permits assistant (3')
 # - [ ] 2 · The context view as Mermaid (7')
 # - [ ] 3 · The container view, with hosting on every box (7')
 # - [ ] 4 · One request end to end: latency and cost (8')
@@ -40,13 +40,13 @@ sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import asas as A
+import labkit as A
 
-model = A.read_json("case/muyassir_model.json")
+model = A.read_json("case/permits_assistant_model.json")
 hops = A.read_csv("case/request_hops.csv")
 
 # %% [markdown]
-# ## 1 · Read the model of Muyassir (3')
+# ## 1 · Read the model of the permits assistant (3')
 #
 # One file holds the elements and the relations. Both views below are generated from it: a box drawn by
 # hand in a slide tool cannot be checked, a box generated from a model can.
@@ -60,7 +60,7 @@ inside = {c["id"] for c in model["containers"]}
 # %% [markdown]
 # ## 2 · The context view as Mermaid (7')
 #
-# ✏️ **Exercise** · The context view shows Muyassir as **one** box, with the people and external systems
+# ✏️ **Exercise** · The context view shows the permits assistant as **one** box, with the people and external systems
 # around it. Write `context_view(model)` returning Mermaid `flowchart LR` text: one node per person, per
 # external system and one for the system; one edge `a -->|label| b` per relation, where any container is
 # replaced by the system. Drop edges that become a box talking to itself, and duplicates.
@@ -97,13 +97,13 @@ except NotImplementedError:
 print(context)
 ctx_edges = edges(context)
 A.check(not any(a in inside or b in inside for a, b in ctx_edges), "no container appears in the context view")
-A.check(("applicant", "muyassir") in ctx_edges and ("muyassir", "permits") in ctx_edges,
-        "applicant to Muyassir, Muyassir to the permits system")
+A.check(("applicant", "permits_assistant") in ctx_edges and ("permits_assistant", "permits") in ctx_edges,
+        "applicant to the permits assistant, the permits assistant to the permits system")
 
 # %% [markdown]
 # ## 3 · The container view, with hosting on every box (7')
 #
-# ✏️ **Exercise** · Now open the box. Write `container_view(model)`: a `subgraph` for Muyassir holding one
+# ✏️ **Exercise** · Now open the box. Write `container_view(model)`: a `subgraph` for the permits assistant holding one
 # node per container, labelled with its name, technology and **hosting** (`ministry`, `ksa_cloud`,
 # `external`), and every relation as an edge with its label and protocol. Hosting on every box is what lets
 # a reviewer check placement against Lab 1.3 by reading the diagram.
@@ -172,7 +172,7 @@ A.check(b["p95_sum_ms"] == ref["p95_sum_ms"] and abs(b["cost_sar"] - ref["cost_s
 over = b["p95_sum_ms"] - 4000
 print(f"Q2 target 4000 ms: the request is over by {over} ms on the sum of p95s; Q3 (SAR 0.05) holds")
 doc = A.lab_dir("D1_4") / "architecture.md"
-doc.write_text("# Muyassir: views and one request\n\n## Context\n\n```mermaid\n" + context + "\n```\n\n"
+doc.write_text("# The permits assistant: views and one request\n\n## Context\n\n```mermaid\n" + context + "\n```\n\n"
                "## Containers\n\n```mermaid\n" + containers + "\n```\n\n## One request\n\n"
                + A.md_table(hops[["component", "step", "p50_ms", "p95_ms"]]) + "\n", encoding="utf-8")
 print("saved", doc.relative_to(A.LABS).as_posix())
@@ -205,7 +205,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why does the context view show Muyassir as a single box?
+# 1. Why does the context view show the permits assistant as a single box?
 # 2. Why is hosting written on the container boxes and not in a separate table?
 # 3. Can you add p95s to get the p95 of the request? What does the sum give you instead?
 #

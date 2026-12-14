@@ -40,7 +40,7 @@ sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import asas as A
+import labkit as A
 
 factors = A.read_csv("options/exit_factors.csv")
 criteria = A.read_json("options/criteria.json")
@@ -166,7 +166,7 @@ def requirements() -> list[str]:
     return [
         "The provider shall export all indexed documents, their embeddings and metadata in an open format "
         "(JSON Lines or Parquet) within 10 working days of a request, at no extra charge.",
-        "The service shall expose an OpenAI-compatible chat interface, and the Ministry shall be able to end "
+        "The service shall expose an OpenAI-compatible chat interface, and the ministry shall be able to end "
         "the contract with 90 days' notice and no fee after the first 12 months.",
     ]
     # END SOLUTION
@@ -191,7 +191,7 @@ print("lint of a weak one:", lint_requirement("The provider will make data avail
 # %%
 def third_requirement() -> str:
     # BEGIN SOLUTION
-    return ("Evaluation sets and every evaluation result shall be stored in the Ministry's repository in "
+    return ("Evaluation sets and every evaluation result shall be stored in the ministry's repository in "
             "JSON Lines, and the provider's console shall not be their only copy.")
     # END SOLUTION
 

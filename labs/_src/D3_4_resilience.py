@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 4 (Resilience across sites and zones) · 25 min.
 #
-# Muyassir's own containers and stores run at the Ministry's main data centre; its answer model runs in one zone of
+# The permits assistant's own containers and stores run at the ministry's main data centre; its answer model runs in one zone of
 # a cloud region in the Kingdom. The sponsor's new scenario R1 asks for 99.95% of the year's minutes and no
 # interruption longer than 30 minutes. You compute what the textbook formulas promise, replay a year of outages
 # against five topologies, check each data store's recovery targets, remove what the placement rule forbids, and
@@ -42,7 +42,7 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import asas as A
+import labkit as A
 
 sites = A.read_csv("resilience/sites.csv")
 outages = A.read_csv("resilience/outages.csv")
@@ -120,7 +120,7 @@ A.check(abs(naive_t3 - ref["naive_t3"]) < 1e-7, "the formulas give the reference
 # %% [markdown]
 # ## 2 · Replay a year of outages (7')
 #
-# A topology has a **stack** (Muyassir's containers and stores) and a **model**:
+# A topology has a **stack** (the permits assistant's containers and stores) and a **model**:
 #
 # - stack with one site: down when that site is down. With two sites and `failover_min`: when the first is down and
 #   the second up, the service is down for the first `failover_min` minutes of the outage, then runs at the second;
@@ -236,8 +236,8 @@ except NotImplementedError:
 # %% [markdown]
 # ## 4 · Remove what the placement rule forbids, then choose (5')
 #
-# Muyassir's prompts carry application status: Restricted. Policy P-01 lets Restricted data be processed only at the
-# Ministry's sites and in a cloud region in the Kingdom (`A.allowed`).
+# The permits assistant's prompts carry application status: Restricted. Policy P-01 lets Restricted data be processed only at the
+# ministry's sites and in a cloud region in the Kingdom (`A.allowed`).
 #
 # ✏️ **Exercise** · Write `permitted(t)`: every site of the topology, the fallback included, may process Restricted
 # data. Then choose the cheapest permitted topology that meets R1.

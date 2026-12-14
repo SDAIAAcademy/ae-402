@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 1 (Patterns and when each fits) · 25 min.
 #
-# Six needs from the Ministry's teams, six patterns. You match them with fit questions instead of habit, then
+# Six needs from the ministry's teams, six patterns. You match them with fit questions instead of habit, then
 # test the one match that surprises people: routing citizen reports to departments. You train a small classical
 # classifier on 2,400 labelled reports on a laptop processor and compare it, on the same 600 test reports, with
 # a recorded run of a generative model asked the same question.
@@ -42,7 +42,7 @@ sys.path.insert(0, os.getcwd())
 
 import time
 import pandas as pd
-import asas as A
+import labkit as A
 
 needs = A.read_csv("options/needs.csv")
 print(needs.to_string(index=False))
@@ -136,7 +136,7 @@ A.check(classical_acc > 0.90, "the classifier routes more than 90% of the test r
 # ✏️ **Exercise** · Build one table with a row per approach: accuracy on the same 600 reports, mean latency,
 # and the cost of routing the 95,000 reports a month of N2. Use the recorded tokens and the case's price card
 # for the generative model (SAR 8 per million input tokens, SAR 24 per million output tokens). Count the
-# classifier's cost as zero per report: it runs on a server the Ministry already has.
+# classifier's cost as zero per report: it runs on a server the ministry already has.
 
 # %%
 recorded = A.read_csv("options/recorded_generative_run.csv")

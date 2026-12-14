@@ -7,14 +7,14 @@
 #
 # Day 3 · Session 2 (Catalogue, admission and the gateway) · 25 min.
 #
-# Six models are proposed for the Asas catalogue. You admit them on evidence (licence, the Ministry's own
+# Six models are proposed for the platform catalogue. You admit them on evidence (licence, the ministry's own
 # Arabic and English evaluations, data terms), write each admitted model's catalogue entry with the highest
 # level of data it may receive, then give the supplied gateway the policy it lacks: Restricted data never
 # reaches an external model, whatever the request is labelled.
 #
 # **Reference state.** `data/platform/model_candidates.json`, `data/platform/teams.csv`,
-# `data/platform/gateway_tests.json` (nine test requests with the status each must get) and `asas_gateway.py`,
-# the supplied gateway. The models behind it are scripted stand-ins (`asas.StandInModel`): the refusal is
+# `data/platform/gateway_tests.json` (nine test requests with the status each must get) and `gateway.py`,
+# the supplied gateway. The models behind it are scripted stand-ins (`labkit.StandInModel`): the refusal is
 # decided before any model is called, so no key and no download are needed. Nothing from Lab 3.1.
 #
 # **Tasks**
@@ -42,8 +42,8 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import asas as A
-import asas_gateway as G
+import labkit as A
+import gateway as G
 
 cands = A.read_json("platform/model_candidates.json")
 print(cands["note"])
@@ -52,10 +52,10 @@ print(pd.DataFrame(cands["candidates"]).to_string(index=False))
 # %% [markdown]
 # ## 1 · Admission criteria as code (5')
 #
-# ✏️ **Exercise** · Write `admit(candidate)` returning `(True, "")` or `(False, reason)`. The Ministry's
+# ✏️ **Exercise** · Write `admit(candidate)` returning `(True, "")` or `(False, reason)`. The ministry's
 # criteria: the licence allows production use by a government entity; evaluation evidence on **both** the
 # Arabic and the English sets, each at or above the capability's threshold; for a model not hosted by the
-# Ministry, data kept no longer than 30 days and never used for training; a named owner.
+# ministry, data kept no longer than 30 days and never used for training; a named owner.
 
 # %%
 TH = cands["thresholds"]
@@ -122,7 +122,7 @@ except NotImplementedError:
     print("(using reference entries)")
 print(pd.DataFrame(catalogue.values())[["alias", "capability", "hosting", "max_level"]].to_string(index=False))
 A.check(catalogue["ext-frontier-l"]["max_level"] == "Public" and catalogue["own-open-s"]["max_level"] == "Secret",
-        "external models take Public data only; Ministry-hosted models up to Secret")
+        "external models take Public data only; ministry-hosted models up to Secret")
 out = A.lab_dir("D3_2")
 (out / "catalogue.json").write_text(json.dumps(catalogue, indent=1), encoding="utf-8")
 
@@ -196,8 +196,8 @@ if result is not supplied:
 # check is deliberately simple and will miss things a person would see: it is a floor, not a proof.
 
 # %% [markdown]
-# **Optional · a real model behind the external alias.** If you set `ASAS_UPSTREAM_URL`, `ASAS_UPSTREAM_KEY` and
-# `ASAS_UPSTREAM_MODEL` (for example a free model on OpenRouter: `https://openrouter.ai/api/v1` and a model id
+# **Optional · a real model behind the external alias.** If you set `LAB_UPSTREAM_URL`, `LAB_UPSTREAM_KEY` and
+# `LAB_UPSTREAM_MODEL` (for example a free model on OpenRouter: `https://openrouter.ai/api/v1` and a model id
 # ending in `:free`), the next cell puts that hosted model behind the alias `ext-frontier-l` and sends G1 and G4
 # again. G1 gets a real answer; G4 is still refused, before any byte reaches the model. Without the variables the
 # cell says so and moves on.
@@ -205,7 +205,7 @@ if result is not supplied:
 # %%
 hosted = A.upstream_from_env()
 if hosted is None:
-    print("(no ASAS_UPSTREAM_* variables: the stand-ins stay; nothing else in this lab needs a model)")
+    print("(no LAB_UPSTREAM_* variables: the stand-ins stay; nothing else in this lab needs a model)")
 else:
     live = G.Gateway(catalogue=catalogue, keys=G.default_keys(teams),
                      models={**G.default_models(), "ext-frontier-l": hosted}, policies=[classification_policy])
@@ -220,7 +220,7 @@ else:
 # %% [markdown]
 # ## ✱ Stretch · A fallback that respects placement
 #
-# Give the alias `own-open-s` a fallback to `ksa-general-m`, make the Ministry-hosted stand-in fail every
+# Give the alias `own-open-s` a fallback to `ksa-general-m`, make the ministry-hosted stand-in fail every
 # second call, and send two Secret requests from the contracts team. What must happen to the second one?
 
 # %%
@@ -242,13 +242,13 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why admit on the Ministry's own Arabic evaluation instead of a public leaderboard?
+# 1. Why admit on the ministry's own Arabic evaluation instead of a public leaderboard?
 # 2. A request declares Public and holds an identity number. Which wins, the label or the content?
 # 3. Why does the audit log keep a hash of the prompt and not the prompt?
 #
 # <details><summary>Answers</summary>
 #
-# 1. The Ministry's tasks, language variety and documents are what the model will see; a leaderboard measures
+# 1. The ministry's tasks, language variety and documents are what the model will see; a leaderboard measures
 #    something else, and says nothing about the licence.
 # 2. The higher of the two: the policy takes the highest level it can see.
 # 3. The log must prove what happened without becoming a second copy of Restricted data; a hash proves that a

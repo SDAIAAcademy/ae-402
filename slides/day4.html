@@ -8,10 +8,10 @@
   <div class="kicker">Review of Day 3</div>
   <h2>Which control contains a leaked key to one team?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Asas moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?</p>
+    <p class="lead">The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?</p>
     <div class="opts">
       <div class="opt" data-ok>Revoking that team's key when its rate spikes, under per-team budgets</div>
-      <div class="opt" data-why="Contains capacity incidents; the leak spends money on a paid model and takes no shared capacity">A cap on each team's share of the Ministry-hosted model</div>
+      <div class="opt" data-why="Contains capacity incidents; the leak spends money on a paid model and takes no shared capacity">A cap on each team's share of the ministry-hosted model</div>
       <div class="opt" data-why="Delays the outage: a larger shared pot still runs out for everyone">A larger shared budget for the hour</div>
       <div class="opt" data-why="Decides who pays afterwards; it stops nothing during the hour">A showback that names the planning team</div>
     </div>
@@ -33,7 +33,7 @@
     <div class="card c-purple"><h4>Optional, and visible</h4><p class="small mb0">A team may leave the path; the platform sees who did and why.</p></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> A golden path that is harder than doing it yourself. Teams route around it, and the gates go with it.</div>
-  <aside class="notes"><p>The CNCF platforms paper calls these templates and documentation for a paved road. Backstage software templates and Copier fill the same slot: Backstage when there is a developer portal, Copier when a command line and a repository are enough. Asas has no portal, so the lab uses Copier.</p><p>Sources: CNCF Platforms White Paper; Backstage software templates; Copier documentation.</p></aside>
+  <aside class="notes"><p>The CNCF platforms paper calls these templates and documentation for a paved road. Backstage software templates and Copier fill the same slot: Backstage when there is a developer portal, Copier when a command line and a repository are enough. The platform has no portal, so the lab uses Copier.</p><p>Sources: CNCF Platforms White Paper; Backstage software templates; Copier documentation.</p></aside>
 </section>
 
 <section class="slide" id="hard-coded" data-lo="LO5" data-label="Hard-coded">
@@ -69,7 +69,7 @@
 
 <section class="slide" id="three-gates" data-lo="LO5" data-label="Three gates">
   <div class="kicker">Measured in Lab 4.1</div>
-  <h2>Kashif's generated service passes three gates nobody on its team wrote</h2>
+  <h2>The inspections assistant's generated service passes three gates nobody on its team wrote</h2>
   <div class="trace s">
     <div class="ev result"><b>evaluation</b>pass · retrieval hit rate 1.00 against 0.85 on 10 questions</div>
     <div class="ev result"><b>classification</b>pass · Restricted data to ksa-general-m (ksa_cloud)</div>
@@ -77,7 +77,7 @@
     <div class="ev final"><b>pipeline</b>exit code 0</div>
   </div>
   <p class="small mt">The trace line carries the service, the team, the level and a hash of the question.</p>
-  <aside class="notes"><p>The inspections team supplied its documents and its evaluation set, nothing else. A hit rate of 1.00 on ten synthetic questions says the plumbing works, not that Kashif is good: the evaluation set is the team's to grow.</p></aside>
+  <aside class="notes"><p>The inspections team supplied its documents and its evaluation set, nothing else. A hit rate of 1.00 on ten synthetic questions says the plumbing works, not that the inspections assistant is good: the evaluation set is the team's to grow.</p></aside>
 </section>
 
 <section class="slide" id="gate-off" data-lo="LO5" data-label="Gate off">
@@ -150,12 +150,12 @@
 <section class="slide" id="design-data" data-lo="LO5" data-label="Design as data">
   <div class="kicker">A design file</div>
   <h2>The design names hosting, levels and pipeline stages</h2>
-  <pre class="code s" data-file="designs/inspections.json"><code class="language-json">{"service": "kashif", "team": "T03", "classification": "Restricted",
+  <pre class="code s" data-file="designs/inspections.json"><code class="language-json">{"service": "inspections_assistant", "team": "T03", "classification": "Restricted",
  "components": [
   {"id": "vision", "kind": "model", "model": "ksa-vision-x",
    "hosting": "ksa_cloud", "fallback": "vision_ext"},
   {"id": "vision_ext", "kind": "model", "model": "ext-vision-q", "hosting": "external"}],
- "flows": [{"id": "F2", "from": "kashif", "to": "vision", "level": "Restricted"}],
+ "flows": [{"id": "F2", "from": "inspections_assistant", "to": "vision", "level": "Restricted"}],
  "pipeline": [{"stage": "test"},
   {"stage": "evaluate", "blocking": true, "min_score": 0.8, "sets": ["en"]},
   {"stage": "deploy"}]}</code></pre>
@@ -180,10 +180,10 @@
   <div class="kicker">The placement check</div>
   <h2>Follow every fallback: it is where the data goes when things fail</h2>
   <div class="trace s">
-    <div class="ev user"><b>F2</b>kashif → vision · Restricted</div>
+    <div class="ev user"><b>F2</b>inspections_assistant → vision · Restricted</div>
     <div class="ev result"><b>vision</b>ksa-vision-x · ksa_cloud · allowed</div>
     <div class="ev guard"><b>fallback</b>vision_ext · ext-vision-q · external · not allowed</div>
-    <div class="ev final"><b>FAIL</b>kashif: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external</div>
+    <div class="ev final"><b>FAIL</b>inspections_assistant: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external</div>
   </div>
   <aside class="notes"><p>The container view looks compliant: the primary model is in the Kingdom. The same lesson as Lab 3.2's stretch, now at design time: a fallback must pass the same rule as the first choice.</p></aside>
 </section>
@@ -211,14 +211,14 @@
     </ul>
     <div class="card c-purple"><h4>So</h4><p class="small mb0">Checks catch what can be read from the file on every commit; a review asks whether the file and the design are right, once per design.</p></div>
   </div>
-  <aside class="notes"><p>The stretch adds a third check, for an Arabic evaluation set; Kashif fails it. The first bullet is the bridge to the next two slides: declare the platform as code and compare it with what runs. The review in Session 3 finds what no check could.</p></aside>
+  <aside class="notes"><p>The stretch adds a third check, for an Arabic evaluation set; the inspections assistant fails it. The first bullet is the bridge to the next two slides: declare the platform as code and compare it with what runs. The review in Session 3 finds what no check could.</p></aside>
 </section>
 
 <section class="slide" id="declared-deployed" data-lo="LO5" data-label="Declared and deployed">
   <div class="kicker">Infrastructure as code</div>
   <h2>Declare the platform in reviewed code, and drift becomes a diff you can read</h2>
   <table class="t small">
-    <tr><th>Asas setting</th><th>Declared, reviewed</th><th>Deployed</th><th>How it changed</th></tr>
+    <tr><th>Platform setting</th><th>Declared, reviewed</th><th>Deployed</th><th>How it changed</th></tr>
     <tr class="hl"><td>fallback of ksa-general-m</td><td>own-open-s</td><td>ext-frontier-l</td><td>by hand in an outage, no ticket</td></tr>
     <tr><td>reports team budget, SAR a month</td><td>18,000</td><td>24,000</td><td>by hand, emergency ticket approved</td></tr>
     <tr><td>audit log retention, days</td><td>365</td><td>90</td><td>by hand to free storage, no ticket</td></tr>
@@ -276,15 +276,15 @@
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Risk themes</b>tied to the drivers</div>
   </div>
-  <aside class="notes"><p>The Architecture Tradeoff Analysis Method from the SEI runs over days with stakeholders; the lab runs its core in 25 minutes on one design. The Ministry adds one tag of its own, non-compliance, for a finding that breaks a written standard.</p><p>Sources: The Architecture Tradeoff Analysis Method (SEI).</p></aside>
+  <aside class="notes"><p>The Architecture Tradeoff Analysis Method from the SEI runs over days with stakeholders; the lab runs its core in 25 minutes on one design. The ministry adds one tag of its own, non-compliance, for a finding that breaks a written standard.</p><p>Sources: The Architecture Tradeoff Analysis Method (SEI).</p></aside>
 </section>
 
 <section class="slide" id="utility-tree" data-lo="LO6" data-label="Utility tree">
-  <div class="kicker">Kashif's utility tree</div>
+  <div class="kicker">The inspections assistant's utility tree</div>
   <h2>Three scenarios lead: Arabic quality, privacy and security</h2>
   <table class="t small">
     <tr><th>Scenario</th><th>Attribute</th><th>Importance</th><th>Difficulty</th></tr>
-    <tr class="hl"><td>Q1 · Arabic shop signs read correctly in 90% of the Ministry's set</td><td>answer quality</td><td>H</td><td>H</td></tr>
+    <tr class="hl"><td>Q1 · Arabic shop signs read correctly in 90% of the ministry's set</td><td>answer quality</td><td>H</td><td>H</td></tr>
     <tr class="hl"><td>P1 · no photo with faces or plates processed outside the Kingdom</td><td>privacy</td><td>H</td><td>M</td></tr>
     <tr class="hl"><td>S1 · a leaked key contained to one client within 30 minutes</td><td>security</td><td>H</td><td>M</td></tr>
     <tr><td>O1 · every filed report approved by its inspector</td><td>oversight</td><td>H</td><td>L</td></tr>
@@ -298,7 +298,7 @@
   <div class="kicker">What a finding is</div>
   <h2>Five tags, each telling the team something different to do</h2>
   <table class="t small">
-    <tr><th>Tag</th><th>Means</th><th>Kashif example</th></tr>
+    <tr><th>Tag</th><th>Means</th><th>Inspections-assistant example</th></tr>
     <tr><td>Non-compliance</td><td>breaks a written standard</td><td>R02 · photos fall back to an external model</td></tr>
     <tr><td>Risk</td><td>may keep a scenario from being met</td><td>R03 · evaluation in English only</td></tr>
     <tr><td>Sensitivity point</td><td>one parameter a scenario depends on</td><td>R04 · the vision call takes 3,800 of 5,000 ms</td></tr>
@@ -404,7 +404,7 @@
     </ul>
     <div class="card c-navy"><h4>Left out on purpose</h4><p class="small mb0">Gateway, fallback, p95, fitness check. The lab's self-check fails the page if any of them appear, or if it runs past 250 words.</p></div>
   </div>
-  <aside class="notes"><p>The solution's page is 205 words. The sponsor decides on outcomes; the mechanism is in the decision record for whoever needs it. Ask the room to read the solution page aloud in under a minute.</p></aside>
+  <aside class="notes"><p>The solution's page is 207 words. The sponsor decides on outcomes; the mechanism is in the decision record for whoever needs it. Ask the room to read the solution page aloud in under a minute.</p></aside>
 </section>
 
 <section class="slide" id="deviation-policy" data-lo="LO6" data-label="Enforced">
@@ -421,7 +421,7 @@
 
 <section class="slide" id="capstone-choice" data-lo="LO6" data-label="Capstone">
   <div class="kicker">Your capstone</div>
-  <h2>Choose one of three services; all run on Asas</h2>
+  <h2>Choose one of three services; all run on the platform</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Citizen reports</h4><p class="small mb0">95,000 reports a month, routing and replies. Restricted: phones, locations, photos.</p></div>
     <div class="card c-cyan"><h4>Call summaries</h4><p class="small mb0">40,000 calls a month. Restricted: voices, names, identity numbers read aloud.</p></div>

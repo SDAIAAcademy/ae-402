@@ -208,12 +208,12 @@
     {
       "id": "d1-combined-level",
       "type": "single",
-      "prompt": "A permits assistant builds each prompt from two sources: a clause of the public building code (Public) and the status of the applicant's file (Restricted). The Ministry's placement rule allows Public data at its data centre, in a cloud region in the Kingdom or with a provider abroad. It allows Restricted data only at its data centre or in a cloud region in the Kingdom. Where may the combined prompt be processed?",
+      "prompt": "A permits assistant builds each prompt from two sources: a clause of the public building code (Public) and the status of the applicant's file (Restricted). The ministry's placement rule allows Public data at its data centre, in a cloud region in the Kingdom or with a provider abroad. It allows Restricted data only at its data centre or in a cloud region in the Kingdom. Where may the combined prompt be processed?",
       "options": [
         "Anywhere the rule allows Public data, since most of the prompt's words are Public",
-        "Only at the Ministry's data centre, since combining two levels raises the result to Secret",
+        "Only at the ministry's data centre, since combining two levels raises the result to Secret",
         "With the provider abroad, if its contract says it will not train on the prompts",
-        "At the Ministry's data centre or in a cloud region in the Kingdom, as Restricted data"
+        "At the ministry's data centre or in a cloud region in the Kingdom, as Restricted data"
       ],
       "correct": [
         3
@@ -385,7 +385,7 @@
       "prompt": "Option O3 has the lowest build and run cost but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
       "options": [
         "Its build cost is paid every year",
-        "Unanswered questions become calls the Ministry also pays for",
+        "Unanswered questions become calls the ministry also pays for",
         "Non-generative systems need more servers",
         "Its token price is higher"
       ],
@@ -469,7 +469,7 @@
     {
       "id": "d2-crossover-gap",
       "type": "single",
-      "prompt": "A cost engineer compares two ways to run the permits assistant's model at double today's token price. Paying a provider in the Kingdom per token costs about SAR 0.067 a request. Hosting an open-weight model on the Ministry's servers costs SAR 200,000 a year for each server, and one server handles 450,000 requests a month. On running cost alone, self-hosting matches per-token pricing at about 250,000 requests a month. The architect's three-year model adds a build cost SAR 500,000 higher and half a person more each year for self-hosting, and a lower cost to leave; it puts the crossover at about 810,000. Today's volume is 300,000 requests a month and grows slowly. What should the decision record say?",
+      "prompt": "A cost engineer compares two ways to run the permits assistant's model at double today's token price. Paying a provider in the Kingdom per token costs about SAR 0.067 a request. Hosting an open-weight model on the ministry's servers costs SAR 200,000 a year for each server, and one server handles 450,000 requests a month. On running cost alone, self-hosting matches per-token pricing at about 250,000 requests a month. The architect's three-year model adds a build cost SAR 500,000 higher and half a person more each year for self-hosting, and a lower cost to leave; it puts the crossover at about 810,000. Today's volume is 300,000 requests a month and grows slowly. What should the decision record say?",
       "options": [
         "Self-host now, since 300,000 requests a month is above the 250,000 break-even",
         "Stay with per-token pricing, and reopen the decision before volume reaches 810,000 a month",
@@ -585,7 +585,7 @@
     {
       "id": "d2-exit-terms",
       "type": "single",
-      "prompt": "Exit factors for a hosted model option, at SAR 30,000 per person-month:\nPrompts and tool definitions in the provider's own format: 3 person-months;\nDocuments indexed in the provider's store, with no bulk export: 5 person-months to rebuild;\nEvaluation results kept only in the provider's console: 1 person-month;\nTwo-year minimum term: early-exit fee of SAR 200,000.\nThe Ministry may have to leave in year 1 if the provider's terms change. Which contract term, agreed now, lowers the exit cost the most?",
+      "prompt": "Exit factors for a hosted model option, at SAR 30,000 per person-month:\nPrompts and tool definitions in the provider's own format: 3 person-months;\nDocuments indexed in the provider's store, with no bulk export: 5 person-months to rebuild;\nEvaluation results kept only in the provider's console: 1 person-month;\nTwo-year minimum term: early-exit fee of SAR 200,000.\nThe ministry may have to leave in year 1 if the provider's terms change. Which contract term, agreed now, lowers the exit cost the most?",
       "options": [
         "A bulk export of the index in an open format, which saves about SAR 150,000",
         "A standard format for prompts and tools, which saves about SAR 90,000",
@@ -730,7 +730,7 @@
     {
       "id": "d3-admit",
       "type": "single",
-      "prompt": "A candidate model tops a public leaderboard, has no evaluation on the Ministry's Arabic set, and its licence forbids production use. What does admission decide?",
+      "prompt": "A candidate model tops a public leaderboard, has no evaluation on the ministry's Arabic set, and its licence forbids production use. What does admission decide?",
       "options": [
         "Admit it for Public data only",
         "Reject it on the licence, and ask for Arabic evidence if it is proposed again",
@@ -740,7 +740,7 @@
       "correct": [
         1
       ],
-      "explanation": "Admission rests on the licence and the Ministry's own evaluations; a leaderboard is neither.",
+      "explanation": "Admission rests on the licence and the ministry's own evaluations; a leaderboard is neither.",
       "misconceptions": [
         "Data level does not cure a licence that forbids production use",
         "",
@@ -817,7 +817,7 @@
     {
       "id": "d3-gateway-label",
       "type": "single",
-      "prompt": "Four entries from the platform gateway's log:\nR1: team T02; data Public; model hosted abroad; forwarded;\nR2: team T05; data Restricted; model in a cloud region in the Kingdom; forwarded;\nR3: team T07; file marked Restricted in the register; caller's header says Public; model hosted abroad; forwarded;\nR4: team T03; data Secret; model in a cloud region in the Kingdom; refused.\nThe rule allows Restricted data only at Ministry sites or in the Kingdom, and Secret data only at Ministry sites. Which entry shows a defect in the gateway's design?",
+      "prompt": "Four entries from the platform gateway's log:\nR1: team T02; data Public; model hosted abroad; forwarded;\nR2: team T05; data Restricted; model in a cloud region in the Kingdom; forwarded;\nR3: team T07; file marked Restricted in the register; caller's header says Public; model hosted abroad; forwarded;\nR4: team T03; data Secret; model in a cloud region in the Kingdom; refused.\nThe rule allows Restricted data only at ministry sites or in the Kingdom, and Secret data only at ministry sites. Which entry shows a defect in the gateway's design?",
       "options": [
         "R4: the gateway refused a model that is hosted in a cloud region in the Kingdom",
         "R1: the gateway sent data to a model that is hosted abroad",
@@ -829,7 +829,7 @@
       ],
       "explanation": "A gateway that enforces placement must take the level from the register or the content, not from a header the caller sets. R1, R2 and R4 follow the rule.",
       "misconceptions": [
-        "Secret data may be processed only at Ministry sites, so the refusal is right",
+        "Secret data may be processed only at ministry sites, so the refusal is right",
         "The rule lets Public data go abroad",
         "",
         "The rule allows Restricted data in a cloud region in the Kingdom"
@@ -848,8 +848,8 @@
       "type": "multi",
       "prompt": "A team asks to admit a new model to the platform's catalogue for Restricted use. The request includes:\nPublic leaderboard: rank 4 of 60, on English tasks;\nLicence: commercial use allowed;\nVendor statement: enterprise-grade security;\nHosting: the vendor's choice of region, not stated in the contract.\nWhich TWO pieces of evidence must be added before the model is admitted? (Choose TWO.)",
       "options": [
-        "A latency test from the vendor's region abroad, against the Ministry's 4,000 ms budget",
-        "Results on the Ministry's own Arabic and English test sets, against the admission threshold",
+        "A latency test from the vendor's region abroad, against the ministry's 4,000 ms budget",
+        "Results on the ministry's own Arabic and English test sets, against the admission threshold",
         "A model card from the vendor listing the languages the model was trained on",
         "A contract term that fixes hosting in a region inside the Kingdom"
       ],
@@ -857,11 +857,11 @@
         1,
         3
       ],
-      "explanation": "Admission rests on evidence the platform can check: the model's quality on the Ministry's own questions, and a binding hosting location that Restricted data allows.",
+      "explanation": "Admission rests on evidence the platform can check: the model's quality on the ministry's own questions, and a binding hosting location that Restricted data allows.",
       "misconceptions": [
         "Measures from a region that Restricted data may not use; the hosting place is still open",
         "",
-        "A list of training languages is a claim; only results on the Ministry's own questions show quality",
+        "A list of training languages is a claim; only results on the ministry's own questions show quality",
         ""
       ],
       "lo": [
@@ -879,9 +879,9 @@
       "prompt": "Under one shared key and budget, a leaked key at one team cuts every team off paid models. Which change contains the leak to that team?",
       "options": [
         "A larger shared budget",
-        "A cap on each team's share of the Ministry-hosted model",
+        "A cap on each team's share of the ministry-hosted model",
         "A key and budget per team, with revocation of a key that spikes",
-        "A fallback to the Ministry-hosted model"
+        "A fallback to the ministry-hosted model"
       ],
       "correct": [
         2
@@ -963,7 +963,7 @@
     {
       "id": "d3-rpo-plan",
       "type": "single",
-      "prompt": "Two data stores are copied to a second Ministry site. The decision log may lose no record in a failover; the conversation store may lose up to 10 minutes. Synchronous copying adds about 8 ms to every write; asynchronous copying adds nothing and lags up to 3 minutes. The latency budget is 4,000 ms at the 95th percentile. Which plan meets both recovery point objectives at the lowest cost in latency?",
+      "prompt": "Two data stores are copied to a second ministry site. The decision log may lose no record in a failover; the conversation store may lose up to 10 minutes. Synchronous copying adds about 8 ms to every write; asynchronous copying adds nothing and lags up to 3 minutes. The latency budget is 4,000 ms at the 95th percentile. Which plan meets both recovery point objectives at the lowest cost in latency?",
       "options": [
         "Copy the decision log synchronously and the conversation store asynchronously",
         "Copy both asynchronously, since a 3-minute lag is short for any store",
@@ -992,7 +992,7 @@
     {
       "id": "d3-region-case",
       "type": "multi",
-      "prompt": "Muyassir, the Ministry's permits assistant, has an answer model that runs in three zones of a cloud region in the Kingdom. Its own services run at the Ministry's main site, with a warm standby at a second site. Scenario R1 asks for 99.95% availability over the year and no interruption longer than 30 minutes. Last year the region was down twice, for 150 and 190 minutes, and both times the model stopped answering. In the one real failover to the second site, switching took 45 minutes against 20 in the design. Prompts carry application status and are Restricted; the Ministry's rule keeps Restricted data at Ministry sites or in a cloud region in the Kingdom. A provider offers a fallback model abroad for SAR 6,000 a month. Which TWO changes should the architect make? (Choose TWO.)",
+      "prompt": "The ministry's permits assistant has an answer model that runs in three zones of a cloud region in the Kingdom. Its own services run at the ministry's main site, with a warm standby at a second site. Scenario R1 asks for 99.95% availability over the year and no interruption longer than 30 minutes. Last year the region was down twice, for 150 and 190 minutes, and both times the model stopped answering. In the one real failover to the second site, switching took 45 minutes against 20 in the design. Prompts carry application status and are Restricted; the ministry's rule keeps Restricted data at ministry sites or in a cloud region in the Kingdom. A provider offers a fallback model abroad for SAR 6,000 a month. Which TWO changes should the architect make? (Choose TWO.)",
       "options": [
         "Take the provider's fallback abroad, the cheapest way to cover a region outage",
         "Add a fourth zone in the same region, so that one more copy covers the outage",
@@ -1005,7 +1005,7 @@
       ],
       "explanation": "The region outages need a copy outside the region that the rule allows: the second site. The 45-minute switch breaks the 30-minute limit until a rehearsed failover proves it shorter.",
       "misconceptions": [
-        "Restricted prompts may not leave the Kingdom under the Ministry's rule",
+        "Restricted prompts may not leave the Kingdom under the ministry's rule",
         "A fourth zone fails with the region, like the other three",
         "",
         ""
@@ -1167,7 +1167,7 @@
     {
       "id": "d4-drift-codify",
       "type": "single",
-      "prompt": "A weekly comparison of Asas's declared settings with the running gateway finds the contracts team's rate limit at 90 calls a minute; the reviewed file says 60. The change was made by hand in a deadline week, under an emergency ticket the platform owner approved. What should the platform team do now?",
+      "prompt": "A weekly comparison of the platform's declared settings with the running gateway finds the contracts team's rate limit at 90 calls a minute; the reviewed file says 60. The change was made by hand in a deadline week, under an emergency ticket the platform owner approved. What should the platform team do now?",
       "options": [
         "Write 90 into the declared file through a reviewed change, then apply it",
         "Apply the declared file again, so the limit returns to 60",

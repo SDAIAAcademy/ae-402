@@ -1,4 +1,4 @@
-"""Compare Asas's declared gateway settings with what is deployed, and run the placement rule on both.
+"""Compare the platform's declared gateway settings with what is deployed, and run the placement rule on both.
 
 The declared file is what the main branch of the platform repository holds after review. The
 deployed file is what the gateway reports it is running. Every difference is drift; for each,
@@ -9,11 +9,11 @@ the script prints how it was made and the course's rule for it:
   codify        an approved change was made by hand (an emergency change with a ticket): open a
                 reviewed change that writes the value into the declared file, then apply
 
-The placement rule is the case's own (Public anywhere; Restricted in the Ministry or a cloud
-region in the Kingdom; Secret in the Ministry only), followed through every fallback.
+The placement rule is the case's own (Public anywhere; Restricted in the ministry or a cloud
+region in the Kingdom; Secret in the ministry only), followed through every fallback.
 A parallel example for the waste team's batch settings is printed last.
 Run from labs/:  uv run python _tools/gateway_drift.py
-Writes labs/data/infra/asas_declared.json and labs/data/infra/asas_deployed.json.
+Writes labs/data/infra/platform_declared.json and labs/data/infra/platform_deployed.json.
 """
 
 from __future__ import annotations
@@ -93,8 +93,8 @@ def main() -> None:
     for path, value, _ in MANUAL:
         set_path(deployed, path, value)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "asas_declared.json").write_text(json.dumps(DECLARED, indent=1) + "\n", encoding="utf-8", newline="\n")
-    (OUT / "asas_deployed.json").write_text(json.dumps(deployed, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (OUT / "platform_declared.json").write_text(json.dumps(DECLARED, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (OUT / "platform_deployed.json").write_text(json.dumps(deployed, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     print("Placement check on the declared file:", placement(DECLARED) or "pass")
     print("Placement check on the deployed state:", placement(deployed) or "pass")

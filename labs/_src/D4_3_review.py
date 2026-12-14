@@ -3,16 +3,16 @@
 # dependencies = ["pandas>=2.2"]
 # ///
 # %% [markdown]
-# # Lab 4.3 · A structured review of Kashif's design
+# # Lab 4.3 · A structured review of the inspections assistant's design
 #
 # Day 4 · Session 3 (Structured architecture review) · 25 min.
 #
-# The inspections team asks the architecture board to approve Kashif, its inspection-report assistant. You run
+# The inspections team asks the architecture board to approve the inspections assistant, its inspection-report assistant. You run
 # a short review in the manner of ATAM: prioritise the quality scenarios in a utility tree, tag the board's
 # twelve observations as risks, non-risks, sensitivity points, trade-off points or non-compliance, group the
 # risks into themes tied to the scenarios they threaten, and write the review report with a verdict.
 #
-# **Reference state.** `data/designs/inspections.json` (Kashif's design), `data/review/scenarios.csv` (eight
+# **Reference state.** `data/designs/inspections.json` (the inspections assistant's design), `data/review/scenarios.csv` (eight
 # scenarios with importance and difficulty), `data/review/notes.csv` (the board's observations) and
 # `data/reference/review_key.json` (the board chair's tags, used for comparison only). Nothing from Lab 4.2.
 #
@@ -40,7 +40,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import asas as A
+import labkit as A
 
 design = A.read_json("designs/inspections.json")
 scen = A.read_csv("review/scenarios.csv")
@@ -79,7 +79,7 @@ A.check(order[:3] == key["priority"][:3], "Arabic answer quality, privacy and se
 # ✏️ **Exercise** · Read each observation in `notes.csv` and tag it with one of: `risk` (a decision that may
 # keep a scenario from being met), `non-risk` (a decision that meets one), `sensitivity point` (one parameter
 # a scenario depends on), `trade-off point` (one decision that moves two attributes in opposite directions) or
-# `non-compliance` (breaks a Ministry standard). Fill the dictionary.
+# `non-compliance` (breaks a ministry standard). Fill the dictionary.
 
 # %%
 print(notes.to_string(index=False))

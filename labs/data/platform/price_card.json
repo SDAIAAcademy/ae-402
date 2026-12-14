@@ -1,5 +1,5 @@
 {
- "note": "The Asas price card, SAR per million tokens, last updated 2026-05-01. Ministry-hosted models carry no token price: their fixed monthly cost is shared by token volume.",
+ "note": "The platform price card, SAR per million tokens, last updated 2026-05-01. Ministry-hosted models carry no token price: their fixed monthly cost is shared by token volume.",
  "per_million": {
   "ext-frontier-l": {
    "in": 10.0,

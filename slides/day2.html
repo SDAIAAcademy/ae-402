@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Open with the decision participants brought from their own work: who wrote it down, and who could say today why it was taken? Two answers are enough. Today ends with a decision log for Muyassir.</p></aside>
+  <aside class="notes"><p>Open with the decision participants brought from their own work: who wrote it down, and who could say today why it was taken? Two answers are enough. Today ends with a decision log for the permits assistant.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -8,7 +8,7 @@
   <div class="kicker">Review of Day 1</div>
   <h2>Which finding of Day 1 changes the options you may draw today?</h2>
   <div class="quiz" data-type="single" data-lo="LO1 LO2">
-    <p class="lead">Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for Muyassir's answer model?</p>
+    <p class="lead">Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a passed scenario as a limit: cost at SAR 0.025 a request leaves room, it rules nothing out">The request costs SAR 0.025, half of its cost target</div>
       <div class="opt" data-why="Mistakes a fixable hop for a placement limit: the reranker is a design choice inside every option">The reranker takes 650 ms of the p95</div>
@@ -17,7 +17,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> The level of the prompt removes every option that would send it to an external model; the other findings are fixed inside an option.</div>
   </div>
-  <aside class="notes"><p>Answer: C. It is why today's three options are a model in the Kingdom, a model in the Ministry, and no generative model at all.</p></aside>
+  <aside class="notes"><p>Answer: C. It is why today's three options are a model in the Kingdom, a model in the ministry, and no generative model at all.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -26,9 +26,9 @@
 
 <section class="slide" id="six-patterns" data-lo="LO3" data-label="Six patterns">
   <div class="kicker">Patterns</div>
-  <h2>Six patterns cover most of what the Ministry's teams ask for</h2>
+  <h2>Six patterns cover most of what the ministry's teams ask for</h2>
   <table class="t small">
-    <tr><th>Pattern</th><th>Fits when</th><th>A need at the Ministry</th></tr>
+    <tr><th>Pattern</th><th>Fits when</th><th>A need at the ministry</th></tr>
     <tr><td>Retrieval</td><td>answers come from changing documents, with a citation</td><td>permit questions from the code</td></tr>
     <tr><td>Agentic</td><td>several steps whose order depends on results</td><td>pre-check of a submission</td></tr>
     <tr><td>Fine-tuned</td><td>a stable output form, high volume, thousands of examples</td><td>standard inspection letters</td></tr>
@@ -36,7 +36,7 @@
     <tr><td>Batch</td><td>the answer is needed in hours, over many records</td><td>nightly backlog summaries</td></tr>
     <tr><td>Event-driven</td><td>something must happen when a record changes</td><td>status-change notices</td></tr>
   </table>
-  <aside class="notes"><p>These are the six of the entry's topic list. They combine: Muyassir is retrieval behind an event-driven notice and an agentic pre-check. The lab matches each need to its main pattern.</p></aside>
+  <aside class="notes"><p>These are the six of the entry's topic list. They combine: the permits assistant is retrieval behind an event-driven notice and an agentic pre-check. The lab matches each need to its main pattern.</p></aside>
 </section>
 
 <section class="slide" id="fit-questions" data-lo="LO3" data-label="Fit questions">
@@ -84,14 +84,14 @@
     <div class="card c-amber"><h4>Event-driven</h4><p class="small mb0">A status change publishes an event; a notifier reacts. 40,000 notices a month, and no applicant has to ask.</p></div>
   </div>
   <p class="small mt">Every status notice that is sent is a status call that is not made: the driver S02 is served by an event, not by a chat.</p>
-  <aside class="notes"><p>This is the integration topic: Muyassir talks to the permits system through a read API, and the notices through events. Ask: which of the two would you put on the Asas platform as a shared capability? Day 3's demand matrix answers it with data.</p></aside>
+  <aside class="notes"><p>This is the integration topic: the permits assistant talks to the permits system through a read API, and the notices through events. Ask: which of the two would you put on the platform as a shared capability? Day 3's demand matrix answers it with data.</p></aside>
 </section>
 
 <section class="slide" id="integration" data-lo="LO3" data-label="Integration">
   <div class="kicker">Integration</div>
   <h2>APIs for questions, events for changes</h2>
   <table class="t small">
-    <tr><th>Interface</th><th>Muyassir uses it for</th><th>Design rule</th></tr>
+    <tr><th>Interface</th><th>The permits assistant uses it for</th><th>Design rule</th></tr>
     <tr><td>Read API of the permits system</td><td>status of one application</td><td>read only (S09); timeouts and a hand-over</td></tr>
     <tr><td>Status-change events</td><td>notices to applicants</td><td>at-least-once, so notices are idempotent</td></tr>
     <tr><td>Gateway API (OpenAI-compatible)</td><td>every model call</td><td>one door for credentials, quotas and audit</td></tr>
@@ -118,9 +118,9 @@
     <li>It shows what the generative model must beat, in quality and in cost.</li>
     <li>It is the fallback when the model is down or over budget.</li>
     <li>Sometimes it wins outright, as for report routing.</li>
-    <li>When it loses, say on what: for Muyassir, it answers 70% of questions against 92%.</li>
+    <li>When it loses, say on what: for the permits assistant, it answers 70% of questions against 92%.</li>
   </ul>
-  <aside class="notes"><p>LO3 asks for at least three options including a non-generative baseline. Session 2 costs O3 for Muyassir; it loses there, on coverage, which is an honest and useful finding for the options paper.</p></aside>
+  <aside class="notes"><p>LO3 asks for at least three options including a non-generative baseline. Session 2 costs O3 for the permits assistant; it loses there, on coverage, which is an honest and useful finding for the options paper.</p></aside>
 </section>
 
 <section class="slide" id="check-pattern" data-lo="LO3">
@@ -148,11 +148,11 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="three-options" data-lo="LO3" data-label="Three options">
-  <div class="kicker">Muyassir's options</div>
+  <div class="kicker">The permits assistant's options</div>
   <h2>Three options, one of them without a generative model</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>O1 · Hosted in the Kingdom</h4><p class="small mb0">A model in a cloud region of the Kingdom, paid per token. Answers 92% of questions.</p></div>
-    <div class="card c-navy"><h4>O2 · Ministry-hosted</h4><p class="small mb0">An open-weight model on the Ministry's accelerators, paid per server. Answers 92%.</p></div>
+    <div class="card c-navy"><h4>O2 · Ministry-hosted</h4><p class="small mb0">An open-weight model on the ministry's accelerators, paid per server. Answers 92%.</p></div>
     <div class="card c-amber"><h4>O3 · Non-generative</h4><p class="small mb0">Guided search and a document checklist. Answers 70%.</p></div>
   </div>
   <p class="small mt">Prices are the case's synthetic ranges, not vendor prices.</p>
@@ -178,7 +178,7 @@
   <div class="kicker">Measured in Lab 2.2, SAR million over three years</div>
   <h2>O1's team costs twelve times its tokens, and leaving it costs more than all its tokens</h2>
   <table class="t small">
-    <tr><th>Line</th><th class="num">O1 hosted in the Kingdom</th><th class="num">O2 Ministry-hosted</th><th class="num">O3 non-generative</th></tr>
+    <tr><th>Line</th><th class="num">O1 hosted in the Kingdom</th><th class="num">O2 ministry-hosted</th><th class="num">O3 non-generative</th></tr>
     <tr><td>Build and run</td><td class="num">1.26</td><td class="num">1.58</td><td class="num">1.55</td></tr>
     <tr class="hl"><td>People</td><td class="num">2.52</td><td class="num">3.15</td><td class="num">1.89</td></tr>
     <tr><td>Usage</td><td class="num">0.21</td><td class="num">0.60</td><td class="num">0</td></tr>
@@ -201,7 +201,7 @@
     <div class="row"><span>Token price ×0.5</span><div class="bar c-cyan" style="--w:4%"></div><span class="val">-2%</span></div>
   </div>
   <p class="caption">O1's three-year total against its base of SAR 6.79 million (Lab 2.2, step 4).</p>
-  <aside class="notes"><p>Base 6,791,418; high volume 10,446,174; people at 1.5 times 8,051,418; low volume 5,524,171; double price 7,001,933; half price 6,686,161. People at 1.5 times stands for contractors or market salaries for skills the Ministry does not have; O2 needs the most of them. The lesson: debate the forecast, the coverage and the team, not the token price, at this volume.</p></aside>
+  <aside class="notes"><p>Base 6,791,418; high volume 10,446,174; people at 1.5 times 8,051,418; low volume 5,524,171; double price 7,001,933; half price 6,686,161. People at 1.5 times stands for contractors or market salaries for skills the ministry does not have; O2 needs the most of them. The lesson: debate the forecast, the coverage and the team, not the token price, at this volume.</p></aside>
 </section>
 
 <section class="slide" id="crossover" data-lo="LO3" data-label="Crossover">
@@ -279,7 +279,7 @@
       <tr><th>Option</th><th class="num">Exit cost, SAR</th></tr>
       <tr class="hl"><td>O1 hosted in the Kingdom</td><td class="num">540,000</td></tr>
       <tr><td>O3 non-generative</td><td class="num">357,500</td></tr>
-      <tr><td>O2 Ministry-hosted</td><td class="num">322,500</td></tr>
+      <tr><td>O2 ministry-hosted</td><td class="num">322,500</td></tr>
     </table>
     <div class="bars">
       <div class="row"><span>Vector store, no export</span><div class="bar c-coral" style="--w:100%"></div><span class="val">250,000</span></div>
@@ -323,7 +323,7 @@
     <div class="msg ai bad"><span class="who">Weak</span>The provider will make data available where possible.</div>
     <div class="msg ai good"><span class="who">Verifiable</span>The provider shall export all indexed documents, their embeddings and metadata in JSON Lines or Parquet within 10 working days of a request, at no extra charge.</div>
   </div>
-  <p class="small mt">Test the export once a year: request it, load it into the Ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.</p>
+  <p class="small mt">Test the export once a year: request it, load it into the ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.</p>
   <aside class="notes"><p>The lab's lint checks three things: "shall", something verifiable (a number, a format, a standard interface) and no escape phrase. Content is the participant's: each requirement must remove one of O1's factors. The second solution requirement asks for an OpenAI-compatible interface and a 90-day notice after 12 months.</p><p>The yearly exit test is an architect's control, not a lawyer's: it turns the exit cost into a measured number for the next decision.</p></aside>
 </section>
 
@@ -335,7 +335,7 @@
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Facade</b>routes each question by its capability</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Muyassir</b>status, fees, part of documents and setbacks</div>
+    <div class="step c-cyan"><b>The permits assistant</b>status, fees, part of documents and setbacks</div>
     <div class="arrow">→</div>
     <div class="step c-amber"><b>Guided search</b>the rest, until retired</div>
   </div>
@@ -351,7 +351,7 @@
   <div class="kicker">Week 5 of the move</div>
   <h2>Read the week by capability: advance, hold, roll back or retire</h2>
   <table class="t small">
-    <tr><th>Capability, share on Muyassir</th><th class="num">Correct, new / legacy</th><th class="num">Hand-over, new / legacy</th></tr>
+    <tr><th>Capability, share on the permits assistant</th><th class="num">Correct, new / legacy</th><th class="num">Hand-over, new / legacy</th></tr>
     <tr><td>status, 100%</td><td class="num">0.970 / 0.895</td><td class="num">0.025 / 0.050</td></tr>
     <tr><td>documents, 50%</td><td class="num">0.925 / 0.905</td><td class="num">0.045 / 0.050</td></tr>
     <tr><td>fees, 100%</td><td class="num">0.905 / 0.905</td><td class="num">0.040 / 0.060</td></tr>
@@ -360,7 +360,7 @@
   </table>
   <p class="small mt">200 graded answers per path. Advance when the new path is within 0.01 of the legacy one and hands over no more; roll back when it is more than 0.02 below.</p>
   <div class="callout tip frag"><b>Decisions.</b> Setbacks roll back; documents advance; fees stay; status's legacy part, idle four weeks, retires; appeals wait.</div>
-  <aside class="notes"><p>Ask the room to decide each row before showing the callout. Setbacks is the point: at 25% only 225 questions a week went the new way, and the flip sends them back without a release. Status has had no legacy traffic for four weeks and its rollback window has closed, so its legacy lookup is switched off; Muyassir now carries 80% of the 9,900 weekly enquiries.</p><p>Figures from labs/_tools/enquiry_facade.py (seed 402), which writes labs/data/migration/.</p></aside>
+  <aside class="notes"><p>Ask the room to decide each row before showing the callout. Setbacks is the point: at 25% only 225 questions a week went the new way, and the flip sends them back without a release. Status has had no legacy traffic for four weeks and its rollback window has closed, so its legacy lookup is switched off; the permits assistant now carries 80% of the 9,900 weekly enquiries.</p><p>Figures from labs/_tools/enquiry_facade.py (seed 402), which writes labs/data/migration/.</p></aside>
 </section>
 
 <section class="slide" id="check-lockin" data-lo="LO3">
@@ -496,7 +496,7 @@ rises above SAR 12 per million.</code></pre>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Cost a baseline</h4><p class="small mb0">A non-generative option shows what the model must beat, and sometimes wins.</p></div>
-    <div class="card c-coral"><h4>Find what the ranking depends on</h4><p class="small mb0">Volume and coverage, not token price, at Muyassir's scale.</p></div>
+    <div class="card c-coral"><h4>Find what the ranking depends on</h4><p class="small mb0">Volume and coverage, not token price, at the permits assistant's scale.</p></div>
     <div class="card c-purple"><h4>Record the cost of a choice</h4><p class="small mb0">Bad consequences and a trigger that can fire.</p></div>
   </div>
   <aside class="notes"><p>Two records exist; the capstone needs six. Ask each participant to name the third decision they will record tonight.</p></aside>

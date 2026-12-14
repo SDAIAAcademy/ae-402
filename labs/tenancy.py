@@ -1,6 +1,6 @@
-"""A minute-by-minute replay of one working hour on Asas, for Lab 3.3.
+"""A minute-by-minute replay of one working hour on the platform, for Lab 3.3.
 
-Nine teams share the Ministry-hosted model (a fixed number of requests a minute) and pay for hosted
+Nine teams share the ministry-hosted model (a fixed number of requests a minute) and pay for hosted
 models per token. Three incidents can be switched on: a leaked key, a noisy neighbour and a runaway
 agent. A tenancy model decides who is served. Deterministic: same numbers on every run.
 """
@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 TEAMS = ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09"]
 MINUTES = 60
-OWN_CAPACITY = 120                       # requests a minute the Ministry-hosted model serves
+OWN_CAPACITY = 120                       # requests a minute the ministry-hosted model serves
 BASE_OWN = {"T01": 10, "T02": 4, "T03": 6, "T04": 2, "T05": 8, "T06": 12, "T07": 10, "T08": 14, "T09": 6}
 BASE_PAID = {"T01": 20, "T02": 8, "T03": 6, "T04": 0, "T05": 15, "T06": 0, "T07": 0, "T08": 0, "T09": 6}
 SAR_PER_PAID_REQUEST = 0.03
@@ -25,7 +25,7 @@ INCIDENTS = {
 
 @dataclass
 class Tenancy:
-    """How Asas shares itself. The defaults are the pilot's: one shared key, nothing per team."""
+    """How the platform shares itself. The defaults are the pilot's: one shared key, nothing per team."""
     per_team_keys: bool = False
     own_share_cap: float | None = None         # most of the own model one team may take in a minute
     budget_per_key_sar: float | None = None    # per key, for the hour

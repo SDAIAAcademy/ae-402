@@ -1,5 +1,5 @@
 {
- "note": "Fictional model ids. 'eval' is the score on the Ministry's own Arabic and English evaluation sets (answer correctness for chat, recall at 5 for embeddings, defect detection for vision); null means no evidence was submitted.",
+ "note": "Fictional model ids. 'eval' is the score on the ministry's own Arabic and English evaluation sets (answer correctness for chat, recall at 5 for embeddings, defect detection for vision); null means no evidence was submitted.",
  "thresholds": {
   "chat": 0.75,
   "embeddings": 0.8,
@@ -18,7 +18,7 @@
    },
    "retention_days": 30,
    "trains_on_prompts": false,
-   "owner": "Head of the Asas platform team"
+   "owner": "Head of the platform team"
   },
   {
    "id": "ksa-general-m",
@@ -32,7 +32,7 @@
    },
    "retention_days": 0,
    "trains_on_prompts": false,
-   "owner": "Head of the Asas platform team"
+   "owner": "Head of the platform team"
   },
   {
    "id": "own-open-s",
@@ -46,7 +46,7 @@
    },
    "retention_days": 0,
    "trains_on_prompts": false,
-   "owner": "Head of the Asas platform team"
+   "owner": "Head of the platform team"
   },
   {
    "id": "own-embed-m",
@@ -60,7 +60,7 @@
    },
    "retention_days": 0,
    "trains_on_prompts": false,
-   "owner": "Head of the Asas platform team"
+   "owner": "Head of the platform team"
   },
   {
    "id": "ext-mini-r",
@@ -74,7 +74,7 @@
    },
    "retention_days": 30,
    "trains_on_prompts": false,
-   "owner": "Head of the Asas platform team"
+   "owner": "Head of the platform team"
   },
   {
    "id": "ksa-vision-x",

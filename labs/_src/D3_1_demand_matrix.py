@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 1 (The platform is a product) · 25 min.
 #
-# Asas has nine teams as its users. Before the platform team builds anything more, you find out what they use
+# The platform has nine teams as its users. Before the platform team builds anything more, you find out what they use
 # and what they ask for: a demand matrix of teams against capabilities from six months of gateway logs and the
 # teams' survey, a phasing of the platform's capabilities, and one thing in the logs the platform should
 # already have stopped.
@@ -40,7 +40,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import asas as A
+import labkit as A
 
 usage = A.read_csv("platform/usage.csv")
 teams = A.read_csv("platform/teams.csv")
@@ -170,7 +170,7 @@ A.check(len(found) == 1 and int(found.requests.iloc[0]) == expected["requests"],
 # %% [markdown]
 # ## ✱ Stretch · Growth by capability
 #
-# Requests per month by capability: which one would outgrow the Ministry-hosted model first?
+# Requests per month by capability: which one would outgrow the ministry-hosted model first?
 
 # %%
 def growth() -> pd.DataFrame:

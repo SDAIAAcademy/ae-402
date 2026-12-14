@@ -24,7 +24,7 @@
   },
   {
    "id": "O2",
-   "name": "Generative, open-weight model hosted by the Ministry",
+   "name": "Generative, open-weight model hosted by the ministry",
    "build_sar": 1400000,
    "fixed_run_sar_per_year": 60000,
    "people_fte": 2.5,

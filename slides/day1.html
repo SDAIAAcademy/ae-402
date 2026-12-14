@@ -62,19 +62,19 @@ uv run jupyter lab</code></pre>
   <div class="kicker">The case study</div>
   <h2>One ministry, nine product teams, one shared platform</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">9</div><div class="lbl">product teams on Asas, the shared AI platform</div></div>
+    <div class="stat"><div class="big">9</div><div class="lbl">product teams on the shared AI platform</div></div>
     <div class="stat"><div class="big">3</div><div class="lbl">classification levels in use: Public, Restricted, Secret</div></div>
     <div class="stat"><div class="big">38,000</div><div class="lbl">building-permit applications a year</div></div>
   </div>
-  <p class="small mt">The Ministry of Municipal Services is fictional and its data synthetic. Days 1 and 2 architect <b>Muyassir</b>, the building-permits assistant; Days 3 and 4 design <b>Asas</b> itself.</p>
-  <aside class="notes"><p>Roles you will meet: the deputy minister for digital services, who sponsors the work; the permits product owner; the data management office lead, who is also the data protection officer; the head of the Asas platform team; the chief data architect; the finance and cost lead. Participants play the solution architect.</p></aside>
+  <p class="small mt">A national ministry of municipal services, the case organisation: fictional, with synthetic data. Days 1 and 2 architect the <b>permits assistant</b>, which answers building-permit questions; Days 3 and 4 design the <b>platform</b> itself.</p>
+  <aside class="notes"><p>Roles you will meet: the deputy minister for digital services, who sponsors the work; the permits product owner; the data management office lead, who is also the data protection officer; the head of the platform team; the chief data architect; the finance and cost lead. Participants play the solution architect.</p></aside>
 </section>
 
 <section class="slide" id="four-kinds" data-lo="LO1" data-label="Four kinds">
   <div class="kicker">Sorting what people say</div>
   <h2>Drivers, constraints, concerns and assumptions need different handling</h2>
   <table class="t small">
-    <tr><th>Kind</th><th>What it is</th><th>From the Muyassir interviews</th><th>What you do with it</th></tr>
+    <tr><th>Kind</th><th>What it is</th><th>From the permits-assistant interviews</th><th>What you do with it</th></tr>
     <tr><td><b>Driver</b></td><td>A goal the system exists for</td><td>Median permit cycle from 21 to 10 days</td><td>Turn it into a measure</td></tr>
     <tr><td><b>Constraint</b></td><td>A decision already taken</td><td>The permits system offers reads only</td><td>Obey it; record its owner</td></tr>
     <tr><td><b>Concern</b></td><td>A stakeholder's worry</td><td>"Only an inspector can approve"</td><td>Answer it with a scenario</td></tr>
@@ -130,14 +130,14 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which statement is a constraint?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Four sentences from the Muyassir notes. Which one is a constraint the design must obey?</p>
+    <p class="lead">Four sentences from the permits-assistant notes. Which one is a constraint the design must obey?</p>
     <div class="opts">
       <div class="opt" data-why="A goal with a number is a driver: the system exists to reach it, nothing forbids other designs">Cut the median permit cycle from 21 to 10 days</div>
       <div class="opt" data-ok>The permits system offers a read interface only this year</div>
       <div class="opt" data-why="A worry about behaviour is a concern: it becomes a scenario, not a fixed decision">Inspectors fear the assistant will sound as if it approves</div>
       <div class="opt" data-why="An unverified belief is an assumption: it must be tested before a design relies on it">Most questions are about the same 40 topics</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A constraint is a decision already taken elsewhere. The vendor's read-only interface fixes how Muyassir integrates, whatever the architect prefers.</div>
+    <div class="callout tip why"><b>Why.</b> A constraint is a decision already taken elsewhere. The vendor's read-only interface fixes how the permits assistant integrates, whatever the architect prefers.</div>
   </div>
   <aside class="notes"><p>Answer: B. If many choose A, ask what would forbid a design that misses the 10 days: nothing does, it just fails the goal.</p></aside>
 </section>
@@ -152,7 +152,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="ai-attributes" data-lo="LO1" data-label="Attributes">
   <div class="kicker">Quality attributes for AI</div>
-  <h2>Five attributes carry most of Muyassir's risk</h2>
+  <h2>Five attributes carry most of the permits assistant's risk</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Answer quality</h4><p class="small mb0">Share of correct answers, per question type and language</p></div>
     <div class="card c-cyan"><h4>Latency</h4><p class="small mb0">A percentile of the end-to-end time</p></div>
@@ -174,7 +174,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow">→</div>
     <div class="step c-purple"><b>Environment</b>a normal working day</div>
     <div class="arrow">→</div>
-    <div class="step c-amber"><b>Artefact</b>Muyassir via the gateway</div>
+    <div class="step c-amber"><b>Artefact</b>The permits assistant via the gateway</div>
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Response</b>a complete answer</div>
     <div class="arrow">→</div>
@@ -262,7 +262,7 @@ uv run jupyter lab</code></pre>
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">Four drafts for the inspectors' concern. Which one can be tested against pilot data?</p>
     <div class="opts">
-      <div class="opt" data-why="Treats a promise as a target: 'never sounds as if it approves' names no metric or statistic to compute">Muyassir never sounds as if it approves a design</div>
+      <div class="opt" data-why="Treats a promise as a target: 'never sounds as if it approves' names no metric or statistic to compute">The permits assistant never sounds as if it approves a design</div>
       <div class="opt" data-why="Measures the wrong population: the share over all questions dilutes the 53 approval questions among 400">At least 99% of all answers offer a person</div>
       <div class="opt" data-ok>At least 99% of approval questions get an offer of a person</div>
       <div class="opt" data-why="Confuses an input with the result: a rule in the prompt is a design choice, not a measured response">The prompt tells the model that only inspectors approve</div>
@@ -284,7 +284,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">National data classification</div>
   <h2>Four levels, set by the impact of unauthorised disclosure</h2>
   <table class="t small">
-    <tr><th>Level</th><th>Impact of disclosure</th><th>In the Ministry</th></tr>
+    <tr><th>Level</th><th>Impact of disclosure</th><th>In the ministry</th></tr>
     <tr><td>Top Secret</td><td>high</td><td>none in this case</td></tr>
     <tr><td>Secret</td><td>medium</td><td>tender documents, land disputes, state land surveys</td></tr>
     <tr><td>Restricted</td><td>low</td><td>applicant files, status records, conversation logs</td></tr>
@@ -313,11 +313,11 @@ uv run jupyter lab</code></pre>
     <div class="card c-coral flat"><h4>Onward transfer</h4><p class="small mb0">The Law still applies when data moves on from the first recipient.</p></div>
   </div>
   <div class="callout tip mt"><b>For the architecture.</b> Each flow that could leave the Kingdom names its path, or does not leave.</div>
-  <aside class="notes"><p>Paraphrased from the Regulation on Personal Data Transfer outside the Kingdom, read for this course. Do not turn this slide into legal advice: the design states which flows carry personal data out and on what basis, and the data protection officer decides the basis. The Ministry in our case simply chose not to transfer Restricted data at all.</p><p>Sources: Regulation on Personal Data Transfer outside the Kingdom; Personal Data Protection Law.</p></aside>
+  <aside class="notes"><p>Paraphrased from the Regulation on Personal Data Transfer outside the Kingdom, read for this course. Do not turn this slide into legal advice: the design states which flows carry personal data out and on what basis, and the data protection officer decides the basis. The ministry in our case simply chose not to transfer Restricted data at all.</p><p>Sources: Regulation on Personal Data Transfer outside the Kingdom; Personal Data Protection Law.</p></aside>
 </section>
 
 <section class="slide" id="placement-rule" data-lo="LO2" data-label="Placement rule">
-  <div class="kicker">The Ministry's own rule</div>
+  <div class="kicker">The ministry's own rule</div>
   <h2>Each level maps to where its data may be processed</h2>
   <table class="t">
     <tr><th>Level</th><th>Ministry data centre</th><th>Cloud region in the Kingdom</th><th>External service</th></tr>
@@ -325,8 +325,8 @@ uv run jupyter lab</code></pre>
     <tr><td>Restricted</td><td>yes</td><td>yes</td><td>no</td></tr>
     <tr><td>Secret</td><td>yes</td><td>no</td><td>no</td></tr>
   </table>
-  <p class="small mt">Asas policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.</p>
-  <aside class="notes"><p>Make the distinction explicit: the national texts set obligations, the Ministry turns them into a placement rule its platform can enforce. On Day 3 the gateway enforces this table; on Day 4 a fitness check does. The NCA's Cloud Cybersecurity Controls apply to whichever cloud region is used; they are for the security team to map, AE-308 covers them.</p></aside>
+  <p class="small mt">Platform policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.</p>
+  <aside class="notes"><p>Make the distinction explicit: the national texts set obligations, the ministry turns them into a placement rule its platform can enforce. On Day 3 the gateway enforces this table; on Day 4 a fitness check does. The NCA's Cloud Cybersecurity Controls apply to whichever cloud region is used; they are for the security team to map, AE-308 covers them.</p></aside>
 </section>
 
 <section class="slide" id="prompt-is-a-flow" data-lo="LO1 LO2" data-label="A prompt is a flow">
@@ -344,7 +344,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="three-violations" data-lo="LO2" data-label="Violations">
   <div class="kicker">Measured in Lab 1.3</div>
-  <h2>Three of Muyassir's fourteen flows break the rule</h2>
+  <h2>Three of the permits assistant's fourteen flows break the rule</h2>
   <table class="t small">
     <tr><th>Flow</th><th>Carries</th><th>Goes to</th><th>Breaks</th></tr>
     <tr><td>F07</td><td>scanned deeds and site plans</td><td>external OCR</td><td>S12, applicant files stay in the Kingdom</td></tr>
@@ -370,14 +370,14 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Where may this flow go?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the Ministry's rule, where may the model run?</p>
+    <p class="lead">A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the ministry's rule, where may the model run?</p>
     <div class="opts">
-      <div class="opt" data-ok>In the Ministry or in a cloud region in the Kingdom</div>
+      <div class="opt" data-ok>In the ministry or in a cloud region in the Kingdom</div>
       <div class="opt" data-why="Takes the level of most of the text: the code is the longest part, but the highest level in the set decides">Anywhere, since most of the prompt is the published code</div>
-      <div class="opt" data-why="Over-classifies: personal data in a permit form is Restricted here, not Secret">Only in the Ministry's own data centre</div>
+      <div class="opt" data-why="Over-classifies: personal data in a permit form is Restricted here, not Secret">Only in the ministry's own data centre</div>
       <div class="opt" data-why="Thinks masking in the prompt changes the level: the site plan and form are still in the set">Anywhere, once the identity number is masked</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The set combines Public and Restricted items, so it is Restricted, which the rule allows in the Ministry and in a cloud region in the Kingdom.</div>
+    <div class="callout tip why"><b>Why.</b> The set combines Public and Restricted items, so it is Restricted, which the rule allows in the ministry and in a cloud region in the Kingdom.</div>
   </div>
   <aside class="notes"><p>Answer: A. Option D deserves a minute: masking can lower the level of a flow, but only when every Restricted item is removed or transformed and the data owner agrees. Here the site plan remains.</p></aside>
 </section>
@@ -402,13 +402,13 @@ uv run jupyter lab</code></pre>
   <aside class="notes"><p>Context and container are the first two levels of the C4 model; the component and code levels rarely help at architecture reviews of AI systems. The data-flow view is Lab 1.3's table; the request trace is today's budget.</p><p>Sources: the C4 model.</p></aside>
 </section>
 
-<section class="slide" id="muyassir-context" data-lo="LO2" data-label="Context view">
-  <div class="kicker">Muyassir's context</div>
-  <h2>In the context view, Muyassir is one box</h2>
+<section class="slide" id="permits-assistant-context" data-lo="LO2" data-label="Context view">
+  <div class="kicker">The permits assistant's context</div>
+  <h2>In the context view, the permits assistant is one box</h2>
   <div class="flow">
     <div class="step c-teal"><b>Applicant</b>citizen or office</div>
     <div class="arrow">→</div>
-    <div class="step c-navy"><b>Muyassir</b>permits assistant on Asas</div>
+    <div class="step c-navy"><b>Permits assistant</b>on the shared AI platform</div>
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>Permits system</b>status, read only</div>
   </div>
@@ -425,8 +425,8 @@ uv run jupyter lab</code></pre>
   <h2>Generate views from one model, so a pull request changes them</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="views/containers.mmd"><code class="language-text">flowchart LR
-  subgraph muyassir["Muyassir"]
-    gateway["Asas gateway&lt;br/&gt;hosting: ministry"]
+  subgraph permits_assistant["Permits assistant"]
+    gateway["Platform gateway&lt;br/&gt;hosting: ministry"]
     answer_model["Answer model&lt;br/&gt;hosting: ksa_cloud"]
   end
   gateway --&gt;|routes by classification| answer_model</code></pre>
@@ -444,14 +444,14 @@ uv run jupyter lab</code></pre>
   <h2>Write hosting on every box, so placement can be read off the view</h2>
   <table class="t small">
     <tr><th>Container</th><th>Technology</th><th>Hosting</th></tr>
-    <tr><td>Muyassir service</td><td>Python</td><td>ministry</td></tr>
-    <tr><td>Asas gateway</td><td>AI gateway</td><td>ministry</td></tr>
+    <tr><td>Permits-assistant service</td><td>Python</td><td>ministry</td></tr>
+    <tr><td>Platform gateway</td><td>AI gateway</td><td>ministry</td></tr>
     <tr><td>Regulations index</td><td>vector and keyword index</td><td>ministry</td></tr>
     <tr><td>Reranker</td><td>cross-encoder</td><td>ministry</td></tr>
     <tr class="hl"><td>Answer model</td><td>ksa-general-m</td><td>ksa_cloud</td></tr>
     <tr><td>Log store</td><td>object store, 90-day expiry</td><td>ministry</td></tr>
   </table>
-  <aside class="notes"><p>Seven containers in the model; the portal widget is omitted here for space. The highlighted row is the one placement decision Day 2 will revisit: a model in a cloud region of the Kingdom, or one in the Ministry.</p></aside>
+  <aside class="notes"><p>Seven containers in the model; the portal widget is omitted here for space. The highlighted row is the one placement decision Day 2 will revisit: a model in a cloud region of the Kingdom, or one in the ministry.</p></aside>
 </section>
 
 <section class="slide" id="request-hops" data-lo="LO2" data-label="One request">
@@ -495,7 +495,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="check-budget" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>Which change can bring Muyassir under 4,000 ms?</h2>
+  <h2>Which change can bring the permits assistant under 4,000 ms?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
     <p class="lead">The sum of p95s is 4,290 ms: model 2,900, reranker 650, status read 400, the rest 340. Which single change most likely brings the p95 under 4,000 ms without a new model?</p>
     <div class="opts">
@@ -521,7 +521,7 @@ uv run jupyter lab</code></pre>
     <div class="card c-coral"><h4>Numbers make scenarios testable</h4><p class="small mb0">A metric, a statistic and a target, owned by the stakeholder.</p></div>
     <div class="card c-purple"><h4>Classification decides placement</h4><p class="small mb0">Every flow has a level, and every box shows where it runs.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one Muyassir scenario they would defend first in front of the sponsor. Keep the answers for Day 2's options.</p></aside>
+  <aside class="notes"><p>Ask each table for the one permits-assistant scenario they would defend first in front of the sponsor. Keep the answers for Day 2's options.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

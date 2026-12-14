@@ -70,8 +70,8 @@
     }
   ],
   "case_study": {
-    "name": "Ministry of Municipal Services",
-    "summary": "The Ministry of Municipal Services is a fictional ministry whose nine product teams build on Asas, its shared AI platform, with data at three classification levels. Participants architect Muyassir, its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design Asas itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed."
+    "name": "A national ministry of municipal services",
+    "summary": "The case organisation is a fictional national ministry of municipal services whose nine product teams build on its shared AI platform, with data at three classification levels. Participants architect its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design the platform itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -104,7 +104,7 @@
           "lab": {
             "id": "1.1",
             "title": "Drivers, constraints and stakeholders",
-            "summary": "Sort twenty statements from the Muyassir brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.",
+            "summary": "Sort twenty statements from the permits-assistant brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.",
             "minutes": 25,
             "href": "D1_1_drivers.ipynb",
             "steps": [
@@ -181,7 +181,7 @@
           "lab": {
             "id": "1.3",
             "title": "Classified flows and placement",
-            "summary": "Complete the data inventory, give each of Muyassir's fourteen flows its level, derive where it may be processed, and find the three flows that break the Ministry's placement rule.",
+            "summary": "Complete the data inventory, give each of the permits assistant's fourteen flows its level, derive where it may be processed, and find the three flows that break the ministry's placement rule.",
             "minutes": 25,
             "href": "D1_3_data_flows.ipynb",
             "steps": [
@@ -219,12 +219,12 @@
           "lab": {
             "id": "1.4",
             "title": "Views as code and a request budget",
-            "summary": "Generate Muyassir's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.",
+            "summary": "Generate the permits assistant's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.",
             "minutes": 25,
             "href": "D1_4_views_budget.ipynb",
             "steps": [
               {
-                "text": "Read the model of Muyassir",
+                "text": "Read the model of the permits assistant",
                 "minutes": 3
               },
               {
@@ -244,7 +244,7 @@
           }
         }
       ],
-      "subtitle": "Drivers, scenarios with numbers, classified flows and views as code for Muyassir"
+      "subtitle": "Drivers, scenarios with numbers, classified flows and views as code for the permits assistant"
     },
     {
       "id": "day2",
@@ -292,7 +292,7 @@
         },
         {
           "title": "Three-year cost of ownership",
-          "summary": "Every line the Ministry pays for three years, the team and the cost to leave included, and the assumptions the ranking depends on",
+          "summary": "Every line the ministry pays for three years, the team and the cost to leave included, and the assumptions the ranking depends on",
           "outcomes": [
             "Build a three-year cost model with build, run, people, usage, unanswered work and exit",
             "Compare options per answered question and by where the money goes",
@@ -304,7 +304,7 @@
           "lab": {
             "id": "2.2",
             "title": "Three options over three years",
-            "summary": "Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forecast with seven lines, people and exit included, then move volume, staffing and token price one at a time.",
+            "summary": "Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forecast with seven lines, people and exit included, then move volume, staffing and token price one at a time.",
             "minutes": 25,
             "href": "D2_2_three_year_cost.ipynb",
             "steps": [
@@ -380,7 +380,7 @@
           "lab": {
             "id": "2.4",
             "title": "Two decision records and a challenge",
-            "summary": "Record where Muyassir's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.",
+            "summary": "Record where the permits assistant's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.",
             "minutes": 25,
             "href": "D2_4_decision_records.ipynb",
             "steps": [
@@ -389,7 +389,7 @@
                 "minutes": 4
               },
               {
-                "text": "Record one: where Muyassir's model runs",
+                "text": "Record one: where the permits assistant's model runs",
                 "minutes": 8
               },
               {
@@ -512,7 +512,7 @@
                 "minutes": 5
               },
               {
-                "text": "A capped share of the Ministry-hosted model",
+                "text": "A capped share of the ministry-hosted model",
                 "minutes": 7
               },
               {
@@ -570,7 +570,7 @@
           }
         }
       ],
-      "subtitle": "Asas as a product: demand, admission, a gateway that refuses, tenancy and resilience"
+      "subtitle": "The platform as a product: demand, admission, a gateway that refuses, tenancy and resilience"
     },
     {
       "id": "day4",
@@ -593,7 +593,7 @@
           "lab": {
             "id": "4.1",
             "title": "A golden path from the permits team's service",
-            "summary": "Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate Kashif's service from it and run its three gates as the pipeline would.",
+            "summary": "Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate the inspections assistant's service from it and run its three gates as the pipeline would.",
             "minutes": 25,
             "href": "D4_1_golden_path.ipynb",
             "steps": [
@@ -606,7 +606,7 @@
                 "minutes": 9
               },
               {
-                "text": "Generate Kashif's service and run its gates",
+                "text": "Generate the inspections assistant's service and run its gates",
                 "minutes": 7
               },
               {
@@ -668,7 +668,7 @@
           ],
           "lab": {
             "id": "4.3",
-            "title": "A structured review of Kashif's design",
+            "title": "A structured review of the inspections assistant's design",
             "summary": "Review the inspections team's design: order its scenarios in a utility tree, tag twelve observations, group the risks into themes and write the report with its verdict.",
             "minutes": 25,
             "href": "D4_3_review.ipynb",

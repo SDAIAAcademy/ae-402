@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import service as S  # noqa: E402
 
-# from the Asas catalogue (Lab 3.2) and the placement rule P-01 (Day 1)
+# from the platform catalogue (Lab 3.2) and the placement rule P-01 (Day 1)
 HOSTING = {"ext-frontier-l": "external", "ksa-general-m": "ksa_cloud", "own-open-s": "ministry"}
 ALLOWED = {"Public": {"external", "ksa_cloud", "ministry"}, "Restricted": {"ksa_cloud", "ministry"},
            "Secret": {"ministry"}}

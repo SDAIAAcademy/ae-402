@@ -7,8 +7,8 @@
 #
 # Day 1 · Session 1 (The architect's loop for AI systems) · 25 min.
 #
-# You are the solution architect at the (fictional) Ministry of Municipal Services. Before any
-# box is drawn for Muyassir, the building-permits assistant, you sort what the brief and three interviews say
+# You are the solution architect at a fictional national ministry of municipal services (the case organisation). Before any
+# box is drawn for the building-permits assistant (the permits assistant), you sort what the brief and three interviews say
 # into drivers, constraints, concerns and assumptions, name who holds each one, and find the constraint that
 # was said only once, in passing, and rules out half the obvious designs.
 #
@@ -41,7 +41,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import asas as A
+import labkit as A
 
 # %% [markdown]
 # ## 1 · Read the brief and the three notes (5')
@@ -140,12 +140,12 @@ A.check(right >= len(owners) - 1, f"{right} of {len(owners)} owners match the re
 
 # %%
 DESIGNS = {
-    "A": "Send scanned deeds and site plans to an external OCR service, keep the text in the Ministry",
+    "A": "Send scanned deeds and site plans to an external OCR service, keep the text in the ministry",
     "B": "Answer every question with an external frontier model, applicant context included",
-    "C": "Answer with a model hosted in the Kingdom through the Asas gateway",
+    "C": "Answer with a model hosted in the Kingdom through the platform gateway",
     "D": "Embed the published building code with an external embedding model",
     "E": "Send conversation logs to an external analytics service for a weekly dashboard",
-    "F": "Keep conversation logs in the Ministry's log store with a 90-day expiry",
+    "F": "Keep conversation logs in the ministry's log store with a 90-day expiry",
 }
 
 
@@ -207,7 +207,7 @@ except NotImplementedError:
 #
 # <details><summary>Answers</summary>
 #
-# 1. Nobody builds Muyassir to spend SAR 1.2 million: the cap bounds the options, it is not a goal.
+# 1. Nobody builds the permits assistant to spend SAR 1.2 million: the cap bounds the options, it is not a goal.
 # 2. Count the topics in a month of contact-line questions or of the pilot's 400 requests before any design
 #    depends on a short list.
 # 3. S12: if applicant files could leave the Kingdom, designs A and B would come back.

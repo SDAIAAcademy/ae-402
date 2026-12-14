@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 4 (Deviations and sponsors) · 25 min.
 #
-# The lead of the inspections team asks the board to let Kashif send inspection photos to an
+# The lead of the inspections team asks the board to let the inspections assistant send inspection photos to an
 # external vision model for twelve months. It breaks placement rule P-01, and refusing it has a cost too. You
 # put numbers on both, decide (refuse, approve as asked, or approve with conditions and an expiry), and write
 # the one page the sponsor will read. Then you choose your capstone service.
@@ -42,8 +42,8 @@ sys.path.insert(0, os.getcwd())
 import re
 from datetime import date
 import pandas as pd
-import asas as A
-import asas_gateway as G
+import labkit as A
+import gateway as G
 
 print(A.read_text("deviation/request.md"))
 facts = A.read_json("deviation/facts.json")
@@ -57,7 +57,7 @@ print({k: v for k, v in facts.items() if k != "note"})
 # content (a face, a plate or a document); Restricted photos a month that would leave the Kingdom **as asked**;
 # the share of photos the on-device detector passes as clean; Restricted photos a month that would still leave
 # if only clean photos went (the detector's misses); and the inspector time a month that refusing costs, in
-# SAR, against reports drafted with Kashif.
+# SAR, against reports drafted with the inspections assistant.
 
 # %%
 def numbers() -> dict:
@@ -109,7 +109,7 @@ def decide(num: dict) -> dict:
     return {
         "id": "DR-2026-07", "date": "2026-11-09", "status": "accepted",
         "decision": "approved with conditions",
-        "scope": "Kashif, inspections team (T03), photos to ext-vision-q",
+        "scope": "The inspections assistant, inspections team (T03), photos to ext-vision-q",
         "conditions": [
             "Only photos the on-device detector passes as clean are sent: about 65% of photos",
             "Flagged photos stay on the manual path and never reach ext-vision-q: 100% of them, checked weekly "
@@ -176,7 +176,7 @@ def sponsor_page(rec: dict, num: dict) -> str:
 **We recommend approving the inspections team's request under conditions until 31 March 2027, and not for
 the twelve months asked.**
 
-**What it gives.** Kashif drafts inspection reports from photos. Without a vision service that reads Arabic
+**What it gives.** The inspections assistant drafts inspection reports from photos. Without a vision service that reads Arabic
 signs, inspectors type every report: about {hours:,} inspector hours a month, worth about
 SAR {num['refusal_cost_sar_month']:,}. No service in the Kingdom has shown it reads Arabic well enough yet; the
 first may in February 2027.
@@ -229,7 +229,7 @@ for k, v in BRIEFS.items():
 def my_capstone() -> dict:
     # BEGIN SOLUTION
     return {"service": "contact", "most_sensitive_level": "Restricted",
-            "first_decision": "Transcribe calls on the Ministry-hosted speech model, not a cloud service"}
+            "first_decision": "Transcribe calls on the ministry-hosted speech model, not a cloud service"}
     # END SOLUTION
 
 # %%

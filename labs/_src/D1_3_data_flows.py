@@ -7,18 +7,18 @@
 #
 # Day 1 · Session 3 (Regulation as a design constraint) · 25 min.
 #
-# Classification is an input to the architecture, not a form filled after it. You complete the Ministry's
-# data inventory, give each of Muyassir's fourteen data flows the level of the most sensitive item it
-# carries, derive where each flow may be processed under the Ministry's placement rule, and find the flows
+# Classification is an input to the architecture, not a form filled after it. You complete the ministry's
+# data inventory, give each of the permits assistant's fourteen data flows the level of the most sensitive item it
+# carries, derive where each flow may be processed under the ministry's placement rule, and find the flows
 # that break it.
 #
 # **Reference state.** `data/case/data_inventory.csv` (24 items, three without a level) and
-# `data/case/muyassir_flows.csv` (14 flows). Nothing from earlier labs.
+# `data/case/permits_assistant_flows.csv` (14 flows). Nothing from earlier labs.
 #
-# **The Ministry's placement rule (Asas policy P-01, part of the case).** Public data may be processed by the
-# Ministry, by a cloud region in the Kingdom or by an external service. Restricted data: the Ministry or a
-# cloud region in the Kingdom. Secret data: the Ministry only. The rule is the Ministry's own; it is stricter
-# than the minimum the national texts set, by the Ministry's choice.
+# **The ministry's placement rule (platform policy P-01, part of the case).** Public data may be processed by the
+# ministry, by a cloud region in the Kingdom or by an external service. Restricted data: the ministry or a
+# cloud region in the Kingdom. Secret data: the ministry only. The rule is the ministry's own; it is stricter
+# than the minimum the national texts set, by the ministry's choice.
 #
 # **Tasks**
 # - [ ] 1 · Fill the three blank levels (5')
@@ -44,10 +44,10 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import asas as A
+import labkit as A
 
 inventory = A.read_csv("case/data_inventory.csv")
-flows = A.read_csv("case/muyassir_flows.csv")
+flows = A.read_csv("case/permits_assistant_flows.csv")
 print(inventory.to_string(index=False))
 
 # %% [markdown]
@@ -142,8 +142,8 @@ print(placed[["id", "target", "level", "target_hosting", "allowed", "ok"]].to_st
 def violations(df: pd.DataFrame) -> list[dict]:
     # BEGIN SOLUTION
     notes = {
-        "F07": ("D05", "S12", "Run OCR inside the Ministry or in a cloud region in the Kingdom"),
-        "F09": ("D07", "S13", "Build the dashboard from aggregated counts in the Ministry; no raw logs leave"),
+        "F07": ("D05", "S12", "Run OCR inside the ministry or in a cloud region in the Kingdom"),
+        "F09": ("D07", "S13", "Build the dashboard from aggregated counts in the ministry; no raw logs leave"),
         "F14": ("D09", "S15", "Summarise drafts with a model in the Kingdom; only published texts go external"),
     }
     return [{"flow": i, "item": notes[i][0], "contradicts": notes[i][1], "fix": notes[i][2]}
@@ -175,7 +175,7 @@ print("saved", out.relative_to(A.LABS).as_posix())
 # ## ✱ Stretch · Redesign the violating flows
 #
 # For each violating flow, change `target_hosting` to the least restrictive hosting that is allowed, and say
-# what that costs (a new service in the Ministry, a model in the Kingdom with other quality).
+# what that costs (a new service in the ministry, a model in the Kingdom with other quality).
 
 # %%
 def redesign(df: pd.DataFrame) -> pd.DataFrame:
@@ -200,7 +200,7 @@ except NotImplementedError:
 #
 # 1. A prompt holds a public clause and an applicant's national identity number. What is its level?
 # 2. Why is "anonymised" in an item's name not enough to make it Public?
-# 3. Which flow would change if the Ministry decided to allow Restricted data in an approved external region?
+# 3. Which flow would change if the ministry decided to allow Restricted data in an approved external region?
 #
 # <details><summary>Answers</summary>
 #
@@ -210,4 +210,4 @@ except NotImplementedError:
 #    would then apply to the personal data in them.
 # </details>
 #
-# **Carry forward.** `artifacts/D1_3/flows_classified.csv`. Lab 1.4 starts from the supplied model of Muyassir.
+# **Carry forward.** `artifacts/D1_3/flows_classified.csv`. Lab 1.4 starts from the supplied model of the permits assistant.

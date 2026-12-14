@@ -4,11 +4,11 @@
  "source": "the sponsor",
  "stimulus": "one site or one cloud region fails",
  "environment": "a year of normal operation",
- "artefact": "Muyassir",
+ "artefact": "The permits assistant",
  "response": "keeps answering, with a smaller model if it must",
  "measure": {
   "availability_min": 0.9995,
   "longest_interruption_max_min": 30
  },
- "note": "Availability is the share of the year's 525,600 minutes in which Muyassir answers."
+ "note": "Availability is the share of the year's 525,600 minutes in which the permits assistant answers."
 }
