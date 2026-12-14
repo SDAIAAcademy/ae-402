@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.3.0 (2026-12-14)
+
+- Replaced: day 3, session 4 "Who pays for which tokens" (cost attribution and showback, now taught in AE-312) with "Resilience across sites and zones": failure domains, availability in series and in parallel tested against a designed year of outages, recovery point and recovery time objectives per data store (NIST SP 800-34 Rev. 1), and the cheapest topology that meets an availability scenario among those the placement rule allows. Slides `failure-domains` to `check-resilience`; Lab 3.4 `D3_4_resilience.ipynb` replaces `D3_4_showback.ipynb`.
+- Re-aimed: day 2, session 2 "Total cost over three years" is now "Three-year cost of ownership": seven cost lines with people and the cost to leave, sensitivity to staffing, and the gap between the usage-only break-even (AE-312's comparison, 250,000 requests a month at double the token price) and the full-cost crossover (810,000). Lab 2.2 and its reference are rebuilt; options totals are now SAR 6.79, 7.91 and 12.28 million, carried into Lab 2.4 and the decision-record slides.
+- Prerequisites: AE-312 AI Cost Engineering and Model Routing added.
+- Outcome LO4: resilience across sites replaces cost attribution; its evidence names the topology that meets an availability scenario inside the placement rule. The capstone's platform slice holds the resilience decision in place of the showback.
+- Questions: `d3-reconcile` and `d3-alloc-key` removed; twenty items added across all sixteen sessions; `d2-sensitivity` updated to the new figures.
+- Data and scripts: `labs/prepare_data.py` writes `data/resilience/` and `data/reference/resilience.json`, and `exit_sar` in `data/options/prices.json`.
+- Sources: NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems.
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: `strangler-facade` and `facade-week5` (day 2, session 3): moving from a legacy system to a new one capability by capability behind a routing facade, with rollback by route and retirement in steps, read from a week of graded samples.

@@ -15,7 +15,7 @@ resolution-markers = [
 
 [[package]]
 name = "ae-402-labs"
-version = "2027.1.0"
+version = "2027.3.0"
 source = { virtual = "." }
 dependencies = [
     { name = "copier" },
