@@ -50,22 +50,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Drivers, constraints and stakeholders | [`D1_1_drivers.ipynb`](labs/D1_1_drivers.ipynb) |
-| 1.2 | Day 1 · Session 2 | Five measurable scenarios | [`D1_2_scenarios.ipynb`](labs/D1_2_scenarios.ipynb) |
-| 1.3 | Day 1 · Session 3 | Classified flows and placement | [`D1_3_data_flows.ipynb`](labs/D1_3_data_flows.ipynb) |
-| 1.4 | Day 1 · Session 4 | Views as code and a request budget | [`D1_4_views_budget.ipynb`](labs/D1_4_views_budget.ipynb) |
-| 2.1 | Day 2 · Session 1 | Patterns and a non-generative baseline | [`D2_1_patterns.ipynb`](labs/D2_1_patterns.ipynb) |
-| 2.2 | Day 2 · Session 2 | Three options over three years | [`D2_2_three_year_cost.ipynb`](labs/D2_2_three_year_cost.ipynb) |
-| 2.3 | Day 2 · Session 3 | Exit cost, weights and two requirements | [`D2_3_exit_cost.ipynb`](labs/D2_3_exit_cost.ipynb) |
-| 2.4 | Day 2 · Session 4 | Two decision records and a challenge | [`D2_4_decision_records.ipynb`](labs/D2_4_decision_records.ipynb) |
-| 3.1 | Day 3 · Session 1 | A demand matrix from six months of usage | [`D3_1_demand_matrix.ipynb`](labs/D3_1_demand_matrix.ipynb) |
-| 3.2 | Day 3 · Session 2 | Model admission and a gateway that refuses | [`D3_2_admission_gateway.ipynb`](labs/D3_2_admission_gateway.ipynb) |
-| 3.3 | Day 3 · Session 3 | Three incidents, two tenancy models | [`D3_3_tenancy.ipynb`](labs/D3_3_tenancy.ipynb) |
-| 3.4 | Day 3 · Session 4 | A showback that reconciles | [`D3_4_showback.ipynb`](labs/D3_4_showback.ipynb) |
-| 4.1 | Day 4 · Session 1 | A golden path from the permits team's service | [`D4_1_golden_path.ipynb`](labs/D4_1_golden_path.ipynb) |
-| 4.2 | Day 4 · Session 2 | Two fitness checks over designs as data | [`D4_2_fitness_checks.ipynb`](labs/D4_2_fitness_checks.ipynb) |
-| 4.3 | Day 4 · Session 3 | A structured review of Kashif's design | [`D4_3_review.ipynb`](labs/D4_3_review.ipynb) |
-| 4.4 | Day 4 · Session 4 | A deviation request, decided and explained on one page | [`D4_4_deviation.ipynb`](labs/D4_4_deviation.ipynb) |
+| 1.1 | Day 1 · Session 1 | Drivers, constraints and stakeholders | [`D1_1_drivers.ipynb`](labs/D1_1_drivers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb) |
+| 1.2 | Day 1 · Session 2 | Five measurable scenarios | [`D1_2_scenarios.ipynb`](labs/D1_2_scenarios.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_2_scenarios.ipynb) |
+| 1.3 | Day 1 · Session 3 | Classified flows and placement | [`D1_3_data_flows.ipynb`](labs/D1_3_data_flows.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb) |
+| 1.4 | Day 1 · Session 4 | Views as code and a request budget | [`D1_4_views_budget.ipynb`](labs/D1_4_views_budget.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb) |
+| 2.1 | Day 2 · Session 1 | Patterns and a non-generative baseline | [`D2_1_patterns.ipynb`](labs/D2_1_patterns.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb) |
+| 2.2 | Day 2 · Session 2 | Three options over three years | [`D2_2_three_year_cost.ipynb`](labs/D2_2_three_year_cost.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb) |
+| 2.3 | Day 2 · Session 3 | Exit cost, weights and two requirements | [`D2_3_exit_cost.ipynb`](labs/D2_3_exit_cost.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_3_exit_cost.ipynb) |
+| 2.4 | Day 2 · Session 4 | Two decision records and a challenge | [`D2_4_decision_records.ipynb`](labs/D2_4_decision_records.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb) |
+| 3.1 | Day 3 · Session 1 | A demand matrix from six months of usage | [`D3_1_demand_matrix.ipynb`](labs/D3_1_demand_matrix.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb) |
+| 3.2 | Day 3 · Session 2 | Model admission and a gateway that refuses | [`D3_2_admission_gateway.ipynb`](labs/D3_2_admission_gateway.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb) |
+| 3.3 | Day 3 · Session 3 | Three incidents, two tenancy models | [`D3_3_tenancy.ipynb`](labs/D3_3_tenancy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb) |
+| 3.4 | Day 3 · Session 4 | A showback that reconciles | [`D3_4_showback.ipynb`](labs/D3_4_showback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_showback.ipynb) |
+| 4.1 | Day 4 · Session 1 | A golden path from the permits team's service | [`D4_1_golden_path.ipynb`](labs/D4_1_golden_path.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb) |
+| 4.2 | Day 4 · Session 2 | Two fitness checks over designs as data | [`D4_2_fitness_checks.ipynb`](labs/D4_2_fitness_checks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb) |
+| 4.3 | Day 4 · Session 3 | A structured review of Kashif's design | [`D4_3_review.ipynb`](labs/D4_3_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb) |
+| 4.4 | Day 4 · Session 4 | A deviation request, decided and explained on one page | [`D4_4_deviation.ipynb`](labs/D4_4_deviation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_4_deviation.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
