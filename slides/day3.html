@@ -36,6 +36,17 @@
   <aside class="notes"><p>The CNCF platforms white paper argues for treating platforms as products and measuring them by their users' satisfaction and productivity. The head of the platform team runs the platform this way; his first question is what the teams actually use.</p><p>Sources: CNCF Platforms White Paper.</p></aside>
 </section>
 
+<section class="slide" id="thinnest-platform" data-lo="LO4" data-label="How much platform">
+  <div class="kicker">How much platform</div>
+  <h2>Build the thinnest platform that speeds the teams up, and change how you work with a team as a capability matures</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Collaboration</h4><p class="small mb0">The platform and one team discover a new capability together, for a few weeks.</p></div>
+    <div class="card c-cyan"><h4>As a service</h4><p class="small mb0">The settled capability is offered to every team, documented, with a contract.</p></div>
+    <div class="card c-purple"><h4>Facilitating</h4><p class="small mb0">The platform helps a team adopt it, then steps back.</p></div>
+  </div>
+  <aside class="notes"><p>Team Topologies (Skelton and Pais) names the thinnest viable platform: the smallest set of capabilities that speeds teams up, which may start as a wiki page and grow. Its three interaction modes are on the slide. Collaboration that never ends is a platform team doing a product team's work; a service nobody helped to adopt is a feature list. Sources: M. Skelton and M. Pais, Team Topologies; CNCF Platforms White Paper.</p></aside>
+</section>
+
 <section class="slide" id="platform-today" data-lo="LO4" data-label="The platform today">
   <div class="kicker">Six months of logs</div>
   <h2>The platform served nine teams on six models in six months</h2>
@@ -60,6 +71,18 @@
   <aside class="notes"><p>The matrix combines what teams do (logs) with what they ask for (survey). Disagreements are worth a conversation: the waste team asks for chat and uses only batch. Ask why before building chat for them.</p></aside>
 </section>
 
+<section class="slide" id="asked-and-used" data-lo="LO4" data-label="Asked and used">
+  <div class="kicker">Reading the matrix</div>
+  <h2>Where the survey and the logs disagree, ask before you build</h2>
+  <table class="t small">
+    <tr><th></th><th>Used in the logs</th><th>Not used</th></tr>
+    <tr><th>Asked for</th><td>build or keep</td><td>ask why: the waste team asks for chat and uses only batch</td></tr>
+    <tr><th>Not asked for</th><td>keep, and learn what it does for them</td><td>leave out</td></tr>
+  </table>
+  <p class="small mt">Logs show what teams do with today's platform; a survey shows what they think they need. Neither alone is demand.</p>
+  <aside class="notes"><p>The top-right cell is where platforms waste most: a capability built because a team asked, then not used because what the team needed was different. Ten minutes with the waste team is cheaper than a chat service it will not call.</p></aside>
+</section>
+
 <section class="slide" id="phasing" data-lo="LO4" data-label="Phasing">
   <div class="kicker">Phasing</div>
   <h2>Build shared what most teams need; pave a road for the rest</h2>
@@ -70,6 +93,20 @@
     <tr><td>Team-owned</td><td>classification, vision, speech, agent tools</td><td>one team: a template, not a service</td></tr>
   </table>
   <aside class="notes"><p>The thresholds are the lab's; a real platform team tunes them with its sponsor. "Team-owned" does not mean unsupported: the team gets a golden path (Day 4) and the gateway, and owns the service. Classification is the example from Lab 2.1: a classifier the reports team owns.</p></aside>
+</section>
+
+<section class="slide" id="capability-contract" data-lo="LO4" data-label="A contract">
+  <div class="kicker">What "shared" commits the platform to</div>
+  <h2>A shared capability comes with an owner, an objective, a version and a way out</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>Chat, phase 1</th></tr>
+    <tr><td>Owner</td><td>the platform team</td></tr>
+    <tr><td>Objective</td><td>99.95% of minutes; the gateway adds under 50 ms at p95</td></tr>
+    <tr><td>Interface</td><td>one API, versioned; an old version kept six months</td></tr>
+    <tr><td>Support</td><td>a channel, and an on-call rota in working hours</td></tr>
+    <tr><td>Retirement</td><td>announced six months ahead, with a migration path</td></tr>
+  </table>
+  <aside class="notes"><p>The figures are the platform team's proposal for the case. The availability matches the gateway of the resilience session: anything in series with the permits assistant must do at least as well as the assistant's own target. A capability without these fields is a favour, and teams build their own instead of depending on a favour.</p></aside>
 </section>
 
 <section class="slide" id="logs-breach" data-lo="LO4" data-label="A breach">
@@ -84,6 +121,19 @@
     </ul>
   </div>
   <aside class="notes"><p>A breach in the logs is a lead, not a verdict: a Restricted team may send Public prompts. The data protection officer decides what follows. The architectural point: the gateway should have refused, and from Session 2 on, it does.</p></aside>
+</section>
+
+<section class="slide" id="platform-measures" data-lo="LO4" data-label="Measures">
+  <div class="kicker">Is the platform working?</div>
+  <h2>Measure the platform by what teams do with it, not by what it ships</h2>
+  <table class="t small">
+    <tr><th>Measure</th><th>From</th><th>Says</th></tr>
+    <tr><td>Teams calling models only through the gateway</td><td>gateway logs against cloud bills</td><td>whether teams route around it</td></tr>
+    <tr><td>Days from a team's request to its first production call</td><td>tickets and logs</td><td>whether it speeds teams up</td></tr>
+    <tr><td>Keys with no owner</td><td>the key register</td><td>whether it is governed</td></tr>
+    <tr><td>Teams' satisfaction, twice a year</td><td>a short survey</td><td>whether they would choose it</td></tr>
+  </table>
+  <aside class="notes"><p>Today the third measure is 1: the key in Lab 3.1 that still calls a model with no owner. The first measure catches what the logs cannot: a team with its own provider account never appears in the gateway's logs, only on a bill.</p></aside>
 </section>
 
 <section class="slide" id="check-phase" data-lo="LO4">
@@ -139,6 +189,22 @@
   <aside class="notes"><p>Model ids, scores and licences are fictional. The catalogue entry carries the highest level each model may receive, derived from hosting by the placement rule of Day 1: the catalogue and the gateway use the same table.</p></aside>
 </section>
 
+<section class="slide" id="catalogue-entry" data-lo="LO4" data-label="An entry">
+  <div class="kicker">A catalogue entry</div>
+  <h2>Teams call an alias; the entry pins the version behind it and the highest level it may receive</h2>
+  <pre class="code s" data-file="a catalogue entry (shortened)"><code class="language-yaml">alias: ksa-general-m
+version: 2026-09
+hosting: ksa_cloud
+max_level: Restricted
+licence: government production use
+evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20}
+data_terms: {retention_days: 0, trains_on_prompts: false}
+owner: platform team
+review: 2027-03-31</code></pre>
+  <p class="small mt-s">A new version behind the alias is a new admission, evaluated on the same sets before it takes traffic.</p>
+  <aside class="notes"><p>The alias is what teams write in code; the version is what the evaluation measured. A provider that updates a model under the same name is the cloud version of a moved tag. The review date is when the entry is checked again even if nothing changed.</p></aside>
+</section>
+
 <section class="slide" id="gateway-duties" data-lo="LO4" data-label="Gateway duties">
   <div class="kicker">The gateway</div>
   <h2>One door for every model call, with five duties</h2>
@@ -166,6 +232,20 @@
     if not A.allowed(level, hosting):
         return 403, f"{level} data may not go to a model hosted at '{hosting}'"</code></pre>
   <aside class="notes"><p>Three sources of the level: what the request declares, what the content shows, and, when it declares nothing, the team's highest level. Undeclared from a Restricted team means Restricted. That default is a decision; it makes teams declare Public explicitly when they mean it.</p></aside>
+</section>
+
+<section class="slide" id="decide-and-enforce" data-lo="LO4" data-label="Decide, enforce">
+  <div class="kicker">Where the policy lives</div>
+  <h2>Keep one place that decides and several that enforce, all reading one table</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Enforcement points</b>the gateway, the template, the cluster's admission</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Decision</b>level and hosting in, allowed or not out</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Policy as data</b>P-01's table, versioned and reviewed</div>
+  </div>
+  <div class="callout note mt"><b>Three copies of P-01 drift apart.</b> One table, read by every enforcement point, changes once.</div>
+  <aside class="notes"><p>Policy enforcement point and policy decision point are the terms of attribute-based access control in NIST SP 800-162; Open Policy Agent is a common decision point. Day 4's template and fitness checks read the same table as the gateway. Sources: NIST SP 800-162; Open Policy Agent documentation.</p></aside>
 </section>
 
 <section class="slide" id="nine-tests" data-lo="LO4" data-label="Nine tests">
@@ -242,6 +322,20 @@
   <aside class="notes"><p>Most platforms mix them: per-team controls for most teams, dedicated deployments where data or load demands it. The lab compares the first two; the third is a cost question the options paper of a Secret team answers.</p></aside>
 </section>
 
+<section class="slide" id="isolation-layers" data-lo="LO4" data-label="Layers">
+  <div class="kicker">Isolation has layers</div>
+  <h2>Name what teams must not share: identity, data, capacity, spend and failure</h2>
+  <table class="t small">
+    <tr><th>Layer</th><th>Per-team control on the platform</th></tr>
+    <tr><td>Identity</td><td>a key per team, scoped to the models of its level</td></tr>
+    <tr><td>Data</td><td>the gateway's level check; an index per team</td></tr>
+    <tr><td>Capacity</td><td>a capped share of each hosted model</td></tr>
+    <tr><td>Spend</td><td>a budget per key</td></tr>
+    <tr class="hl"><td>Failure</td><td>a dedicated deployment, only where a team's level or load needs it</td></tr>
+  </table>
+  <aside class="notes"><p>Each row is a separate decision, and a tenancy model is the set of answers. Pooled shares every row; per-team controls separate the first four; only a dedicated deployment separates failure.</p></aside>
+</section>
+
 <section class="slide" id="three-incidents" data-lo="LO4" data-label="Three incidents">
   <div class="kicker">One hour, three incidents</div>
   <h2>Three incidents test three different controls</h2>
@@ -279,6 +373,19 @@
   <aside class="notes"><p>Budgets and limits per team are AE-312's subject (budgets and limits); the question here is which control contains which incident, and the tenancy model is the set of them. The stretch finds the largest safe cap: 0.5 of capacity holds for this hour's noisy neighbour. A smaller cap is safer and slows the culprit's legitimate batch more; that trade-off belongs in a decision record.</p></aside>
 </section>
 
+<section class="slide" id="cap-worked" data-lo="LO4" data-label="A cap, worked">
+  <div class="kicker">The cap, worked</div>
+  <h2>A cap protects the others, and leaves capacity idle when only one team is busy</h2>
+  <table class="t small">
+    <tr><th>Asked a minute; capacity 120, cap 0.5</th><th class="num">Contact team gets</th><th class="num">Two others get</th><th class="num">Idle</th></tr>
+    <tr><td>contact 300; others 30 and 10</td><td class="num">60</td><td class="num">30 and 10</td><td class="num">20</td></tr>
+    <tr><td>contact 300; others 70 and 40</td><td class="num">40</td><td class="num">40 and 40</td><td class="num">0</td></tr>
+    <tr class="hl"><td>contact 300; others idle</td><td class="num">60</td><td class="num">0</td><td class="num">60</td></tr>
+  </table>
+  <p class="small mt-s">Smallest demands are filled first, then the rest is shared evenly, never above the cap.</p>
+  <aside class="notes"><p>The allocation of Lab 3.3. The last row is the cap's cost: at night, with nobody else asking, the contact team's batch runs at half the model. A cap that rises when others are idle needs preemption of the batch when they return, which is a design with its own cost.</p></aside>
+</section>
+
 <section class="slide" id="blast-radius" data-lo="LO4" data-label="Blast radius">
   <div class="kicker">The principle</div>
   <h2>One team's incident should stay that team's incident</h2>
@@ -291,6 +398,32 @@
     </ul>
   </div>
   <aside class="notes"><p>Under the pooled model the only way to stop the leak is to revoke the key all nine teams use: an outage for everyone. Most teams then do not revoke, and the budget burns instead.</p></aside>
+</section>
+
+<section class="slide" id="key-lifecycle" data-lo="LO4" data-label="Keys">
+  <div class="kicker">Keys as a routine</div>
+  <h2>Issue, scope, rotate, revoke: a key's life is a platform process</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Issue</b>to a team, with an owner</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Scope</b>the models of the team's level, a budget</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Rotate</b>every 90 days, old and new valid for a week</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Revoke</b>on a spike above five times normal, or when the owner leaves</div>
+  </div>
+  <p class="small mt">The legacy key with no owner in the logs is this process missing its first step.</p>
+  <aside class="notes"><p>The rotation period and overlap are the case's choices. The overlap lets a team move to the new key without an outage, which is what makes rotation routine and revocation no crisis.</p></aside>
+</section>
+
+<section class="slide" id="dedicated-when" data-lo="LO4" data-label="Dedicated">
+  <div class="kicker">The third model</div>
+  <h2>A dedicated deployment is for data that may not share a model, or a load that fills one</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Take it when</h4><p class="small mb0">The team's level forbids sharing, or its steady load fills most of a replica, or its objective is stricter than the shared one.</p></div>
+    <div class="card c-coral"><h4>Its price</h4><p class="small mb0">Replicas the team pays for when idle, its own upgrades, and a second copy for availability.</p></div>
+  </div>
+  <aside class="notes"><p>The contracts team's Secret documents are the case's example. Whether the price is worth it is the options paper's question of Day 2, with the costs of AE-312's self-hosting comparison behind it.</p></aside>
 </section>
 
 <section class="slide" id="check-tenancy" data-lo="LO4">
@@ -396,6 +529,30 @@ T3     = series(stack, model) = 99.99997%</code></pre>
   </table>
   <div class="callout tip mt"><b>Fixes:</b> write the decision log to both sites before answering; keep a nightly copy of the index at the second site.</div>
   <aside class="notes"><p>The definitions follow NIST SP 800-34 Rev. 1: the recovery time objective is how long a resource may stay unavailable before the impact is unacceptable; the recovery point objective is the point in time to which data must be recoverable. The decision log may lose nothing because every refusal is evidence; a synchronous write to the second site costs a few milliseconds against Q2's 4,000.</p><p>Sources: NIST SP 800-34 Rev. 1.</p></aside>
+</section>
+
+<section class="slide" id="standby-temperature" data-lo="LO4" data-label="Standby">
+  <div class="kicker">What the second site holds</div>
+  <h2>How warm the standby is sets the failover time and the bill</h2>
+  <table class="t small">
+    <tr><th>Second site</th><th>Holds</th><th>Failover, typically</th><th>Cost</th></tr>
+    <tr><td>Cold</td><td>space, power and network</td><td>days: install, restore, test</td><td>lowest</td></tr>
+    <tr><td>Warm</td><td>systems installed; data restored on failover</td><td>hours</td><td>middle</td></tr>
+    <tr class="hl"><td>Hot</td><td>systems running; data copied continuously</td><td>minutes: T3's 20</td><td>high</td></tr>
+    <tr><td>Mirrored</td><td>both sites serve all the time</td><td>none on the request path</td><td>highest, and the hardest data design</td></tr>
+  </table>
+  <aside class="notes"><p>NIST SP 800-34 Rev. 1 describes cold, warm and hot sites and mirrored sites as alternate-site options. R1's 30-minute limit rules out cold and warm for the permits assistant; it does not rule them out for the regulations index, whose RTO allows a rebuild. Source: NIST SP 800-34 Rev. 1.</p></aside>
+</section>
+
+<section class="slide" id="two-sites-cannot-vote" data-lo="LO4" data-label="A witness">
+  <div class="kicker">Who decides that a site is down</div>
+  <h2>Two sites cannot tell a dead partner from a cut link; a witness in a third place can</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Two sites, link cut</h4><p class="small mb0">Each sees the other gone. If both take over, both accept writes: two decision logs that disagree.</p></div>
+    <div class="card c-teal"><h4>With a witness</h4><p class="small mb0">The site that still reaches the witness has two votes of three and serves; the other stops.</p></div>
+  </div>
+  <div class="callout note mt"><b>The witness holds no data</b>, so it may sit in a cloud zone in the Kingdom under P-01.</div>
+  <aside class="notes"><p>This is quorum: a majority of an odd number of voters. It matters most for the decision log, which may lose nothing; a store that diverges is worse than one that is down for 20 minutes.</p></aside>
 </section>
 
 <section class="slide" id="placement-rules-the-standby" data-lo="LO4" data-label="Placement first">

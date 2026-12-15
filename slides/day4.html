@@ -36,6 +36,18 @@
   <aside class="notes"><p>The CNCF platforms paper calls these templates and documentation for a paved road. Backstage software templates and Copier fill the same slot: Backstage when there is a developer portal, Copier when a command line and a repository are enough. The platform has no portal, so the lab uses Copier.</p><p>Sources: CNCF Platforms White Paper; Backstage software templates; Copier documentation.</p></aside>
 </section>
 
+<section class="slide" id="template-or-library" data-lo="LO5" data-label="Where it goes">
+  <div class="kicker">What belongs in the template</div>
+  <h2>Put in the template what teams will change; put what must change everywhere at once in a library or the gateway</h2>
+  <table class="t small">
+    <tr><th>Concern</th><th>Where</th><th>Why</th></tr>
+    <tr><td>Service layout, evaluation set, prompts</td><td>the template</td><td>each team adapts it</td></tr>
+    <tr><td>Trace format, audit fields</td><td>a shared library, versioned</td><td>one fix reaches every service at its next release</td></tr>
+    <tr class="hl"><td>Classification check</td><td>the gateway, and the template's validator</td><td>it must hold even for a service that left the path</td></tr>
+  </table>
+  <aside class="notes"><p>A template is copied into the team's repository and then belongs to the team; a library is a dependency the platform releases; the gateway is a service the platform runs. Ask the room where they would put the evaluation gate: in the template, because each team owns its evaluation set, with the gate's presence checked in Session 2.</p></aside>
+</section>
+
 <section class="slide" id="hard-coded" data-lo="LO5" data-label="Hard-coded">
   <div class="kicker">Lab 4.1, step 1</div>
   <h2>What one team hard-coded becomes the template's questions</h2>
@@ -108,6 +120,30 @@
   <aside class="notes"><p>The lab's template writes Copier's answers file into every service for this reason. Updating needs the template under version control with tagged releases; the lab does not run an update, to keep within 25 minutes.</p><p>Sources: Copier documentation.</p></aside>
 </section>
 
+<section class="slide" id="template-releases" data-lo="LO5" data-label="Releases">
+  <div class="kicker">The template is a product too</div>
+  <h2>Release the template with versions, notes and a support window</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Versions</h4><p class="small mb0">Tagged releases; a change that breaks generated services is a new major version.</p></div>
+    <div class="card c-cyan"><h4>Notes</h4><p class="small mb0">What changed, why, and the command that brings it.</p></div>
+    <div class="card c-purple"><h4>Window</h4><p class="small mb0">Services more than one major version behind are listed, with a date to update.</p></div>
+  </div>
+  <aside class="notes"><p>Copier updates from tagged versions of the template's repository, which is why the tags matter. With releases and a window, the March gate of the checkpoint reaches the reports team as an update with a date, not as news.</p></aside>
+</section>
+
+<section class="slide" id="path-measures" data-lo="LO5" data-label="Measures">
+  <div class="kicker">Is the path used?</div>
+  <h2>Four numbers say whether the golden path is the easy way</h2>
+  <table class="t small">
+    <tr><th>Measure</th><th>Worry when</th></tr>
+    <tr><td>New services generated from the template</td><td>fewer than most</td></tr>
+    <tr><td>Time from generation to first deployment</td><td>longer than without the template</td></tr>
+    <tr><td>Services with a gate off</td><td>a gate still off past its date</td></tr>
+    <tr><td>Services a major version or more behind</td><td>growing with each release</td></tr>
+  </table>
+  <aside class="notes"><p>The register of gates switched off and the answers files in every service make the last three cheap to count. The first needs the platform to know about services that did not start from the template, which the gateway's keys provide.</p></aside>
+</section>
+
 <section class="slide" id="check-golden" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Why did the reports team's service miss the new gate?</h2>
@@ -145,6 +181,18 @@
     <div class="step c-coral"><b>Pipeline</b>exit code 1 stops the merge</div>
   </div>
   <aside class="notes"><p>Thoughtworks' radar describes an architectural fitness function as an objective assessment of an architectural characteristic, run continuously. The design file is the container and data-flow views of Day 1 in a form a program can read; Structurizr models can be exported the same way.</p><p>Sources: Thoughtworks Technology Radar, architectural fitness function.</p></aside>
+</section>
+
+<section class="slide" id="fitness-kinds" data-lo="LO5" data-label="Kinds">
+  <div class="kicker">Not every check runs at merge</div>
+  <h2>Some fitness functions read a file at each commit; others watch the running system</h2>
+  <table class="t small">
+    <tr><th>Check</th><th>Covers</th><th>Runs</th><th>Reads</th></tr>
+    <tr><td>Placement, following fallbacks</td><td>one characteristic</td><td>at each commit</td><td>the design file</td></tr>
+    <tr><td>A blocking evaluation stage</td><td>one characteristic</td><td>at each commit</td><td>the pipeline definition</td></tr>
+    <tr class="hl"><td>p95 within the latency scenario</td><td>the whole request path</td><td>all the time</td><td>production traces</td></tr>
+  </table>
+  <aside class="notes"><p>Building Evolutionary Architectures (Ford, Parsons, Kua and Sadalage) sorts fitness functions as atomic or holistic, triggered or continual, static or dynamic. The lab writes the first two kinds; the third is where a review's latency scenario keeps being checked after go-live. Source: N. Ford, R. Parsons, P. Kua and P. Sadalage, Building Evolutionary Architectures, 2nd edition.</p></aside>
 </section>
 
 <section class="slide" id="design-data" data-lo="LO5" data-label="Design as data">
@@ -279,6 +327,20 @@
   <aside class="notes"><p>The Architecture Tradeoff Analysis Method from the SEI runs over days with stakeholders; the lab runs its core in 25 minutes on one design. The ministry adds one tag of its own, non-compliance, for a finding that breaks a written standard.</p><p>Sources: The Architecture Tradeoff Analysis Method (SEI).</p></aside>
 </section>
 
+<section class="slide" id="atam-steps" data-lo="LO6" data-label="Nine steps">
+  <div class="kicker">The method in full, and the part the lab runs</div>
+  <h2>ATAM has nine steps; the lab runs the utility tree, the analysis and the report</h2>
+  <table class="t small">
+    <tr><th class="num">Step</th><th>What happens</th><th>In Lab 4.3</th></tr>
+    <tr><td class="num">1–3</td><td>present the method, the business drivers, the architecture</td><td>read the design file</td></tr>
+    <tr><td class="num">4</td><td>identify the architectural approaches</td><td>given</td></tr>
+    <tr class="hl"><td class="num">5–6</td><td>build the utility tree; analyse the approaches against it</td><td>yes</td></tr>
+    <tr><td class="num">7–8</td><td>stakeholders add and rank scenarios; analyse again</td><td>not run</td></tr>
+    <tr class="hl"><td class="num">9</td><td>present the results</td><td>the report</td></tr>
+  </table>
+  <aside class="notes"><p>Steps 1 to 6 are run with the decision makers, steps 7 to 9 with the wider stakeholders as well. The panel of the capstone plays the part of step 7: it changes a level or the forecast and asks the design to answer. Source: The Architecture Tradeoff Analysis Method (SEI).</p></aside>
+</section>
+
 <section class="slide" id="utility-tree" data-lo="LO6" data-label="Utility tree">
   <div class="kicker">The inspections assistant's utility tree</div>
   <h2>Three scenarios lead: Arabic quality, privacy and security</h2>
@@ -292,6 +354,18 @@
   </table>
   <p class="caption">Five of eight scenarios; cost, availability and operability follow.</p>
   <aside class="notes"><p>Importance is the business's; difficulty is the architect's estimate. Oversight is important and easy here, so it does not lead the review, which is not the same as not mattering.</p></aside>
+</section>
+
+<section class="slide" id="reading-the-tree" data-lo="LO6" data-label="Ranking">
+  <div class="kicker">Reading importance and difficulty</div>
+  <h2>Analyse first what is both important and hard; a tree of all highs decides nothing</h2>
+  <table class="t small">
+    <tr><th>Importance</th><th>Hard</th><th>Medium</th><th>Easy</th></tr>
+    <tr><th>High</th><td><b>Q1: first</b></td><td>P1, S1: next</td><td>O1: confirm quickly</td></tr>
+    <tr><th>Medium</th><td>L1: if time allows</td><td></td><td></td></tr>
+  </table>
+  <p class="small mt">Each cell gets a share of the review's time; the empty ones tell the sponsor what was not looked at.</p>
+  <aside class="notes"><p>A sponsor who marks every scenario high has not ranked them; ask which one they would give up first. L1 is hard and only medium in importance, so it gets time only after the three leaders, which is itself a finding worth writing down.</p></aside>
 </section>
 
 <section class="slide" id="five-tags" data-lo="LO6" data-label="Five tags">
@@ -308,6 +382,20 @@
   <aside class="notes"><p>Non-risks belong in the report: they tell the team what not to change. The lab's self-check compares the participant's tags with the board chair's and prints the chair's reason for each disagreement.</p></aside>
 </section>
 
+<section class="slide" id="writing-a-finding" data-lo="LO6" data-label="A finding">
+  <div class="kicker">One finding, written so a team can act</div>
+  <h2>A finding names its scenario, its evidence, its consequence and who acts</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>R04</th></tr>
+    <tr><td>Tag</td><td>sensitivity point</td></tr>
+    <tr><td>Scenario</td><td>L1: a draft on the tablet within 5 s at p95 on 4G</td></tr>
+    <tr><td>Evidence</td><td>the vision call takes 3,800 of the 5,000 ms</td></tr>
+    <tr><td>Consequence</td><td>any slowdown of the vision call breaks L1 first</td></tr>
+    <tr><td>Action, owner</td><td>measure the call over 4G before go-live; the inspections team</td></tr>
+  </table>
+  <aside class="notes"><p>A finding without evidence is an opinion; without a consequence the team cannot rank it; without an owner nobody acts. The lab's report template has these fields.</p></aside>
+</section>
+
 <section class="slide" id="r01-r03" data-lo="LO6" data-label="R01 and R03">
   <div class="kicker">Two findings about Arabic</div>
   <h2>A checklist finds the broken rule; a reviewer finds the empty gate</h2>
@@ -316,6 +404,19 @@
     <div class="card c-amber"><h4>R03 · risk</h4><p class="small mb0">An evaluation gate exists and blocks. It runs on English, and the signs are Arabic. Only someone who read Q1 sees it.</p></div>
   </div>
   <aside class="notes"><p>Both fall under the first risk theme: Arabic answer quality is unproven. The stretch of Lab 4.3 asks which findings could become fitness checks next time: R03 can, now that a reviewer has named it.</p></aside>
+</section>
+
+<section class="slide" id="findings-become-checks" data-lo="LO6" data-label="Into checks">
+  <div class="kicker">After the review</div>
+  <h2>A finding a check could have caught becomes a check, so no reviewer has to find it twice</h2>
+  <table class="t small">
+    <tr><th>Finding</th><th>Check for every design</th></tr>
+    <tr><td>R03 · evaluation in English only</td><td>the blocking stage includes an Arabic set</td></tr>
+    <tr><td>R10 · one key for two clients</td><td>each client in the design has its own key</td></tr>
+    <tr><td>R08 · no owner for prompt templates</td><td>every prompt template names an owner</td></tr>
+  </table>
+  <p class="small mt-s">What stays for reviewers is judgement: whether the scenarios are the right ones.</p>
+  <aside class="notes"><p>The stretch of Lab 4.3 asks this question. The loop between Sessions 2 and 3 is the point: reviews find what checks miss, and checks take over what reviews have found.</p></aside>
 </section>
 
 <section class="slide" id="verdict" data-lo="LO6" data-label="Verdict">
@@ -380,6 +481,18 @@
   <aside class="notes"><p>From 400 labelled synthetic photos: 30% show faces, plates or documents; the on-device detector let 2 of the 121 Restricted ones through. Two misses is a thin estimate, so the conditions ask for a measurement on 1,000 photos within 30 days.</p></aside>
 </section>
 
+<section class="slide" id="residual-range" data-lo="LO6" data-label="A range">
+  <div class="kicker">Residual risk with its uncertainty</div>
+  <h2>Two misses in 121 photos means about 90 a month, and plausibly anywhere from 25 to 320</h2>
+  <table class="t small">
+    <tr><th>Sample</th><th class="num">Miss rate</th><th class="num">95% range</th><th class="num">Photos abroad a month</th></tr>
+    <tr class="hl"><td>2 of 121 Restricted photos</td><td class="num">1.7%</td><td class="num">0.5% to 5.8%</td><td class="num">about 25 to 320</td></tr>
+    <tr><td>17 of 1,000, if the rate holds</td><td class="num">1.7%</td><td class="num">1.1% to 2.7%</td><td class="num">about 60 to 150</td></tr>
+  </table>
+  <p class="small mt-s">The data owner accepts the range, not the point. The 1,000-photo condition exists to narrow it.</p>
+  <aside class="notes"><p>Wilson score intervals on the miss rate, multiplied by the 5,445 Restricted photos a month. How such intervals are built and read is AE-405's subject (statistics of evaluations); here one is read. The upper end of today's range is above the 3% reopen trigger, which is why the measurement is a condition and not a nice-to-have.</p></aside>
+</section>
+
 <section class="slide" id="three-options" data-lo="LO6" data-label="Options">
   <div class="kicker">Three answers</div>
   <h2>Approve with conditions, until the evidence in the Kingdom arrives</h2>
@@ -390,6 +503,18 @@
     <tr class="hl"><td>Approve with conditions, until 31 March 2027</td><td>drafts for about 65% of photos</td><td>about 90 a month through detector misses, accepted by the data owner</td></tr>
   </table>
   <aside class="notes"><p>The expiry is a month after ksa-vision-x's evidence is expected. Reopen triggers: that evidence at or above the catalogue threshold, a measured miss rate above 3%, or any flagged photo in the external model's log. Whether 90 a month is acceptable is the data protection officer's call, not the architect's.</p></aside>
+</section>
+
+<section class="slide" id="verifiable-conditions" data-lo="LO6" data-label="Conditions">
+  <div class="kicker">Writing the conditions</div>
+  <h2>A condition counts only if someone can check it, by a date, against a number</h2>
+  <table class="t small">
+    <tr><th>As first written</th><th>As approved</th></tr>
+    <tr><td>The detector runs on every photo</td><td>The gateway refuses a photo without a detector verdict; the weekly report counts refusals</td></tr>
+    <tr><td>Misses are monitored</td><td>A miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation</td></tr>
+    <tr><td>Data is handled carefully abroad</td><td>The provider's terms: no retention, no training on prompts, checked before the first call</td></tr>
+  </table>
+  <aside class="notes"><p>Read the left column aloud and ask how a reviewer would know, in March, whether each was met. The right column is what the checkpoint's approval lacks besides its expiry.</p></aside>
 </section>
 
 <section class="slide" id="sponsor-page" data-lo="LO6" data-label="Sponsor page">
@@ -417,6 +542,20 @@
     <div class="ev guard"><b>403</b>inspections key, photo the detector passed, 1 April 2027: expired</div>
   </div>
   <aside class="notes"><p>A deviation written only in a document is forgotten; written as a policy with an expiry, it ends without anyone having to remember. The same gateway as Lab 3.2, one more policy.</p></aside>
+</section>
+
+<section class="slide" id="deviation-register" data-lo="LO6" data-label="Register">
+  <div class="kicker">Deviations as a set</div>
+  <h2>Keep every deviation in one register, and read the register as feedback on the standards</h2>
+  <table class="t small">
+    <tr><th>Id</th><th>Standard</th><th>Team</th><th>Expires</th><th>Status</th></tr>
+    <tr class="hl"><td>DR-2026-07</td><td>P-01, photos</td><td>inspections</td><td>2027-03-31</td><td>conditions being met</td></tr>
+  </table>
+  <ul class="bullets small mt-s">
+    <li>Reviewed monthly: anything past its date is closed or decided again.</li>
+    <li>Several deviations from one standard say the standard, or the platform, needs to change.</li>
+  </ul>
+  <aside class="notes"><p>The same register idea as the gates switched off in Session 1, one level up. Its length and the age of its entries are measures of the platform, read beside the measures of Day 3.</p></aside>
 </section>
 
 <section class="slide" id="capstone-choice" data-lo="LO6" data-label="Capstone">
