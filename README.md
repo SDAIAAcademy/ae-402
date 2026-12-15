@@ -98,6 +98,8 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - AE-305 Operating Machine Learning and Language Model Systems
 - AE-308 Securing Language Model and Agent Applications
 - AE-311 Shaping the Build: Product Sense and Delivery Practice
+- AE-312 AI Cost Engineering and Model Routing
+- AE-403 Reliability Engineering for AI Services
 - Has built and deployed at least one AI service that other people used
 - Reads a cloud usage export or bill
 - Can name the four national data classification levels
