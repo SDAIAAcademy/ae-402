@@ -328,7 +328,7 @@
 </section>
 
 <section class="slide" id="strangler-facade" data-lo="LO3" data-label="Leaving in steps">
-  <div class="kicker">Leaving in steps</div>
+  <div class="kicker">Leaving in steps · the facade of AE-204</div>
   <h2>Replace a legacy system one capability at a time, behind a facade that routes</h2>
   <div class="flow">
     <div class="step c-navy"><b>Applicants</b>one enquiry address</div>
@@ -344,7 +344,7 @@
     <li><b>Keep the way back:</b> rolling back is one route flipped in the facade, with no deployment.</li>
     <li><b>Retire in steps:</b> a legacy part goes only after four weeks without traffic and once its rollback window has closed.</li>
   </ul>
-  <aside class="notes"><p>The alternative is a cut-over weekend: every capability moves at once and the only way back is the whole old system. The facade is transitional architecture, built to be removed. It is also where the old and new paths are compared: the legacy path keeps a graded shadow sample even when it carries no traffic.</p><p>The same move fits the reports team, which can hand routing from its rule list to the classifier of Lab 2.1 one report category at a time behind its intake endpoint.</p><p>Sources: Strangler Fig (Martin Fowler).</p></aside>
+  <aside class="notes"><p>Recall: AE-204 (migrating behind a facade) builds the facade for one service and runs the new path in shadow beside the old one. The architect uses the same move to leave a locked-in option, one capability at a time, and decides each week from the evidence on the next slide.</p><p>The alternative is a cut-over weekend: every capability moves at once and the only way back is the whole old system. The facade is transitional architecture, built to be removed. It is also where the old and new paths are compared: the legacy path keeps a graded shadow sample even when it carries no traffic.</p><p>The same move fits the reports team, which can hand routing from its rule list to the classifier of Lab 2.1 one report category at a time behind its intake endpoint.</p><p>Sources: Strangler Fig (Martin Fowler).</p></aside>
 </section>
 
 <section class="slide" id="facade-week5" data-lo="LO3" data-label="Facade log">
