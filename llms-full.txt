@@ -169,7 +169,7 @@ Lab 1.1 · 25 min
 
 Sort twenty statements from the permits-assistant brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.
 
-[D1_1_drivers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
 
 - [ ] Read the brief and the three notes (5 min)
 - [ ] Sort twenty statements (8 min)
@@ -284,7 +284,7 @@ Lab 1.2 · 25 min
 
 Rewrite the brief's vague targets, write five scenarios for answer quality, latency, cost, privacy and human oversight, and test each against 400 pilot requests.
 
-[D1_2_scenarios.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_2_scenarios.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_2_scenarios.ipynb)
 
 - [ ] The six parts of a scenario (4 min)
 - [ ] Fix the brief's three vague targets (6 min)
@@ -390,7 +390,7 @@ Lab 1.3 · 25 min
 
 Complete the data inventory, give each of the permits assistant's fourteen flows its level, derive where it may be processed, and find the three flows that break the ministry's placement rule.
 
-[D1_3_data_flows.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
 
 - [ ] Fill the three blank levels (5 min)
 - [ ] The level of each flow (6 min)
@@ -509,7 +509,7 @@ Lab 1.4 · 25 min
 
 Generate the permits assistant's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.
 
-[D1_4_views_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
 
 - [ ] Read the model of the permits assistant (3 min)
 - [ ] The context view as Mermaid (7 min)
@@ -673,7 +673,7 @@ Lab 2.1 · 25 min
 
 Match six case needs to patterns, train a classifier on 2,400 citizen reports on a laptop processor and compare it with a recorded generative run on the same 600 test reports.
 
-[D2_1_patterns.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb)
 
 - [ ] Six patterns, six fit questions (4 min)
 - [ ] Match six needs to patterns (6 min)
@@ -781,7 +781,7 @@ Lab 2.2 · 25 min
 
 Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forecast with seven lines, people and exit included, then move volume, staffing and token price one at a time.
 
-[D2_2_three_year_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
 
 - [ ] Read the forecast and the price ranges (3 min)
 - [ ] The cost model, year by year, people and exit included (9 min)
@@ -902,7 +902,7 @@ Lab 2.3 · 25 min
 
 Price each option's exit, fold it into the weighted score, find the weight that flips the ranking and write two requirements that keep the exit open.
 
-[D2_3_exit_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_3_exit_cost.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_3_exit_cost.ipynb)
 
 - [ ] Exit cost per option (6 min)
 - [ ] The weighted score, exit cost included (6 min)
@@ -1004,7 +1004,7 @@ Lab 2.4 · 25 min
 
 Record where the permits assistant's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.
 
-[D2_4_decision_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb)
 
 - [ ] Read the template and run the lint (4 min)
 - [ ] Record one: where the permits assistant's model runs (8 min)
@@ -1180,7 +1180,7 @@ Lab 3.1 · 25 min
 
 Build a teams-by-capabilities matrix from six months of synthetic gateway logs and a survey, phase the platform's capabilities and find the placement breach in the logs.
 
-[D3_1_demand_matrix.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb)
 
 - [ ] Read six months of usage (4 min)
 - [ ] The demand matrix: used and asked for (8 min)
@@ -1324,7 +1324,7 @@ Lab 3.2 · 25 min
 
 Admit four of six candidate models on evidence, write their catalogue entries and add the classification policy that makes the supplied gateway refuse Restricted data to an external model.
 
-[D3_2_admission_gateway.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb)
 
 - [ ] Admission criteria as code (5 min)
 - [ ] Admit four of the six candidates (6 min)
@@ -1452,7 +1452,7 @@ Lab 3.3 · 25 min
 
 Replay an hour with a leaked key, a noisy neighbour and a runaway agent under the pilot's shared model and under a per-team model you design, and measure the harm to bystanders.
 
-[D3_3_tenancy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
 
 - [ ] Replay the three incidents on the shared model (5 min)
 - [ ] A capped share of the ministry-hosted model (7 min)
@@ -1597,7 +1597,7 @@ Lab 3.4 · 25 min
 
 Compute what the formulas promise for five topologies, replay a designed year of outages against them, check three data stores against their recovery targets, remove the topology the placement rule forbids and record the choice with a drill.
 
-[D3_4_resilience.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb)
 
 - [ ] What the formulas promise (5 min)
 - [ ] Replay a year of outages (7 min)
@@ -1780,7 +1780,7 @@ Lab 4.1 · 25 min
 
 Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate the inspections assistant's service from it and run its three gates as the pipeline would.
 
-[D4_1_golden_path.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
 
 - [ ] What the permits team hard-coded (4 min)
 - [ ] The template: questions with guard rails (9 min)
@@ -1913,7 +1913,7 @@ Lab 4.2 · 25 min
 
 Write two checks over five teams' design files, one for a blocking evaluation gate and one for the placement of every classified flow, and run them as a pipeline step that fails three designs.
 
-[D4_2_fitness_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb)
 
 - [ ] Read a design as data (4 min)
 - [ ] Check 1: a blocking evaluation gate before deployment (7 min)
@@ -2049,7 +2049,7 @@ Lab 4.3 · 25 min
 
 Review the inspections team's design: order its scenarios in a utility tree, tag twelve observations, group the risks into themes and write the report with its verdict.
 
-[D4_3_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
 
 - [ ] The utility tree: which scenarios lead (6 min)
 - [ ] Tag the twelve observations (8 min)
@@ -2172,7 +2172,7 @@ Lab 4.4 · 25 min
 
 Measure the inspections team's request to send photos to an external vision model, decide it with conditions and an expiry, write the sponsor's one page and choose your capstone service.
 
-[D4_4_deviation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_4_deviation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_4_deviation.ipynb)
 
 - [ ] What the request breaks, and what refusing costs (6 min)
 - [ ] Decide, with conditions, an expiry and what reopens it (7 min)

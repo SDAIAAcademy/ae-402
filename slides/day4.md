@@ -169,7 +169,7 @@ Lab 4.1 · 25 min
 
 Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate the inspections assistant's service from it and run its three gates as the pipeline would.
 
-[D4_1_golden_path.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
 
 - [ ] What the permits team hard-coded (4 min)
 - [ ] The template: questions with guard rails (9 min)
@@ -302,7 +302,7 @@ Lab 4.2 · 25 min
 
 Write two checks over five teams' design files, one for a blocking evaluation gate and one for the placement of every classified flow, and run them as a pipeline step that fails three designs.
 
-[D4_2_fitness_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_2_fitness_checks.ipynb)
 
 - [ ] Read a design as data (4 min)
 - [ ] Check 1: a blocking evaluation gate before deployment (7 min)
@@ -438,7 +438,7 @@ Lab 4.3 · 25 min
 
 Review the inspections team's design: order its scenarios in a utility tree, tag twelve observations, group the risks into themes and write the report with its verdict.
 
-[D4_3_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
 
 - [ ] The utility tree: which scenarios lead (6 min)
 - [ ] Tag the twelve observations (8 min)
@@ -561,7 +561,7 @@ Lab 4.4 · 25 min
 
 Measure the inspections team's request to send photos to an external vision model, decide it with conditions and an expiry, write the sponsor's one page and choose your capstone service.
 
-[D4_4_deviation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_4_deviation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_4_deviation.ipynb)
 
 - [ ] What the request breaks, and what refusing costs (6 min)
 - [ ] Decide, with conditions, an expiry and what reopens it (7 min)

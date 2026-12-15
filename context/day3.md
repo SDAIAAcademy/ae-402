@@ -163,7 +163,7 @@ Lab 3.1 · 25 min
 
 Build a teams-by-capabilities matrix from six months of synthetic gateway logs and a survey, phase the platform's capabilities and find the placement breach in the logs.
 
-[D3_1_demand_matrix.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_1_demand_matrix.ipynb)
 
 - [ ] Read six months of usage (4 min)
 - [ ] The demand matrix: used and asked for (8 min)
@@ -307,7 +307,7 @@ Lab 3.2 · 25 min
 
 Admit four of six candidate models on evidence, write their catalogue entries and add the classification policy that makes the supplied gateway refuse Restricted data to an external model.
 
-[D3_2_admission_gateway.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_2_admission_gateway.ipynb)
 
 - [ ] Admission criteria as code (5 min)
 - [ ] Admit four of the six candidates (6 min)
@@ -435,7 +435,7 @@ Lab 3.3 · 25 min
 
 Replay an hour with a leaked key, a noisy neighbour and a runaway agent under the pilot's shared model and under a per-team model you design, and measure the harm to bystanders.
 
-[D3_3_tenancy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
 
 - [ ] Replay the three incidents on the shared model (5 min)
 - [ ] A capped share of the ministry-hosted model (7 min)
@@ -580,7 +580,7 @@ Lab 3.4 · 25 min
 
 Compute what the formulas promise for five topologies, replay a designed year of outages against them, check three data stores against their recovery targets, remove the topology the placement rule forbids and record the choice with a drill.
 
-[D3_4_resilience.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb)
 
 - [ ] What the formulas promise (5 min)
 - [ ] Replay a year of outages (7 min)

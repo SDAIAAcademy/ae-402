@@ -153,7 +153,7 @@ Lab 1.1 · 25 min
 
 Sort twenty statements from the permits-assistant brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.
 
-[D1_1_drivers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
 
 - [ ] Read the brief and the three notes (5 min)
 - [ ] Sort twenty statements (8 min)
@@ -268,7 +268,7 @@ Lab 1.2 · 25 min
 
 Rewrite the brief's vague targets, write five scenarios for answer quality, latency, cost, privacy and human oversight, and test each against 400 pilot requests.
 
-[D1_2_scenarios.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_2_scenarios.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_2_scenarios.ipynb)
 
 - [ ] The six parts of a scenario (4 min)
 - [ ] Fix the brief's three vague targets (6 min)
@@ -374,7 +374,7 @@ Lab 1.3 · 25 min
 
 Complete the data inventory, give each of the permits assistant's fourteen flows its level, derive where it may be processed, and find the three flows that break the ministry's placement rule.
 
-[D1_3_data_flows.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
 
 - [ ] Fill the three blank levels (5 min)
 - [ ] The level of each flow (6 min)
@@ -493,7 +493,7 @@ Lab 1.4 · 25 min
 
 Generate the permits assistant's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.
 
-[D1_4_views_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
 
 - [ ] Read the model of the permits assistant (3 min)
 - [ ] The context view as Mermaid (7 min)
