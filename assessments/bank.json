@@ -295,7 +295,7 @@
     {
       "id": "d1-hop-budget",
       "type": "single",
-      "prompt": "One request to the assistant, traced hop by hop, with p95 (95th-percentile) latency and cost:\nPortal: 50 ms;\nOrchestrator: 80 ms;\nIndex search: 250 ms; SAR 0.001;\nReranker: 300 ms; SAR 0.004;\nAnswer model: 2,600 ms; SAR 0.0335;\nLog write: 40 ms.\nThe budgets are 4,000 ms at p95, taken as the sum of the hops' p95 values, and SAR 0.05 per answer. A team proposes a second call to the same model to check each answer before it is sent. Which budgets does the change break?",
+      "prompt": "One request to the assistant, traced hop by hop, with p95 (95th-percentile) latency and cost:\nPortal: 50 ms;\nOrchestrator: 80 ms;\nIndex search: 250 ms; SAR 0.001;\nReranker: 300 ms; SAR 0.004;\nAnswer model: 2,600 ms; SAR 0.0335;\nLog write: 40 ms.\nThe budgets are 4,000 ms at p95, taken as the sum of the hops' p95 values, and SAR 0.05 per answer. A team proposes a second call to the same model to check each answer before it is sent; the check takes about as long and costs about as much as the answer call. Which budgets does the change break?",
       "options": [
         "Only latency: about 5,920 ms, and the check adds no cost because it reuses the prompt",
         "Both: about 5,920 ms against 4,000, and about SAR 0.072 against 0.05",
@@ -986,6 +986,64 @@
       "day": "day3",
       "session": 4,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-rpo-meaning",
+      "type": "single",
+      "prompt": "A data store at the ministry has a recovery point objective (RPO) of 5 minutes and a recovery time objective (RTO) of 30 minutes. What does the 5-minute RPO limit?",
+      "options": [
+        "How long the store may stay unavailable after a failure before service must return",
+        "The delay that copying to the second site may add to each write in the store",
+        "The share of the year in which the store must be available to the services that read it",
+        "The recent writes a failover may lose: at most those of the 5 minutes before the failure"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The RPO limits data loss, counted back in time from the failure; with asynchronous copying, the lag must stay under it. How long the store may be down is the RTO, 30 minutes here. The delay added to writes and the availability over a year are other measures.",
+      "misconceptions": [
+        "Describes the recovery time objective, not the recovery point objective",
+        "Confuses the price of synchronous copying with the target it serves",
+        "Confuses a recovery target with an availability target over the year",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "d3-parallel-assumption",
+      "type": "single",
+      "prompt": "Two copies of the answer model run in different zones, and each is available 99.9% of the year. The parallel formula gives 1 − 0.001 × 0.001 = 99.9999%. Which assumption must hold for that figure to be true?",
+      "options": [
+        "The two copies fail independently, and traffic moves to the surviving copy at once",
+        "The two copies run in the same zone, so that traffic can move between them quickly",
+        "Each copy restarts by itself within one minute of any failure it meets",
+        "The two copies serve the same model version, so that their answers agree"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Multiplying the chances of being down is valid only when the copies do not fail for the same reason and the switch takes no time. A shared region, a shared dependency or a slow failover breaks the figure, as the year of outages in Lab 3.4 shows.",
+      "misconceptions": [
+        "",
+        "Puts both copies in one failure domain, so they fail together and the formula no longer holds",
+        "The formula takes each copy's availability as given; how fast it restarts is already inside the 99.9%",
+        "Matching versions keeps answers consistent; it does not decide whether the service answers at all"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
