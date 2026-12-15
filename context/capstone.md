@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "capstone"
 day: 5
 language: "en"

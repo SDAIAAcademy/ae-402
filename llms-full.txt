@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -15,7 +15,7 @@ Turn requirements into tested scenarios, costed options and recorded decisions, 
 Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.
 
 - **Audience:** Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
-- **Prerequisites:** AE-305 Operating Machine Learning and Language Model Systems; AE-308 Securing Language Model and Agent Applications; AE-311 Shaping the Build: Product Sense and Delivery Practice; AE-312 AI Cost Engineering and Model Routing; Has built and deployed at least one AI service that other people used; Reads a cloud usage export or bill; Can name the four national data classification levels
+- **Prerequisites:** AE-305 Operating Machine Learning and Language Model Systems; AE-308 Securing Language Model and Agent Applications; AE-311 Shaping the Build: Product Sense and Delivery Practice; AE-312 AI Cost Engineering and Model Routing; AE-403 Reliability Engineering for AI Services; Has built and deployed at least one AI service that other people used; Reads a cloud usage export or bill; Can name the four national data classification levels
 - **Case study:** A national ministry of municipal services: The case organisation is a fictional national ministry of municipal services whose nine product teams build on its shared AI platform, with data at three classification levels. Participants architect its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design the platform itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed.
 
 ## Outcomes
@@ -1501,22 +1501,23 @@ T3     = series(stack, model) = 99.99997%
 - Copies of which one is enough are in **parallel**.
 - Parallel assumes the copies fail **independently** and switch **at once**.
 
-#### [day3#nines-as-minutes] Each nine is a budget of minutes, and parts in series spend it together
+#### [day3#nines-as-minutes] R1 leaves about 263 minutes a year, and every part in series on the path spends them
 
-*Reading an availability target*
+*Recall · AE-403, objectives and error budgets: a target is a budget of minutes*
 
-| Availability | Down in a year, min | Down in 30 days, min |
-| --- | --- | --- |
-| 99% | 5,256 | 432 |
-| 99.9% | 526 | 43 |
-| 99.95% | 263 | 22 |
-| 99.99% | 53 | 4 |
+```text
+# file: R1 against the request path
+R1      0.05% of 525,600 min  ≈ 263 min a year
+gateway 99.95%
+model   99.9%   alone ≈ 526 min a year
+path    0.9995 × 0.999 = 99.85%  ≈ 788 min a year
+```
 
-- A year has 525,600 minutes; a 30-day month has 43,200.
-- A gateway at 99.95% in front of a model at 99.9%: 0.9995 × 0.999 = 99.85%, about 788 minutes a year.
-- A path is never better than its weakest part, and each part added in series lowers it.
+- One model copy at 99.9% already spends twice what R1 allows.
+- Unless one copy beats 99.95% by itself, only copies in other failure domains close the gap.
+- So R1 removes topologies before price compares them.
 
-> **R1 allows about 263 minutes a year.** Every part on the request path shares that budget.
+> **The architect's question:** which copies, in which zones, sites or regions, bring the path under 263 minutes?
 
 #### [day3#year-of-outages] The year gives T3 99.935%: the region failed as one, and each failover took 20 minutes
 

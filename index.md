@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-402/index.html"
@@ -169,6 +169,7 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - AE-308 Securing Language Model and Agent Applications
 - AE-311 Shaping the Build: Product Sense and Delivery Practice
 - AE-312 AI Cost Engineering and Model Routing
+- AE-403 Reliability Engineering for AI Services
 - Has built and deployed at least one AI service that other people used
 - Reads a cloud usage export or bill
 - Can name the four national data classification levels
@@ -212,4 +213,4 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 SDAIA Academy · AI Engineering Track · AI Solution Architecture and Platform Design
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 3f65022
+Course version 2027.3.1 · engine 1.0.4 · built 2026-12-15 · commit 308bef4
