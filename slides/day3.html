@@ -319,7 +319,7 @@
 
 <section class="slide" id="failure-domains" data-lo="LO4" data-label="Failure domains">
   <div class="kicker">Resilience as a quality attribute</div>
-  <h2>A failure domain is everything that fails together</h2>
+  <h2>Zones, a region and each site fail as units; the architect places copies across them</h2>
   <table class="t small">
     <tr><th>Domain</th><th>Fails together</th><th>Hosting under P-01</th></tr>
     <tr><td>A zone of the cloud region</td><td>hosts, power and network of one zone</td><td>in the Kingdom</td></tr>
@@ -328,7 +328,7 @@
     <tr><td>A provider region abroad</td><td>its own zones</td><td>outside the Kingdom</td></tr>
   </table>
   <div class="callout note mt"><b>The permits assistant crosses two domains today:</b> its stack at the ministry's main site, its answer model in one zone.</div>
-  <aside class="notes"><p>The sponsor added scenario R1: 99.95% of the year's minutes, and no interruption longer than 30 minutes, when one site or one region fails. 99.95% of 525,600 minutes leaves about 263 minutes a year. Running the service against its objectives, incidents and degraded modes is AE-403's subject; here the architect chooses where the copies go, before anything runs.</p></aside>
+  <aside class="notes"><p>The sponsor added scenario R1: 99.95% of the year's minutes, and no interruption longer than 30 minutes, when one site or one region fails. 99.95% of 525,600 minutes leaves about 263 minutes a year. A failure domain is everything that fails together. AE-403 (headroom and failure domains) uses the idea inside one cluster, to size replicas that survive a lost zone; here the architect works one level up and chooses which sites and regions hold copies, before anything runs. Running the service against its objectives, incidents and degraded modes is also AE-403's subject.</p></aside>
 </section>
 
 <section class="slide" id="series-and-parallel" data-lo="LO4" data-label="The formulas">
@@ -348,6 +348,27 @@ T3     = series(stack, model) = 99.99997%</code></pre>
     </ul>
   </div>
   <aside class="notes"><p>Each site's availability is its share of the year's minutes up, from the designed year of outages; a zone counts the region's outages as its own. Ask the room which assumption they trust less before showing the next slide.</p></aside>
+</section>
+
+<section class="slide" id="nines-as-minutes" data-lo="LO4" data-label="Nines as minutes">
+  <div class="kicker">Reading an availability target</div>
+  <h2>Each nine is a budget of minutes, and parts in series spend it together</h2>
+  <div class="cols cols-2 mid">
+    <table class="t small">
+      <tr><th class="num">Availability</th><th class="num">Down in a year, min</th><th class="num">Down in 30 days, min</th></tr>
+      <tr><td class="num">99%</td><td class="num">5,256</td><td class="num">432</td></tr>
+      <tr><td class="num">99.9%</td><td class="num">526</td><td class="num">43</td></tr>
+      <tr class="hl"><td class="num">99.95%</td><td class="num">263</td><td class="num">22</td></tr>
+      <tr><td class="num">99.99%</td><td class="num">53</td><td class="num">4</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>A year has 525,600 minutes; a 30-day month has 43,200.</li>
+      <li>A gateway at 99.95% in front of a model at 99.9%: 0.9995 × 0.999 = 99.85%, about 788 minutes a year.</li>
+      <li>A path is never better than its weakest part, and each part added in series lowers it.</li>
+    </ul>
+  </div>
+  <div class="callout note mt"><b>R1 allows about 263 minutes a year.</b> Every part on the request path shares that budget.</div>
+  <aside class="notes"><p>Work one line aloud: 0.05% of 525,600 is 262.8 minutes. Turning a percentage into minutes is the step most readers skip, and it is the step that makes a target arguable with a sponsor: "4 hours and 23 minutes a year" is easier to weigh than "99.95%". The error budget that follows from the same arithmetic is how AE-403 runs the service; here it decides which topology can meet R1 at all.</p></aside>
 </section>
 
 <section class="slide" id="year-of-outages" data-lo="LO4" data-label="A year">
