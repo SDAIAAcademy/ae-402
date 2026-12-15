@@ -812,10 +812,9 @@
       ]
     },
     {
-      "slot": "Cost modelling and allocation",
+      "slot": "Cost modelling",
       "examples": [
-        "a Python notebook",
-        "OpenCost"
+        "a Python notebook"
       ]
     }
   ],
@@ -924,14 +923,6 @@
         {
           "title": "Backstage software templates",
           "url": "https://backstage.io/docs/features/software-templates/"
-        },
-        {
-          "title": "OpenCost documentation",
-          "url": "https://opencost.io/docs/"
-        },
-        {
-          "title": "FinOps Framework: invoicing and chargeback",
-          "url": "https://www.finops.org/framework/capabilities/invoicing-chargeback/"
         },
         {
           "title": "OpenTofu: Command: plan",

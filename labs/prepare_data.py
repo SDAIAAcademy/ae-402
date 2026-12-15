@@ -198,7 +198,7 @@ def day1(rng: random.Random) -> None:
          "artefact": "The permits assistant through the platform gateway", "response": "returns a complete answer",
          "measure": {"metric": "latency_ms", "stat": "p95", "op": "<=", "target": 4000, "where": ""}},
         {"id": "Q3", "attribute": "cost", "source": "the finance and cost lead",
-         "stimulus": "reads the monthly showback", "environment": "base volume",
+         "stimulus": "reads the monthly cost report", "environment": "base volume",
          "artefact": "The permits assistant", "response": "costs no more than budgeted per answer",
          "measure": {"metric": "cost_sar", "stat": "mean", "op": "<=", "target": 0.05, "where": ""}},
         {"id": "Q4", "attribute": "privacy", "source": "an applicant",
@@ -709,37 +709,8 @@ def day3(rng: random.Random) -> None:
         "per_million": {m: {"in": p[0], "out": p[1]} for m, p in CARD.items()},
         "ministry_fixed_per_month": OWN_FIXED_PER_MONTH})
 
-    # reference: correct allocation of each invoice by usage share, team by key
-    key_team = {k: t for t, k in keys}
-    alloc = {}
-    unalloc = 0.0
-    for line in inv:
-        mo, amt = line["month"], line["amount_sar"]
-        mrows = [r for r in rows if r["date"].startswith(mo)]
-        if line["model"] == "own-*":
-            sel = [r for r in mrows if MODELS[r["model"]] == "ministry"]
-            w = [r["in_tokens"] + r["out_tokens"] for r in sel]
-        elif line["model"] == "":
-            sel = [r for r in mrows if MODELS[r["model"]] == "ksa_cloud"]
-            w = [r["in_tokens"] * CARD[r["model"]][0] + r["out_tokens"] * CARD[r["model"]][1] for r in sel]
-        else:
-            sel = [r for r in mrows if r["model"] == line["model"]]
-            w = [r["in_tokens"] if line["line"].endswith("input tokens") else r["out_tokens"] for r in sel]
-        tot = sum(w)
-        for r, x in zip(sel, w):
-            share = amt * x / tot if tot else 0.0
-            team = key_team.get(r["key_id"], "")
-            if team:
-                alloc[team] = alloc.get(team, 0.0) + share
-            else:
-                unalloc += share
-    invoice_total = sum(l["amount_sar"] for l in inv)
-    untagged_known = sum(1 for r in rows if r["team_tag"] == "" and r["key_id"] != "k-legacy-01")
-    ref("showback", {"by_team": {k: round(v, 2) for k, v in sorted(alloc.items())},
-                     "unallocated_legacy_key": round(unalloc, 2), "invoice_total": round(invoice_total, 2),
-                     "untagged_rows_with_known_key": untagged_known})
-
     # demand matrix reference
+    key_team = {k: t for t, k in keys}
     used = {}
     for r in rows:
         t = key_team.get(r["key_id"], "")

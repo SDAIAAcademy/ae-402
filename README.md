@@ -112,7 +112,7 @@ Each line is a capability; the examples are interchangeable.
 - **AI gateway:** LiteLLM, agentgateway
 - **Fitness checks and policy:** Open Policy Agent with conftest, tests over infrastructure definitions
 - **Project templates:** Copier, Backstage software templates
-- **Cost modelling and allocation:** a Python notebook, OpenCost
+- **Cost modelling:** a Python notebook
 <!-- /academy:tools -->
 
 <!-- academy:sources -->
@@ -149,8 +149,6 @@ Each line is a capability; the examples are interchangeable.
 - [Open Policy Agent documentation](https://www.openpolicyagent.org/docs)
 - [Copier documentation](https://copier.readthedocs.io/en/stable/)
 - [Backstage software templates](https://backstage.io/docs/features/software-templates/)
-- [OpenCost documentation](https://opencost.io/docs/)
-- [FinOps Framework: invoicing and chargeback](https://www.finops.org/framework/capabilities/invoicing-chargeback/)
 - [OpenTofu: Command: plan](https://opentofu.org/docs/cli/commands/plan/)
 <!-- /academy:sources -->
 

@@ -35,7 +35,7 @@
   "id": "Q3",
   "attribute": "cost",
   "source": "the finance and cost lead",
-  "stimulus": "reads the monthly showback",
+  "stimulus": "reads the monthly cost report",
   "environment": "base volume",
   "artefact": "The permits assistant",
   "response": "costs no more than budgeted per answer",
