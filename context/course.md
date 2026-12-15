@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,30 +12,30 @@ source: "https://sdaiaacademy.github.io/ae-402/"
 
 Turn requirements into tested scenarios, costed options and recorded decisions, then design the shared AI platform many teams build on
 
-Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and showback, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation and reliability engineering are left to AE-401 and AE-403.
+Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.
 
 - **Audience:** Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
-- **Prerequisites:** AE-305 Operating Machine Learning and Language Model Systems; AE-308 Securing Language Model and Agent Applications; AE-311 Shaping the Build: Product Sense and Delivery Practice; Has built and deployed at least one AI service that other people used; Reads a cloud usage export or bill; Can name the four national data classification levels
-- **Case study:** Ministry of Municipal Services: The Ministry of Municipal Services is a fictional ministry whose nine product teams build on Asas, its shared AI platform, with data at three classification levels. Participants architect Muyassir, its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design Asas itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, showback, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed.
+- **Prerequisites:** AE-305 Operating Machine Learning and Language Model Systems; AE-308 Securing Language Model and Agent Applications; AE-311 Shaping the Build: Product Sense and Delivery Practice; AE-312 AI Cost Engineering and Model Routing; Has built and deployed at least one AI service that other people used; Reads a cloud usage export or bill; Can name the four national data classification levels
+- **Case study:** A national ministry of municipal services: The case organisation is a fictional national ministry of municipal services whose nine product teams build on its shared AI platform, with data at three classification levels. Participants architect its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design the platform itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed.
 
 ## Outcomes
 
 - LO1 (Applied): Prepare quality-attribute scenarios with measurable targets for answer quality, latency, cost, privacy and human oversight, given the case brief, three interview notes and the data inventory
 - LO2 (Performance): Design an end-to-end architecture with context, container and data-flow views and a per-request latency and cost budget, given the scenario sheet and the classification of each data flow
 - LO3 (Performance): Evaluate at least three solution options, including a non-generative baseline, and record the resulting decisions, given weighted criteria, a three-year volume forecast and price ranges
-- LO4 (Performance): Design a shared AI platform covering model admission, gateway, tenancy, golden paths and cost attribution, given nine teams, three classification levels, synthetic usage logs and invoices
+- LO4 (Performance): Design a shared AI platform covering model admission, gateway, tenancy, golden paths and resilience across sites, given nine teams, three classification levels, synthetic usage logs and a year of outages
 - LO5 (Performance): Design a reference architecture with fitness functions that check conformance automatically, given a recurring pattern: retrieval over classified documents
 - LO6 (Performance): Review a peer's architecture with a structured trade-off method and decide on a requested deviation, given a peer design, the reference designs and a deviation request
 
 ## Day 1: From requirements to architecture
 
-Drivers, scenarios with numbers, classified flows and views as code for Muyassir
+Drivers, scenarios with numbers, classified flows and views as code for the permits assistant
 
 #### [day1#title] From requirements to architecture
 
 *SDAIA Academy · AI Solution Architecture and Platform Design*
 
-Day 1: Drivers, scenarios with numbers, classified flows and views as code for Muyassir
+Day 1: Drivers, scenarios with numbers, classified flows and views as code for the permits assistant
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-402
 
@@ -102,17 +102,17 @@ Views are drawn all along the loop. A review that finds a failed scenario sends 
 
 *The case study*
 
-- **9** product teams on Asas, the shared AI platform
+- **9** product teams on the shared AI platform
 - **3** classification levels in use: Public, Restricted, Secret
 - **38,000** building-permit applications a year
 
-The Ministry of Municipal Services is fictional and its data synthetic. Days 1 and 2 architect **Muyassir**, the building-permits assistant; Days 3 and 4 design **Asas** itself.
+A national ministry of municipal services, the case organisation: fictional, with synthetic data. Days 1 and 2 architect the **permits assistant**, which answers building-permit questions; Days 3 and 4 design the **platform** itself.
 
 #### [day1#four-kinds] Drivers, constraints, concerns and assumptions need different handling
 
 *Sorting what people say*
 
-| Kind | What it is | From the Muyassir interviews | What you do with it |
+| Kind | What it is | From the permits-assistant interviews | What you do with it |
 | --- | --- | --- | --- |
 | **Driver** | A goal the system exists for | Median permit cycle from 21 to 10 days | Turn it into a measure |
 | **Constraint** | A decision already taken | The permits system offers reads only | Obey it; record its owner |
@@ -156,7 +156,7 @@ The Ministry of Municipal Services is fictional and its data synthetic. Days 1 a
 
 *Checkpoint*
 
-**Question:** Four sentences from the Muyassir notes. Which one is a constraint the design must obey?
+**Question:** Four sentences from the permits-assistant notes. Which one is a constraint the design must obey?
 
 - A. Cut the median permit cycle from 21 to 10 days
 - B. The permits system offers a read interface only this year
@@ -167,7 +167,7 @@ The Ministry of Municipal Services is fictional and its data synthetic. Days 1 a
 
 Lab 1.1 · 25 min
 
-Sort twenty statements from the Muyassir brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.
+Sort twenty statements from the permits-assistant brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.
 
 [D1_1_drivers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
 
@@ -187,7 +187,7 @@ Sort twenty statements from the Muyassir brief and three interview notes into dr
 - Express answer quality, privacy and human oversight as targets
 - Test a scenario against measurements
 
-#### [day1#ai-attributes] Five attributes carry most of Muyassir's risk
+#### [day1#ai-attributes] Five attributes carry most of the permits assistant's risk
 
 *Quality attributes for AI*
 
@@ -205,7 +205,7 @@ Sort twenty statements from the Muyassir brief and three interview notes into dr
 1. **Source** an engineering office
 2. **Stimulus** asks any question
 3. **Environment** a normal working day
-4. **Artefact** Muyassir via the gateway
+4. **Artefact** The permits assistant via the gateway
 5. **Response** a complete answer
 6. **Measure** p95 ≤ 4,000 ms
 
@@ -273,7 +273,7 @@ Sort twenty statements from the Muyassir brief and three interview notes into dr
 
 **Question:** Four drafts for the inspectors' concern. Which one can be tested against pilot data?
 
-- A. Muyassir never sounds as if it approves a design
+- A. The permits assistant never sounds as if it approves a design
 - B. At least 99% of all answers offer a person
 - C. At least 99% of approval questions get an offer of a person
 - D. The prompt tells the model that only inspectors approve
@@ -304,9 +304,9 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 
 #### [day1#four-levels] Four levels, set by the impact of unauthorised disclosure
 
-*National data classification*
+*National data classification · recall from FN-106*
 
-| Level | Impact of disclosure | In the Ministry |
+| Level | Impact of disclosure | In the ministry |
 | --- | --- | --- |
 | Top Secret | high | none in this case |
 | Secret | medium | tender documents, land disputes, state land surveys |
@@ -333,7 +333,7 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 
 #### [day1#placement-rule] Each level maps to where its data may be processed
 
-*The Ministry's own rule*
+*The ministry's own rule*
 
 | Level | Ministry data centre | Cloud region in the Kingdom | External service |
 | --- | --- | --- | --- |
@@ -341,7 +341,7 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 | Restricted | yes | yes | no |
 | Secret | yes | no | no |
 
-Asas policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.
+Platform policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.
 
 #### [day1#prompt-is-a-flow] A prompt is a data flow, and it takes the level of what it holds
 
@@ -353,7 +353,7 @@ Asas policy P-01. It is the case's rule, stricter by choice than the minimum the
 - prompt level: Restricted: the highest of its parts
 - placement: Ministry or a cloud region in the Kingdom only
 
-#### [day1#three-violations] Three of Muyassir's fourteen flows break the rule
+#### [day1#three-violations] Three of the permits assistant's fourteen flows break the rule
 
 *Measured in Lab 1.3*
 
@@ -377,18 +377,18 @@ Asas policy P-01. It is the case's rule, stricter by choice than the minimum the
 
 *Checkpoint*
 
-**Question:** A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the Ministry's rule, where may the model run?
+**Question:** A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the ministry's rule, where may the model run?
 
-- A. In the Ministry or in a cloud region in the Kingdom
+- A. In the ministry or in a cloud region in the Kingdom
 - B. Anywhere, since most of the prompt is the published code
-- C. Only in the Ministry's own data centre
+- C. Only in the ministry's own data centre
 - D. Anywhere, once the identity number is masked
 
 #### [day1#lab-1-3] Classified flows and placement
 
 Lab 1.3 · 25 min
 
-Complete the data inventory, give each of Muyassir's fourteen flows its level, derive where it may be processed, and find the three flows that break the Ministry's placement rule.
+Complete the data inventory, give each of the permits assistant's fourteen flows its level, derive where it may be processed, and find the three flows that break the ministry's placement rule.
 
 [D1_3_data_flows.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
 
@@ -417,11 +417,13 @@ Complete the data inventory, give each of Muyassir's fourteen flows its level, d
 - **Data flow.** Which data, at which level, goes where? The data protection officer.
 - **Request trace.** One request through every hop, with time and cost.
 
-#### [day1#muyassir-context] In the context view, Muyassir is one box
+#### [day1#permits-assistant-context] In the context view, the permits assistant is one box
 
-*Muyassir's context*
+*The permits assistant's context*
 
-**Applicant** citizen or office → **Muyassir** permits assistant on Asas → **Permits system** status, read only
+1. **Applicant** citizen or office
+2. **Permits assistant** on the shared AI platform
+3. **Permits system** status, read only
 
 - **National single sign-on.** signs the applicant in
 - **Contact centre.** takes hand-overs
@@ -434,8 +436,8 @@ Complete the data inventory, give each of Muyassir's fourteen flows its level, d
 ```text
 # file: views/containers.mmd
 flowchart LR
-  subgraph muyassir["Muyassir"]
-    gateway["Asas gateway<br/>hosting: ministry"]
+  subgraph permits_assistant["Permits assistant"]
+    gateway["Platform gateway<br/>hosting: ministry"]
     answer_model["Answer model<br/>hosting: ksa_cloud"]
   end
   gateway -->|routes by classification| answer_model
@@ -451,8 +453,8 @@ flowchart LR
 
 | Container | Technology | Hosting |
 | --- | --- | --- |
-| Muyassir service | Python | ministry |
-| Asas gateway | AI gateway | ministry |
+| Permits-assistant service | Python | ministry |
+| Platform gateway | AI gateway | ministry |
 | Regulations index | vector and keyword index | ministry |
 | Reranker | cross-encoder | ministry |
 | Answer model | ksa-general-m | ksa_cloud |
@@ -490,7 +492,7 @@ p95 per hop, from the supplied hop measurements (synthetic). The log write is of
 
 > **What goes wrong.** A budget built from p50s. It fits on paper, and half the users wait longer.
 
-#### [day1#check-budget] Which change can bring Muyassir under 4,000 ms?
+#### [day1#check-budget] Which change can bring the permits assistant under 4,000 ms?
 
 *Checkpoint*
 
@@ -505,11 +507,11 @@ p95 per hop, from the supplied hop measurements (synthetic). The log write is of
 
 Lab 1.4 · 25 min
 
-Generate Muyassir's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.
+Generate the permits assistant's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.
 
 [D1_4_views_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
 
-- [ ] Read the model of Muyassir (3 min)
+- [ ] Read the model of the permits assistant (3 min)
 - [ ] The context view as Mermaid (7 min)
 - [ ] The container view, with hosting on every box (7 min)
 - [ ] One request end to end: latency and cost (8 min)
@@ -548,7 +550,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Patterns and when each fits**: Six architecture patterns for AI needs, and the fit questions that choose between them
-- **Session 2 · Total cost over three years**: Three-year total cost with every line the Ministry pays, and the assumptions the ranking depends on
+- **Session 2 · Three-year cost of ownership**: Every line the ministry pays for three years, the team and the cost to leave included, and the assumptions the ranking depends on
 - **Session 3 · Lock-in and exit**: Where lock-in sits, what leaving costs, how weights mislead, and contract terms that keep the exit open
 - **Session 4 · Decision records**: Decision records with both kinds of consequence and a trigger that says when to reopen them
 
@@ -556,7 +558,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for Muyassir's answer model?
+**Question:** Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?
 
 - A. The request costs SAR 0.025, half of its cost target
 - B. The reranker takes 650 ms of the p95
@@ -573,11 +575,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Test a non-generative baseline on the same data as a generative one
 - Explain when a classical model serves a need better
 
-#### [day2#six-patterns] Six patterns cover most of what the Ministry's teams ask for
+#### [day2#six-patterns] Six patterns cover most of what the ministry's teams ask for
 
 *Patterns*
 
-| Pattern | Fits when | A need at the Ministry |
+| Pattern | Fits when | A need at the ministry |
 | --- | --- | --- |
 | Retrieval | answers come from changing documents, with a citation | permit questions from the code |
 | Agentic | several steps whose order depends on results | pre-check of a submission |
@@ -628,7 +630,7 @@ Every status notice that is sent is a status call that is not made: the driver S
 
 *Integration*
 
-| Interface | Muyassir uses it for | Design rule |
+| Interface | The permits assistant uses it for | Design rule |
 | --- | --- | --- |
 | Read API of the permits system | status of one application | read only (S09); timeouts and a hand-over |
 | Status-change events | notices to applicants | at-least-once, so notices are idempotent |
@@ -652,7 +654,7 @@ The classifier trains in seconds on a laptop processor; it is also right more of
 - It shows what the generative model must beat, in quality and in cost.
 - It is the fallback when the model is down or over budget.
 - Sometimes it wins outright, as for report routing.
-- When it loses, say on what: for Muyassir, it answers 70% of questions against 92%.
+- When it loses, say on what: for the permits assistant, it answers 70% of questions against 92%.
 
 #### [day2#check-pattern] Which pattern for the street-light reports?
 
@@ -679,72 +681,78 @@ Match six case needs to patterns, train a classifier on 2,400 citizen reports on
 - [ ] Compare it with the recorded generative run (7 min)
 - [ ] ✱ Stretch: Errors by language
 
-### Session 2: Total cost over three years
+### Session 2: Three-year cost of ownership
 
-#### [day2#s2] Total cost over three years
+#### [day2#s2] Three-year cost of ownership
 
 *Session 2*
 
-- Build a three-year cost model with build, run, people, capacity and unanswered work
-- Compare options per answered question
-- Test the ranking's sensitivity to volume and token price
+- Build a three-year cost model with build, run, people, usage, unanswered work and exit
+- Compare options per answered question and by where the money goes
+- Test the ranking against volume, staffing and token price
 
 #### [day2#three-options] Three options, one of them without a generative model
 
-*Muyassir's options*
+*The permits assistant's options*
 
 - **O1 · Hosted in the Kingdom.** A model in a cloud region of the Kingdom, paid per token. Answers 92% of questions.
-- **O2 · Ministry-hosted.** An open-weight model on the Ministry's accelerators, paid per server. Answers 92%.
+- **O2 · Ministry-hosted.** An open-weight model on the ministry's accelerators, paid per server. Answers 92%.
 - **O3 · Non-generative.** Guided search and a document checklist. Answers 70%.
 
 Prices are the case's synthetic ranges, not vendor prices.
 
-#### [day2#cost-lines] Five lines make a three-year cost, and the last one is often forgotten
+#### [day2#cost-lines] Six lines make a three-year cost; the token bill is one of them
 
 *Total cost of ownership*
 
 | Line | What it holds | Moves with |
 | --- | --- | --- |
 | Build | first year only | scope |
-| Run and people | platform fees, the team that operates it | time |
-| Tokens | requests × tokens × price | volume and price |
-| Capacity units | servers sized for the peak month | peak volume, in steps |
+| Run | platform fees, support contracts | time |
+| People | the team that operates and changes it | the option's skills, and the market |
+| Usage | tokens, or servers sized for the peak month | volume and price |
 | Unanswered work | questions not answered become calls | volume and coverage |
+| Exit | the cost to leave at the end of the period | lock-in, priced in session 3 |
 
-#### [day2#base-result] At the base forecast, O1 costs least over three years
+#### [day2#base-result] O1's team costs twelve times its tokens, and leaving it costs more than all its tokens
 
-*Measured in Lab 2.2*
+*Measured in Lab 2.2, SAR million over three years*
 
-| Option | Three years, SAR | Per answered question | Year-1 run, SAR |
+| Line | O1 hosted in the Kingdom | O2 ministry-hosted | O3 non-generative |
 | --- | --- | --- | --- |
-| O1 hosted in the Kingdom | 6.25 million | 1.08 | 1.40 million |
-| O2 Ministry-hosted | 7.59 million | 1.31 | 1.71 million |
-| O3 non-generative | 11.92 million | 2.71 | 2.27 million |
+| Build and run | 1.26 | 1.58 | 1.55 |
+| People | 2.52 | 3.15 | 1.89 |
+| Usage | 0.21 | 0.60 | 0 |
+| Unanswered work | 2.26 | 2.26 | 8.48 |
+| Exit | 0.54 | 0.32 | 0.36 |
+| **Total** | **6.79** | 7.91 | 12.28 |
 
-Year-1 run includes the calls from unanswered questions. Without them, O1 runs at about SAR 1.0 million, under the SAR 1.2 million cap.
+Per answered question: SAR 1.18, 1.37 and 2.79. O1's first-year run without the calls is about SAR 1.0 million, under the SAR 1.2 million cap.
 
-#### [day2#tornado] Volume moves O1's total by half; token price by 3%
+#### [day2#tornado] Staffing moves O1's total six times more than the token price
 
 *Sensitivity, one assumption at a time*
 
 | Item | Value |
 | --- | --- |
-| Volume high | +58% |
-| Volume low | -20% |
+| Volume high | +54% |
+| People ×1.5 | +19% |
+| Volume low | -19% |
 | Token price ×2 | +3% |
 | Token price ×0.5 | -2% |
 
-O1's three-year total against its base of SAR 6.25 million (Lab 2.2, step 4).
+O1's three-year total against its base of SAR 6.79 million (Lab 2.2, step 4).
 
-#### [day2#crossover] The Ministry-hosted model wins only at high volume and double prices
+#### [day2#crossover] On the usage bill alone, self-hosting wins at 250,000 requests a month; on the full cost, at 810,000
 
-*When would O2 win?*
+*When would O2 win? At double the token price*
 
-**900,000** requests a month, steady, at double the token price: O2 matches O1
+- **250,000** tokens against servers: the running-cost comparison of AE-312
+- **810,000** build, people, usage, unanswered work and exit
 
 - At the base price there is no crossover below three million a month.
-- The high forecast reaches 900,000 only in its last month.
-- So the decision has a trigger: volume, then price.
+- The high forecast passes 810,000 only in its last months.
+- The trigger watches volume first, then price.
 
 #### [day2#ranges-not-points] Show ranges and their sources, never one confident number
 
@@ -760,26 +768,26 @@ O1's three-year total against its base of SAR 6.25 million (Lab 2.2, step 4).
 
 *Checkpoint*
 
-**Question:** In Lab 2.2, doubling the token price moves O1's three-year total by 3%, the high forecast by 58%, and O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?
+**Question:** In Lab 2.2, doubling the token price moves O1's three-year total by 3%, staffing at 1.5 times by 19% and the high forecast by 54%; O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?
 
 - A. Negotiating the token price
 - B. Cutting the build cost of O1
 - C. Choosing O3 because it is cheapest to run
-- D. The volume forecast and how many questions each option answers
+- D. The volume forecast, how many questions each option answers, and the team each needs
 
 #### [day2#lab-2-2] Three options over three years
 
 Lab 2.2 · 25 min
 
-Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forecast, then move volume and token price one at a time.
+Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forecast with seven lines, people and exit included, then move volume, staffing and token price one at a time.
 
 [D2_2_three_year_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
 
 - [ ] Read the forecast and the price ranges (3 min)
-- [ ] The cost model, year by year (9 min)
-- [ ] Three options at the base forecast (5 min)
-- [ ] Sensitivity to volume and token price (8 min)
-- [ ] ✱ Stretch: The crossover volume
+- [ ] The cost model, year by year, people and exit included (9 min)
+- [ ] Three options and where their money goes (5 min)
+- [ ] Sensitivity to volume, staffing and token price (8 min)
+- [ ] ✱ Stretch: Break-even on the usage bill against the full cost
 
 ### Session 3: Lock-in and exit
 
@@ -808,7 +816,7 @@ Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forec
 | --- | --- |
 | O1 hosted in the Kingdom | 540,000 |
 | O3 non-generative | 357,500 |
-| O2 Ministry-hosted | 322,500 |
+| O2 ministry-hosted | 322,500 |
 
 | Item | Value |
 | --- | --- |
@@ -846,15 +854,15 @@ Person-months at SAR 35,000 plus fees, from the case's exit factors.
 
 **Verifiable (good example):** The provider shall export all indexed documents, their embeddings and metadata in JSON Lines or Parquet within 10 working days of a request, at no extra charge.
 
-Test the export once a year: request it, load it into the Ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.
+Test the export once a year: request it, load it into the ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.
 
 #### [day2#strangler-facade] Replace a legacy system one capability at a time, behind a facade that routes
 
-*Leaving in steps*
+*Leaving in steps · the facade of AE-204*
 
 1. **Applicants** one enquiry address
 2. **Facade** routes each question by its capability
-3. **Muyassir** status, fees, part of documents and setbacks
+3. **The permits assistant** status, fees, part of documents and setbacks
 4. **Guided search** the rest, until retired
 
 - **Route by capability:** move status questions, then fees, then documents, each on its own evidence.
@@ -865,7 +873,7 @@ Test the export once a year: request it, load it into the Ministry's index, re-r
 
 *Week 5 of the move*
 
-| Capability, share on Muyassir | Correct, new / legacy | Hand-over, new / legacy |
+| Capability, share on the permits assistant | Correct, new / legacy | Hand-over, new / legacy |
 | --- | --- | --- |
 | status, 100% | 0.970 / 0.895 | 0.025 / 0.050 |
 | documents, 50% | 0.925 / 0.905 | 0.045 / 0.050 |
@@ -939,7 +947,7 @@ Price each option's exit, fold it into the weighted score, find the weight that 
 <!-- file: 0001.md -->
 ## Decision outcome
 Chosen option: "O1", because it is the cheapest over three years
-(SAR 6.25 million against 7.59 and 11.92), meets S12 and goes live first.
+(SAR 6.79 million against 7.91 and 12.28), meets S12 and goes live first.
 
 ### Consequences
 - Good, because no accelerator servers to buy or operate
@@ -994,12 +1002,12 @@ rises above SAR 12 per million.
 
 Lab 2.4 · 25 min
 
-Record where Muyassir's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.
+Record where the permits assistant's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.
 
 [D2_4_decision_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb)
 
 - [ ] Read the template and run the lint (4 min)
-- [ ] Record one: where Muyassir's model runs (8 min)
+- [ ] Record one: where the permits assistant's model runs (8 min)
 - [ ] Record two: no reranking for status questions (6 min)
 - [ ] Challenge a peer's record (7 min)
 - [ ] ✱ Stretch: The decision log index
@@ -1009,10 +1017,10 @@ Record where Muyassir's model runs and why status questions skip the reranker, l
 *Day 2*
 
 - **Cost a baseline.** A non-generative option shows what the model must beat, and sometimes wins.
-- **Find what the ranking depends on.** Volume and coverage, not token price, at Muyassir's scale.
+- **Find what the ranking depends on.** Volume and coverage, not token price, at the permits assistant's scale.
 - **Record the cost of a choice.** Bad consequences and a trigger that can fire.
 
-#### [day2#next] Tomorrow: nine teams, one platform, and who pays for which tokens
+#### [day2#next] Tomorrow: nine teams, one platform, and a design that survives a lost site
 
 *Day 3*
 
@@ -1022,13 +1030,13 @@ Record where Muyassir's model runs and why status questions skip the reranker, l
 
 ## Day 3: The shared platform
 
-Asas as a product: demand, admission, a gateway that refuses, tenancy and showback
+The platform as a product: demand, admission, a gateway that refuses, tenancy and resilience
 
 #### [day3#title] The shared platform
 
 *SDAIA Academy · AI Solution Architecture and Platform Design*
 
-Day 3: Asas as a product: demand, admission, a gateway that refuses, tenancy and showback
+Day 3: The platform as a product: demand, admission, a gateway that refuses, tenancy and resilience
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-402
 
@@ -1039,13 +1047,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · The platform is a product**: The shared platform treated as a product with nine teams as users, phased by their measured demand
 - **Session 2 · Catalogue, admission and the gateway**: Admission to the model catalogue on evidence, and a gateway that enforces placement by classification
 - **Session 3 · Tenancy and shared capacity**: Tenancy as a set of controls that keep one team's incident inside that team
-- **Session 4 · Who pays for which tokens**: Cost attribution that reconciles with the invoices, shown to teams before anyone is charged
+- **Session 4 · Resilience across sites and zones**: Availability of a request path across sites and zones, recovery targets per data store, and a topology the placement rule allows
 
 #### [day3#review-day2] What does record one's review trigger watch?
 
 *Review of Day 2*
 
-**Question:** Decision record 1 hosts Muyassir's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?
+**Question:** Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?
 
 - A. The provider's token price
 - B. Monthly requests, against a threshold below the crossover
@@ -1072,7 +1080,15 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 > **What goes wrong.** A platform built as a project: a list of features, delivered, and avoided by the teams it was for.
 
-#### [day3#asas-today] Asas served nine teams on six models in six months
+#### [day3#thinnest-platform] Build the thinnest platform that speeds the teams up, and change how you work with a team as a capability matures
+
+*How much platform*
+
+- **Collaboration.** The platform and one team discover a new capability together, for a few weeks.
+- **As a service.** The settled capability is offered to every team, documented, with a contract.
+- **Facilitating.** The platform helps a team adopt it, then steps back.
+
+#### [day3#platform-today] The platform served nine teams on six models in six months
 
 *Six months of logs*
 
@@ -1093,6 +1109,17 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Teams that use a capability or ask for it in the survey, out of nine.
 
+#### [day3#asked-and-used] Where the survey and the logs disagree, ask before you build
+
+*Reading the matrix*
+
+|  | Used in the logs | Not used |
+| --- | --- | --- |
+| Asked for | build or keep | ask why: the waste team asks for chat and uses only batch |
+| Not asked for | keep, and learn what it does for them | leave out |
+
+Logs show what teams do with today's platform; a survey shows what they think they need. Neither alone is demand.
+
 #### [day3#phasing] Build shared what most teams need; pave a road for the rest
 
 *Phasing*
@@ -1102,6 +1129,18 @@ Teams that use a capability or ask for it in the survey, out of nine.
 | Phase 1 | chat, embeddings | five or more teams |
 | Phase 2 | batch | two to four teams |
 | Team-owned | classification, vision, speech, agent tools | one team: a template, not a service |
+
+#### [day3#capability-contract] A shared capability comes with an owner, an objective, a version and a way out
+
+*What "shared" commits the platform to*
+
+| Field | Chat, phase 1 |
+| --- | --- |
+| Owner | the platform team |
+| Objective | 99.95% of minutes; the gateway adds under 50 ms at p95 |
+| Interface | one API, versioned; an old version kept six months |
+| Support | a channel, and an on-call rota in working hours |
+| Retirement | announced six months ahead, with a migration path |
 
 #### [day3#logs-breach] For two months, a Restricted team called the external model
 
@@ -1113,7 +1152,18 @@ Teams that use a capability or ask for it in the survey, out of nine.
 - The gateway kept no prompt text, by design: what was sent cannot be read back.
 - The prompt template of those months can be, and the team can say what it held.
 
-#### [day3#check-phase] Should Asas build a shared vision service now?
+#### [day3#platform-measures] Measure the platform by what teams do with it, not by what it ships
+
+*Is the platform working?*
+
+| Measure | From | Says |
+| --- | --- | --- |
+| Teams calling models only through the gateway | gateway logs against cloud bills | whether teams route around it |
+| Days from a team's request to its first production call | tickets and logs | whether it speeds teams up |
+| Keys with no owner | the key register | whether it is governed |
+| Teams' satisfaction, twice a year | a short survey | whether they would choose it |
+
+#### [day3#check-phase] Should the platform build a shared vision service now?
 
 *Checkpoint*
 
@@ -1153,7 +1203,7 @@ Build a teams-by-capabilities matrix from six months of synthetic gateway logs a
 *Model admission*
 
 1. **Licence** government production use allowed
-2. **Evaluation** the Ministry's Arabic and English sets
+2. **Evaluation** the ministry's Arabic and English sets
 3. **Data terms** retention, no training on prompts
 4. **Owner** and a review date
 
@@ -1168,6 +1218,25 @@ Build a teams-by-capabilities matrix from six months of synthetic gateway logs a
 | own-open-s, own-embed-m | 0.79 / 0.82, 0.88 / 0.90 | Ministry | admitted, up to Secret |
 | ext-mini-r | 0.84 / 0.89 | external | rejected: research-only licence |
 | ksa-vision-x | none / 0.81 | cloud in the Kingdom | rejected: no Arabic evidence |
+
+#### [day3#catalogue-entry] Teams call an alias; the entry pins the version behind it and the highest level it may receive
+
+*A catalogue entry*
+
+```yaml
+# file: a catalogue entry (shortened)
+alias: ksa-general-m
+version: 2026-09
+hosting: ksa_cloud
+max_level: Restricted
+licence: government production use
+evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20}
+data_terms: {retention_days: 0, trains_on_prompts: false}
+owner: platform team
+review: 2027-03-31
+```
+
+A new version behind the alias is a new admission, evaluated on the same sets before it takes traffic.
 
 #### [day3#gateway-duties] One door for every model call, with five duties
 
@@ -1196,6 +1265,16 @@ def classification_policy(ctx):
     if not A.allowed(level, hosting):
         return 403, f"{level} data may not go to a model hosted at '{hosting}'"
 ```
+
+#### [day3#decide-and-enforce] Keep one place that decides and several that enforce, all reading one table
+
+*Where the policy lives*
+
+1. **Enforcement points** the gateway, the template, the cluster's admission
+2. **Decision** level and hosting in, allowed or not out
+3. **Policy as data** P-01's table, versioned and reviewed
+
+> **Three copies of P-01 drift apart.** One table, read by every enforcement point, changes once.
 
 #### [day3#nine-tests] The supplied gateway passed four forbidden requests; the policy stops all four
 
@@ -1273,12 +1352,24 @@ Admit four of six candidate models on evidence, write their catalogue entries an
 | Per-team controls | capacity, under caps | a key, a budget, a capped share | Public and Restricted teams |
 | Dedicated | the gateway only | its own model deployment | Secret teams with steady load |
 
+#### [day3#isolation-layers] Name what teams must not share: identity, data, capacity, spend and failure
+
+*Isolation has layers*
+
+| Layer | Per-team control on the platform |
+| --- | --- |
+| Identity | a key per team, scoped to the models of its level |
+| Data | the gateway's level check; an index per team |
+| Capacity | a capped share of each hosted model |
+| Spend | a budget per key |
+| Failure | a dedicated deployment, only where a team's level or load needs it |
+
 #### [day3#three-incidents] Three incidents test three different controls
 
 *One hour, three incidents*
 
 - **Leaked key.** The planning team's key calls the external model 400 times a minute for 15 minutes.
-- **Noisy neighbour.** The contact team's batch floods the Ministry-hosted model with 300 extra requests a minute.
+- **Noisy neighbour.** The contact team's batch floods the ministry-hosted model with 300 extra requests a minute.
 - **Runaway agent.** An inspections agent loops for 40 minutes at six times the tokens per call.
 
 #### [day3#incident-results] Under per-team controls, no bystander loses a request
@@ -1304,6 +1395,18 @@ Share of requests served, for the worst-off team that caused nothing.
 | A budget per key | runaway agent | capacity |
 | A key per team, revoked on a spike | leaked key | a slow, legitimate overload |
 
+#### [day3#cap-worked] A cap protects the others, and leaves capacity idle when only one team is busy
+
+*The cap, worked*
+
+| Asked a minute; capacity 120, cap 0.5 | Contact team gets | Two others get | Idle |
+| --- | --- | --- | --- |
+| contact 300; others 30 and 10 | 60 | 30 and 10 | 20 |
+| contact 300; others 70 and 40 | 40 | 40 and 40 | 0 |
+| contact 300; others idle | 60 | 0 | 60 |
+
+Smallest demands are filled first, then the rest is shared evenly, never above the cap.
+
 #### [day3#blast-radius] One team's incident should stay that team's incident
 
 *The principle*
@@ -1314,15 +1417,33 @@ Share of requests served, for the worst-off team that caused nothing.
 - Keys are scoped to the models of the team's level: a leaked Public key reaches no Restricted model.
 - Rotation is routine, so revoking is not a crisis.
 
+#### [day3#key-lifecycle] Issue, scope, rotate, revoke: a key's life is a platform process
+
+*Keys as a routine*
+
+1. **Issue** to a team, with an owner
+2. **Scope** the models of the team's level, a budget
+3. **Rotate** every 90 days, old and new valid for a week
+4. **Revoke** on a spike above five times normal, or when the owner leaves
+
+The legacy key with no owner in the logs is this process missing its first step.
+
+#### [day3#dedicated-when] A dedicated deployment is for data that may not share a model, or a load that fills one
+
+*The third model*
+
+- **Take it when.** The team's level forbids sharing, or its steady load fills most of a replica, or its objective is stricter than the shared one.
+- **Its price.** Replicas the team pays for when idle, its own upgrades, and a second copy for availability.
+
 #### [day3#check-tenancy] Which control stops this from harming other teams?
 
 *Checkpoint*
 
-**Question:** The contact team's nightly batch moves to working hours and asks the Ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?
+**Question:** The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?
 
 - A. A lower budget on the contact team's key
 - B. Revoke the contact team's key
-- C. A cap on any team's share of the Ministry-hosted model
+- C. A cap on any team's share of the ministry-hosted model
 - D. Fall back to a cloud model when the queue is long
 
 #### [day3#lab-3-3] Three incidents, two tenancy models
@@ -1334,93 +1455,155 @@ Replay an hour with a leaked key, a noisy neighbour and a runaway agent under th
 [D3_3_tenancy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
 
 - [ ] Replay the three incidents on the shared model (5 min)
-- [ ] A capped share of the Ministry-hosted model (7 min)
+- [ ] A capped share of the ministry-hosted model (7 min)
 - [ ] Your tenancy model: keys, budgets, revocation (6 min)
 - [ ] The incident table: who was harmed (7 min)
 - [ ] ✱ Stretch: The cap that costs the culprit least
 
-### Session 4: Who pays for which tokens
+### Session 4: Resilience across sites and zones
 
-#### [day3#s4] Who pays for which tokens
+#### [day3#s4] Resilience across sites and zones
 
 *Session 4*
 
-- Allocate invoices to teams by usage, credits and fixed costs included
-- Reconcile a showback with each invoice within 2%
-- Name spend that no tag or owner explains
+- Compute the availability of a request path in series and in parallel, and test it against a year of outages
+- Set recovery point and recovery time objectives per data store and check a replication plan against them
+- Choose the cheapest topology that meets an availability scenario among those the placement rule allows
 
-#### [day3#showback-first] Show teams their costs before anyone is charged
+#### [day3#failure-domains] Zones, a region and each site fail as units; the architect places copies across them
 
-*Cost attribution*
+*Resilience as a quality attribute*
 
-- **Showback.** Each team sees what its use cost, at any granularity. Nothing moves between budgets.
-- **Chargeback.** The costs are sent to the teams' budgets. Allocation keys now move money.
+| Domain | Fails together | Hosting under P-01 |
+| --- | --- | --- |
+| A zone of the cloud region | hosts, power and network of one zone | in the Kingdom |
+| The cloud region | every zone, through its control plane or identity service | in the Kingdom |
+| A ministry site | everything in one data centre | Ministry |
+| A provider region abroad | its own zones | outside the Kingdom |
 
-> **Order.** Run showback until the teams stop disputing the allocation keys; then decide about chargeback.
+> **The permits assistant crosses two domains today:** its stack at the ministry's main site, its answer model in one zone.
 
-#### [day3#card-drift] A showback priced with a price card drifts from the bill
+#### [day3#series-and-parallel] The formulas promise six nines for a standby site and three zones
 
-*Measured in Lab 3.4*
+*Measured in Lab 3.4, step 1*
 
-| Invoice | Showback by card | Invoice | Off by | Why |
+```text
+# file: availability
+series   = a1 × a2 × ...
+parallel = 1 − (1 − a1) × (1 − a2) × ...
+
+stack  = parallel(dc1 99.929%, dc2 99.954%)
+model  = parallel(zone a, b, c, about 99.91% each)
+T3     = series(stack, model) = 99.99997%
+```
+
+- Parts that must all work are in **series**.
+- Copies of which one is enough are in **parallel**.
+- Parallel assumes the copies fail **independently** and switch **at once**.
+
+#### [day3#nines-as-minutes] Each nine is a budget of minutes, and parts in series spend it together
+
+*Reading an availability target*
+
+| Availability | Down in a year, min | Down in 30 days, min |
+| --- | --- | --- |
+| 99% | 5,256 | 432 |
+| 99.9% | 526 | 43 |
+| 99.95% | 263 | 22 |
+| 99.99% | 53 | 4 |
+
+- A year has 525,600 minutes; a 30-day month has 43,200.
+- A gateway at 99.95% in front of a model at 99.9%: 0.9995 × 0.999 = 99.85%, about 788 minutes a year.
+- A path is never better than its weakest part, and each part added in series lowers it.
+
+> **R1 allows about 263 minutes a year.** Every part on the request path shares that budget.
+
+#### [day3#year-of-outages] The year gives T3 99.935%: the region failed as one, and each failover took 20 minutes
+
+*The same year replayed against five topologies*
+
+| Topology | Minutes down | Availability | Longest, min | SAR a month |
 | --- | --- | --- | --- | --- |
-| In-Kingdom Cloud, August | 5,136 | 4,636 | 10.8% | an onboarding credit |
-| External Provider, September | 3,772 | 3,401 | 10.9% | output price cut |
-| External Provider, October | 3,935 | 3,550 | 10.9% | output price cut |
+| T1 one site, one zone | 855 | 99.837% | 240 | 70,000 |
+| T2 model in three zones | 655 | 99.875% | 240 | 82,000 |
+| T3 plus a standby site | 340 | 99.935% | 170 | 118,000 |
+| T4 plus a fallback model abroad | 64 | 99.988% | 20 | 124,000 |
+| T5 plus a fallback model at the standby site | 64 | 99.988% | 20 | 141,000 |
 
-#### [day3#allocate-invoice] Share each invoice line by the usage it covers
+#### [day3#rto-rpo] RTO is how long a store may be down; RPO is how much data a failover may lose
 
-*Allocate, do not reprice*
+*Recovery targets, set per data store*
 
-1. **Token lines** by the rows' tokens of that model
-2. **Credits** by the rows' value on that provider
-3. **Fixed cost** by an allocation key you defend
-4. **Team** by the key's owner
+| Store | RPO | RTO | Plan | Result |
+| --- | --- | --- | --- | --- |
+| Conversation store | 5 min | 30 min | async, 2 min lag | meets both |
+| Gateway decision log | 0 | 60 min | async, 1 min lag | loses up to 1 min |
+| Regulations index | 1 day | 30 min | rebuild from documents | takes 6 hours |
 
-**0.00%** difference from each of the 18 invoices after allocation; the outcome asks for 2% or less
+> **Fixes:** write the decision log to both sites before answering; keep a nightly copy of the index at the second site.
 
-#### [day3#untagged] Untagged spend comes in two kinds, and only one has an owner
+#### [day3#standby-temperature] How warm the standby is sets the failover time and the bill
 
-*Untagged spend*
+*What the second site holds*
 
-- **Blank tag, known key.** 116 rows, SAR 13,950: the key's owner is known, so the gateway attributes them.
-- **Orphan key.** `k-legacy-01`: SAR 558 over six months, chat on a cloud model, owned by nobody.
+| Second site | Holds | Failover, typically | Cost |
+| --- | --- | --- | --- |
+| Cold | space, power and network | days: install, restore, test | lowest |
+| Warm | systems installed; data restored on failover | hours | middle |
+| Hot | systems running; data copied continuously | minutes: T3's 20 | high |
+| Mirrored | both sites serve all the time | none on the request path | highest, and the hardest data design |
 
-> **The fix is a rule, not a report.** No key without an owner, and a key without one is revoked.
+#### [day3#two-sites-cannot-vote] Two sites cannot tell a dead partner from a cut link; a witness in a third place can
 
-#### [day3#allocation-key] The allocation key is a decision: tokens and requests disagree
+*Who decides that a site is down*
 
-*The data centre's fixed cost*
+- **Two sites, link cut.** Each sees the other gone. If both take over, both accept writes: two decision logs that disagree.
+- **With a witness.** The site that still reaches the witness has two votes of three and serves; the other stops.
 
-- **70.7%** of the data centre's cost to the contact team, by tokens
-- **24.1%** of it to the same team, by requests
+> **The witness holds no data**, so it may sit in a cloud zone in the Kingdom under P-01.
 
-Speech counts many tokens per call. Which key reflects what the servers actually spend their time on? Measure it, then record the choice.
+#### [day3#placement-rules-the-standby] The cheapest topology that meets R1 sends Restricted prompts out of the Kingdom
 
-#### [day3#check-showback] Why does the August showback miss the invoice?
+*Lab 3.4, step 4*
+
+- **T4 · SAR 124,000 a month.** Meets R1. Its fallback model sits in a provider region abroad: P-01 removes it before price is compared.
+- **T5 · SAR 141,000 a month.** Meets R1. Its fallback is a smaller model at the ministry's second site: fewer questions answered well while it runs.
+
+> **In-Kingdom hosting is a quality attribute of the design.** It decides where the copies may go, and so what resilience costs.
+
+#### [day3#drill-or-it-is-paper] A failover nobody has rehearsed is a plan on paper
+
+*The decision, its trigger and its drill*
+
+- **Decision.** T5, with the two store changes, because it is the cheapest permitted topology that meets R1.
+- **Trigger.** Reopen if a failover takes over 30 minutes, or the region is down over 300 minutes in a year.
+- **Drill.** Twice a year, fail over to the second site and the fallback; record minutes and data lost.
+
+#### [day3#check-resilience] Three zones, and still down for hours
 
 *Checkpoint*
 
-**Question:** Priced with the platform's card, August's In-Kingdom Cloud showback is SAR 500 above the invoice. Every token is accounted for. What is the right fix?
+**Question:** A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%. The year's log shows 280 minutes without the model. What explains the gap?
 
-- A. Add a correction line of SAR -500 to the unallocated bucket
-- B. Update the price card for August
-- C. Ask teams to tag their calls better
-- D. Allocate the invoice lines, the credit included, to the usage they cover
+- A. The parallel formula was applied with the wrong zone figures
+- B. The region failed as one domain, taking all three zones down together
+- C. Three zones are too few; a fourth zone would close the gap
+- D. Each zone was too busy to take the others' traffic
 
-#### [day3#lab-3-4] A showback that reconciles
+#### [day3#lab-3-4] Resilience inside the placement rule
 
 Lab 3.4 · 25 min
 
-Build a showback from synthetic invoices, usage and tags, see a price-card version fail to reconcile, allocate the invoices instead within 2% and name the untagged spend.
+Compute what the formulas promise for five topologies, replay a designed year of outages against them, check three data stores against their recovery targets, remove the topology the placement rule forbids and record the choice with a drill.
 
-[D3_4_showback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_showback.ipynb)
+[D3_4_resilience.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb)
 
-- [ ] A showback priced with the price card (6 min)
-- [ ] Reconcile it with each invoice (5 min)
-- [ ] Allocate the invoices instead (8 min)
-- [ ] Name the untagged spend (6 min)
-- [ ] ✱ Stretch: Is token count the right key for the data centre?
+- [ ] What the formulas promise (5 min)
+- [ ] Replay a year of outages (7 min)
+- [ ] Recovery targets for each data store (5 min)
+- [ ] Remove what the placement rule forbids, then choose (5 min)
+- [ ] The decision, its trigger and its drill (3 min)
+- [ ] ✱ Stretch: What does a minute of avoided downtime cost?
 
 #### [day3#wrap-up] Three things to keep
 
@@ -1428,7 +1611,7 @@ Build a showback from synthetic invoices, usage and tags, see a price-card versi
 
 - **Build from demand.** Shared services for most teams, paved roads for the rest.
 - **Policy at the door.** The gateway refuses by classification, content included, and logs no text.
-- **Contain and attribute.** Per-team controls keep incidents local; showback allocates the real bill.
+- **Contain and survive.** Per-team controls keep incidents local; copies in other failure domains, inside the rule, keep the service up.
 
 #### [day3#next] Tomorrow: a golden path, fitness checks, a review and a deviation
 
@@ -1463,12 +1646,12 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 3*
 
-**Question:** Asas moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
+**Question:** The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
 
 - A. Revoking that team's key when its rate spikes, under per-team budgets
-- B. A cap on each team's share of the Ministry-hosted model
+- B. A cap on each team's share of the ministry-hosted model
 - C. A larger shared budget for the hour
-- D. A showback that names the planning team
+- D. A monthly cost report that names the planning team
 
 ### Session 1: Golden paths
 
@@ -1489,6 +1672,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Optional, and visible.** A team may leave the path; the platform sees who did and why.
 
 > **What goes wrong.** A golden path that is harder than doing it yourself. Teams route around it, and the gates go with it.
+
+#### [day4#template-or-library] Put in the template what teams will change; put what must change everywhere at once in a library or the gateway
+
+*What belongs in the template*
+
+| Concern | Where | Why |
+| --- | --- | --- |
+| Service layout, evaluation set, prompts | the template | each team adapts it |
+| Trace format, audit fields | a shared library, versioned | one fix reaches every service at its next release |
+| Classification check | the gateway, and the template's validator | it must hold even for a service that left the path |
 
 #### [day4#hard-coded] What one team hard-coded becomes the template's questions
 
@@ -1520,7 +1713,7 @@ model_alias:
 
 - refused: Validation error for question 'model_alias': Restricted data may not go to ext-frontier-l (external)
 
-#### [day4#three-gates] Kashif's generated service passes three gates nobody on its team wrote
+#### [day4#three-gates] The inspections assistant's generated service passes three gates nobody on its team wrote
 
 *Measured in Lab 4.1*
 
@@ -1550,6 +1743,25 @@ The trace line carries the service, the team, the level and a hash of the questi
 - **Copied.** Each service drifts; a fix to the gates reaches nobody who started before it.
 - **Generated and updated.** The service records its answers; `copier update` brings later template changes, and conflicts show as a diff.
 
+#### [day4#template-releases] Release the template with versions, notes and a support window
+
+*The template is a product too*
+
+- **Versions.** Tagged releases; a change that breaks generated services is a new major version.
+- **Notes.** What changed, why, and the command that brings it.
+- **Window.** Services more than one major version behind are listed, with a date to update.
+
+#### [day4#path-measures] Four numbers say whether the golden path is the easy way
+
+*Is the path used?*
+
+| Measure | Worry when |
+| --- | --- |
+| New services generated from the template | fewer than most |
+| Time from generation to first deployment | longer than without the template |
+| Services with a gate off | a gate still off past its date |
+| Services a major version or more behind | growing with each release |
+
 #### [day4#check-golden] Why did the reports team's service miss the new gate?
 
 *Checkpoint*
@@ -1565,13 +1777,13 @@ The trace line carries the service, the team, the level and a hash of the questi
 
 Lab 4.1 · 25 min
 
-Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate Kashif's service from it and run its three gates as the pipeline would.
+Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate the inspections assistant's service from it and run its three gates as the pipeline would.
 
 [D4_1_golden_path.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
 
 - [ ] What the permits team hard-coded (4 min)
 - [ ] The template: questions with guard rails (9 min)
-- [ ] Generate Kashif's service and run its gates (7 min)
+- [ ] Generate the inspections assistant's service and run its gates (7 min)
 - [ ] A register of the gates switched off (5 min)
 - [ ] ✱ Stretch: Refuse an evaluation set without Arabic
 
@@ -1594,18 +1806,28 @@ Turn the permits team's retrieval service into a Copier template whose questions
 3. **Check** a function over the file
 4. **Pipeline** exit code 1 stops the merge
 
+#### [day4#fitness-kinds] Some fitness functions read a file at each commit; others watch the running system
+
+*Not every check runs at merge*
+
+| Check | Covers | Runs | Reads |
+| --- | --- | --- | --- |
+| Placement, following fallbacks | one characteristic | at each commit | the design file |
+| A blocking evaluation stage | one characteristic | at each commit | the pipeline definition |
+| p95 within the latency scenario | the whole request path | all the time | production traces |
+
 #### [day4#design-data] The design names hosting, levels and pipeline stages
 
 *A design file*
 
 ```json
 // file: designs/inspections.json
-{"service": "kashif", "team": "T03", "classification": "Restricted",
+{"service": "inspections_assistant", "team": "T03", "classification": "Restricted",
  "components": [
   {"id": "vision", "kind": "model", "model": "ksa-vision-x",
    "hosting": "ksa_cloud", "fallback": "vision_ext"},
   {"id": "vision_ext", "kind": "model", "model": "ext-vision-q", "hosting": "external"}],
- "flows": [{"id": "F2", "from": "kashif", "to": "vision", "level": "Restricted"}],
+ "flows": [{"id": "F2", "from": "inspections_assistant", "to": "vision", "level": "Restricted"}],
  "pipeline": [{"stage": "test"},
   {"stage": "evaluate", "blocking": true, "min_score": 0.8, "sets": ["en"]},
   {"stage": "deploy"}]}
@@ -1627,10 +1849,10 @@ Turn the permits team's retrieval service into a Copier template whose questions
 
 *The placement check*
 
-- F2: kashif → vision · Restricted
+- F2: inspections_assistant → vision · Restricted
 - vision: ksa-vision-x · ksa_cloud · allowed
 - fallback: vision_ext · ext-vision-q · external · not allowed
-- FAIL: kashif: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
+- FAIL: inspections_assistant: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
 
 #### [day4#policy-as-code] The language of the check matters less than where it runs
 
@@ -1656,7 +1878,7 @@ Turn the permits team's retrieval service into a Copier template whose questions
 
 *Infrastructure as code*
 
-| Asas setting | Declared, reviewed | Deployed | How it changed |
+| Platform setting | Declared, reviewed | Deployed | How it changed |
 | --- | --- | --- | --- |
 | fallback of ksa-general-m | own-open-s | ext-frontier-l | by hand in an outage, no ticket |
 | reports team budget, SAR a month | 18,000 | 24,000 | by hand, emergency ticket approved |
@@ -1718,13 +1940,25 @@ Write two checks over five teams' design files, one for a blocking evaluation ga
 4. **Findings** risks, non-risks, sensitivity and trade-off points
 5. **Risk themes** tied to the drivers
 
+#### [day4#atam-steps] ATAM has nine steps; the lab runs the utility tree, the analysis and the report
+
+*The method in full, and the part the lab runs*
+
+| Step | What happens | In Lab 4.3 |
+| --- | --- | --- |
+| 1–3 | present the method, the business drivers, the architecture | read the design file |
+| 4 | identify the architectural approaches | given |
+| 5–6 | build the utility tree; analyse the approaches against it | yes |
+| 7–8 | stakeholders add and rank scenarios; analyse again | not run |
+| 9 | present the results | the report |
+
 #### [day4#utility-tree] Three scenarios lead: Arabic quality, privacy and security
 
-*Kashif's utility tree*
+*The inspections assistant's utility tree*
 
 | Scenario | Attribute | Importance | Difficulty |
 | --- | --- | --- | --- |
-| Q1 · Arabic shop signs read correctly in 90% of the Ministry's set | answer quality | H | H |
+| Q1 · Arabic shop signs read correctly in 90% of the ministry's set | answer quality | H | H |
 | P1 · no photo with faces or plates processed outside the Kingdom | privacy | H | M |
 | S1 · a leaked key contained to one client within 30 minutes | security | H | M |
 | O1 · every filed report approved by its inspector | oversight | H | L |
@@ -1732,11 +1966,22 @@ Write two checks over five teams' design files, one for a blocking evaluation ga
 
 Five of eight scenarios; cost, availability and operability follow.
 
+#### [day4#reading-the-tree] Analyse first what is both important and hard; a tree of all highs decides nothing
+
+*Reading importance and difficulty*
+
+| Importance | Hard | Medium | Easy |
+| --- | --- | --- | --- |
+| High | **Q1: first** | P1, S1: next | O1: confirm quickly |
+| Medium | L1: if time allows |  |  |
+
+Each cell gets a share of the review's time; the empty ones tell the sponsor what was not looked at.
+
 #### [day4#five-tags] Five tags, each telling the team something different to do
 
 *What a finding is*
 
-| Tag | Means | Kashif example |
+| Tag | Means | Inspections-assistant example |
 | --- | --- | --- |
 | Non-compliance | breaks a written standard | R02 · photos fall back to an external model |
 | Risk | may keep a scenario from being met | R03 · evaluation in English only |
@@ -1744,12 +1989,36 @@ Five of eight scenarios; cost, availability and operability follow.
 | Trade-off point | one decision, two attributes in opposite directions | R05 · compressing photos: faster, cheaper, worse at small Arabic text |
 | Non-risk | a decision that meets a scenario | R06 · the inspector approves every report |
 
+#### [day4#writing-a-finding] A finding names its scenario, its evidence, its consequence and who acts
+
+*One finding, written so a team can act*
+
+| Field | R04 |
+| --- | --- |
+| Tag | sensitivity point |
+| Scenario | L1: a draft on the tablet within 5 s at p95 on 4G |
+| Evidence | the vision call takes 3,800 of the 5,000 ms |
+| Consequence | any slowdown of the vision call breaks L1 first |
+| Action, owner | measure the call over 4G before go-live; the inspections team |
+
 #### [day4#r01-r03] A checklist finds the broken rule; a reviewer finds the empty gate
 
 *Two findings about Arabic*
 
 - **R01 · non-compliance.** The vision model was not admitted: no Arabic evaluation evidence. Any checklist catches it.
 - **R03 · risk.** An evaluation gate exists and blocks. It runs on English, and the signs are Arabic. Only someone who read Q1 sees it.
+
+#### [day4#findings-become-checks] A finding a check could have caught becomes a check, so no reviewer has to find it twice
+
+*After the review*
+
+| Finding | Check for every design |
+| --- | --- |
+| R03 · evaluation in English only | the blocking stage includes an Arabic set |
+| R10 · one key for two clients | each client in the design has its own key |
+| R08 · no owner for prompt templates | every prompt template names an owner |
+
+What stays for reviewers is judgement: whether the scenarios are the right ones.
 
 #### [day4#verdict] Not approved, with the four themes that would change the verdict
 
@@ -1773,7 +2042,7 @@ Five of eight scenarios; cost, availability and operability follow.
 - C. A non-risk, since every report is approved
 - D. A trade-off point
 
-#### [day4#lab-4-3] A structured review of Kashif's design
+#### [day4#lab-4-3] A structured review of the inspections assistant's design
 
 Lab 4.3 · 25 min
 
@@ -1815,6 +2084,17 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 - **5,445** Restricted photos a month abroad if approved as asked
 - **about 90** a month still abroad if only photos the detector passes are sent
 
+#### [day4#residual-range] Two misses in 121 photos means about 90 a month, and plausibly anywhere from 25 to 320
+
+*Residual risk with its uncertainty*
+
+| Sample | Miss rate | 95% range | Photos abroad a month |
+| --- | --- | --- | --- |
+| 2 of 121 Restricted photos | 1.7% | 0.5% to 5.8% | about 25 to 320 |
+| 17 of 1,000, if the rate holds | 1.7% | 1.1% to 2.7% | about 60 to 150 |
+
+The data owner accepts the range, not the point. The 1,000-photo condition exists to narrow it.
+
 #### [day4#three-options] Approve with conditions, until the evidence in the Kingdom arrives
 
 *Three answers*
@@ -1824,6 +2104,16 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 | Refuse | the rule kept whole | SAR 96,000 a month of inspector time, until February 2027 at least |
 | Approve as asked | drafts for every photo | 5,445 Restricted photos a month abroad, for twelve months |
 | Approve with conditions, until 31 March 2027 | drafts for about 65% of photos | about 90 a month through detector misses, accepted by the data owner |
+
+#### [day4#verifiable-conditions] A condition counts only if someone can check it, by a date, against a number
+
+*Writing the conditions*
+
+| As first written | As approved |
+| --- | --- |
+| The detector runs on every photo | The gateway refuses a photo without a detector verdict; the weekly report counts refusals |
+| Misses are monitored | A miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
+| Data is handled carefully abroad | The provider's terms: no retention, no training on prompts, checked before the first call |
 
 #### [day4#sponsor-page] The decision first, the trade-off in numbers, and a date it ends
 
@@ -1845,7 +2135,18 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 - 403: another team's key, photo the detector passed
 - 403: inspections key, photo the detector passed, 1 April 2027: expired
 
-#### [day4#capstone-choice] Choose one of three services; all run on Asas
+#### [day4#deviation-register] Keep every deviation in one register, and read the register as feedback on the standards
+
+*Deviations as a set*
+
+| Id | Standard | Team | Expires | Status |
+| --- | --- | --- | --- | --- |
+| DR-2026-07 | P-01, photos | inspections | 2027-03-31 | conditions being met |
+
+- Reviewed monthly: anything past its date is closed or decided again.
+- Several deviations from one standard say the standard, or the platform, needs to change.
+
+#### [day4#capstone-choice] Choose one of three services; all run on the platform
 
 *Your capstone*
 

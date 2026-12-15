@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,12 +36,12 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 3*
 
-**Question:** Asas moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
+**Question:** The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
 
 - A. Revoking that team's key when its rate spikes, under per-team budgets
-- B. A cap on each team's share of the Ministry-hosted model
+- B. A cap on each team's share of the ministry-hosted model
 - C. A larger shared budget for the hour
-- D. A showback that names the planning team
+- D. A monthly cost report that names the planning team
 
 ### Session 1: Golden paths
 
@@ -62,6 +62,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Optional, and visible.** A team may leave the path; the platform sees who did and why.
 
 > **What goes wrong.** A golden path that is harder than doing it yourself. Teams route around it, and the gates go with it.
+
+#### [day4#template-or-library] Put in the template what teams will change; put what must change everywhere at once in a library or the gateway
+
+*What belongs in the template*
+
+| Concern | Where | Why |
+| --- | --- | --- |
+| Service layout, evaluation set, prompts | the template | each team adapts it |
+| Trace format, audit fields | a shared library, versioned | one fix reaches every service at its next release |
+| Classification check | the gateway, and the template's validator | it must hold even for a service that left the path |
 
 #### [day4#hard-coded] What one team hard-coded becomes the template's questions
 
@@ -93,7 +103,7 @@ model_alias:
 
 - refused: Validation error for question 'model_alias': Restricted data may not go to ext-frontier-l (external)
 
-#### [day4#three-gates] Kashif's generated service passes three gates nobody on its team wrote
+#### [day4#three-gates] The inspections assistant's generated service passes three gates nobody on its team wrote
 
 *Measured in Lab 4.1*
 
@@ -123,6 +133,25 @@ The trace line carries the service, the team, the level and a hash of the questi
 - **Copied.** Each service drifts; a fix to the gates reaches nobody who started before it.
 - **Generated and updated.** The service records its answers; `copier update` brings later template changes, and conflicts show as a diff.
 
+#### [day4#template-releases] Release the template with versions, notes and a support window
+
+*The template is a product too*
+
+- **Versions.** Tagged releases; a change that breaks generated services is a new major version.
+- **Notes.** What changed, why, and the command that brings it.
+- **Window.** Services more than one major version behind are listed, with a date to update.
+
+#### [day4#path-measures] Four numbers say whether the golden path is the easy way
+
+*Is the path used?*
+
+| Measure | Worry when |
+| --- | --- |
+| New services generated from the template | fewer than most |
+| Time from generation to first deployment | longer than without the template |
+| Services with a gate off | a gate still off past its date |
+| Services a major version or more behind | growing with each release |
+
 #### [day4#check-golden] Why did the reports team's service miss the new gate?
 
 *Checkpoint*
@@ -138,13 +167,13 @@ The trace line carries the service, the team, the level and a hash of the questi
 
 Lab 4.1 · 25 min
 
-Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate Kashif's service from it and run its three gates as the pipeline would.
+Turn the permits team's retrieval service into a Copier template whose questions refuse a disallowed placement, generate the inspections assistant's service from it and run its three gates as the pipeline would.
 
 [D4_1_golden_path.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_1_golden_path.ipynb)
 
 - [ ] What the permits team hard-coded (4 min)
 - [ ] The template: questions with guard rails (9 min)
-- [ ] Generate Kashif's service and run its gates (7 min)
+- [ ] Generate the inspections assistant's service and run its gates (7 min)
 - [ ] A register of the gates switched off (5 min)
 - [ ] ✱ Stretch: Refuse an evaluation set without Arabic
 
@@ -167,18 +196,28 @@ Turn the permits team's retrieval service into a Copier template whose questions
 3. **Check** a function over the file
 4. **Pipeline** exit code 1 stops the merge
 
+#### [day4#fitness-kinds] Some fitness functions read a file at each commit; others watch the running system
+
+*Not every check runs at merge*
+
+| Check | Covers | Runs | Reads |
+| --- | --- | --- | --- |
+| Placement, following fallbacks | one characteristic | at each commit | the design file |
+| A blocking evaluation stage | one characteristic | at each commit | the pipeline definition |
+| p95 within the latency scenario | the whole request path | all the time | production traces |
+
 #### [day4#design-data] The design names hosting, levels and pipeline stages
 
 *A design file*
 
 ```json
 // file: designs/inspections.json
-{"service": "kashif", "team": "T03", "classification": "Restricted",
+{"service": "inspections_assistant", "team": "T03", "classification": "Restricted",
  "components": [
   {"id": "vision", "kind": "model", "model": "ksa-vision-x",
    "hosting": "ksa_cloud", "fallback": "vision_ext"},
   {"id": "vision_ext", "kind": "model", "model": "ext-vision-q", "hosting": "external"}],
- "flows": [{"id": "F2", "from": "kashif", "to": "vision", "level": "Restricted"}],
+ "flows": [{"id": "F2", "from": "inspections_assistant", "to": "vision", "level": "Restricted"}],
  "pipeline": [{"stage": "test"},
   {"stage": "evaluate", "blocking": true, "min_score": 0.8, "sets": ["en"]},
   {"stage": "deploy"}]}
@@ -200,10 +239,10 @@ Turn the permits team's retrieval service into a Copier template whose questions
 
 *The placement check*
 
-- F2: kashif → vision · Restricted
+- F2: inspections_assistant → vision · Restricted
 - vision: ksa-vision-x · ksa_cloud · allowed
 - fallback: vision_ext · ext-vision-q · external · not allowed
-- FAIL: kashif: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
+- FAIL: inspections_assistant: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
 
 #### [day4#policy-as-code] The language of the check matters less than where it runs
 
@@ -229,7 +268,7 @@ Turn the permits team's retrieval service into a Copier template whose questions
 
 *Infrastructure as code*
 
-| Asas setting | Declared, reviewed | Deployed | How it changed |
+| Platform setting | Declared, reviewed | Deployed | How it changed |
 | --- | --- | --- | --- |
 | fallback of ksa-general-m | own-open-s | ext-frontier-l | by hand in an outage, no ticket |
 | reports team budget, SAR a month | 18,000 | 24,000 | by hand, emergency ticket approved |
@@ -291,13 +330,25 @@ Write two checks over five teams' design files, one for a blocking evaluation ga
 4. **Findings** risks, non-risks, sensitivity and trade-off points
 5. **Risk themes** tied to the drivers
 
+#### [day4#atam-steps] ATAM has nine steps; the lab runs the utility tree, the analysis and the report
+
+*The method in full, and the part the lab runs*
+
+| Step | What happens | In Lab 4.3 |
+| --- | --- | --- |
+| 1–3 | present the method, the business drivers, the architecture | read the design file |
+| 4 | identify the architectural approaches | given |
+| 5–6 | build the utility tree; analyse the approaches against it | yes |
+| 7–8 | stakeholders add and rank scenarios; analyse again | not run |
+| 9 | present the results | the report |
+
 #### [day4#utility-tree] Three scenarios lead: Arabic quality, privacy and security
 
-*Kashif's utility tree*
+*The inspections assistant's utility tree*
 
 | Scenario | Attribute | Importance | Difficulty |
 | --- | --- | --- | --- |
-| Q1 · Arabic shop signs read correctly in 90% of the Ministry's set | answer quality | H | H |
+| Q1 · Arabic shop signs read correctly in 90% of the ministry's set | answer quality | H | H |
 | P1 · no photo with faces or plates processed outside the Kingdom | privacy | H | M |
 | S1 · a leaked key contained to one client within 30 minutes | security | H | M |
 | O1 · every filed report approved by its inspector | oversight | H | L |
@@ -305,11 +356,22 @@ Write two checks over five teams' design files, one for a blocking evaluation ga
 
 Five of eight scenarios; cost, availability and operability follow.
 
+#### [day4#reading-the-tree] Analyse first what is both important and hard; a tree of all highs decides nothing
+
+*Reading importance and difficulty*
+
+| Importance | Hard | Medium | Easy |
+| --- | --- | --- | --- |
+| High | **Q1: first** | P1, S1: next | O1: confirm quickly |
+| Medium | L1: if time allows |  |  |
+
+Each cell gets a share of the review's time; the empty ones tell the sponsor what was not looked at.
+
 #### [day4#five-tags] Five tags, each telling the team something different to do
 
 *What a finding is*
 
-| Tag | Means | Kashif example |
+| Tag | Means | Inspections-assistant example |
 | --- | --- | --- |
 | Non-compliance | breaks a written standard | R02 · photos fall back to an external model |
 | Risk | may keep a scenario from being met | R03 · evaluation in English only |
@@ -317,12 +379,36 @@ Five of eight scenarios; cost, availability and operability follow.
 | Trade-off point | one decision, two attributes in opposite directions | R05 · compressing photos: faster, cheaper, worse at small Arabic text |
 | Non-risk | a decision that meets a scenario | R06 · the inspector approves every report |
 
+#### [day4#writing-a-finding] A finding names its scenario, its evidence, its consequence and who acts
+
+*One finding, written so a team can act*
+
+| Field | R04 |
+| --- | --- |
+| Tag | sensitivity point |
+| Scenario | L1: a draft on the tablet within 5 s at p95 on 4G |
+| Evidence | the vision call takes 3,800 of the 5,000 ms |
+| Consequence | any slowdown of the vision call breaks L1 first |
+| Action, owner | measure the call over 4G before go-live; the inspections team |
+
 #### [day4#r01-r03] A checklist finds the broken rule; a reviewer finds the empty gate
 
 *Two findings about Arabic*
 
 - **R01 · non-compliance.** The vision model was not admitted: no Arabic evaluation evidence. Any checklist catches it.
 - **R03 · risk.** An evaluation gate exists and blocks. It runs on English, and the signs are Arabic. Only someone who read Q1 sees it.
+
+#### [day4#findings-become-checks] A finding a check could have caught becomes a check, so no reviewer has to find it twice
+
+*After the review*
+
+| Finding | Check for every design |
+| --- | --- |
+| R03 · evaluation in English only | the blocking stage includes an Arabic set |
+| R10 · one key for two clients | each client in the design has its own key |
+| R08 · no owner for prompt templates | every prompt template names an owner |
+
+What stays for reviewers is judgement: whether the scenarios are the right ones.
 
 #### [day4#verdict] Not approved, with the four themes that would change the verdict
 
@@ -346,7 +432,7 @@ Five of eight scenarios; cost, availability and operability follow.
 - C. A non-risk, since every report is approved
 - D. A trade-off point
 
-#### [day4#lab-4-3] A structured review of Kashif's design
+#### [day4#lab-4-3] A structured review of the inspections assistant's design
 
 Lab 4.3 · 25 min
 
@@ -388,6 +474,17 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 - **5,445** Restricted photos a month abroad if approved as asked
 - **about 90** a month still abroad if only photos the detector passes are sent
 
+#### [day4#residual-range] Two misses in 121 photos means about 90 a month, and plausibly anywhere from 25 to 320
+
+*Residual risk with its uncertainty*
+
+| Sample | Miss rate | 95% range | Photos abroad a month |
+| --- | --- | --- | --- |
+| 2 of 121 Restricted photos | 1.7% | 0.5% to 5.8% | about 25 to 320 |
+| 17 of 1,000, if the rate holds | 1.7% | 1.1% to 2.7% | about 60 to 150 |
+
+The data owner accepts the range, not the point. The 1,000-photo condition exists to narrow it.
+
 #### [day4#three-options] Approve with conditions, until the evidence in the Kingdom arrives
 
 *Three answers*
@@ -397,6 +494,16 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 | Refuse | the rule kept whole | SAR 96,000 a month of inspector time, until February 2027 at least |
 | Approve as asked | drafts for every photo | 5,445 Restricted photos a month abroad, for twelve months |
 | Approve with conditions, until 31 March 2027 | drafts for about 65% of photos | about 90 a month through detector misses, accepted by the data owner |
+
+#### [day4#verifiable-conditions] A condition counts only if someone can check it, by a date, against a number
+
+*Writing the conditions*
+
+| As first written | As approved |
+| --- | --- |
+| The detector runs on every photo | The gateway refuses a photo without a detector verdict; the weekly report counts refusals |
+| Misses are monitored | A miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
+| Data is handled carefully abroad | The provider's terms: no retention, no training on prompts, checked before the first call |
 
 #### [day4#sponsor-page] The decision first, the trade-off in numbers, and a date it ends
 
@@ -418,7 +525,18 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 - 403: another team's key, photo the detector passed
 - 403: inspections key, photo the detector passed, 1 April 2027: expired
 
-#### [day4#capstone-choice] Choose one of three services; all run on Asas
+#### [day4#deviation-register] Keep every deviation in one register, and read the register as feedback on the standards
+
+*Deviations as a set*
+
+| Id | Standard | Team | Expires | Status |
+| --- | --- | --- | --- | --- |
+| DR-2026-07 | P-01, photos | inspections | 2027-03-31 | conditions being met |
+
+- Reviewed monthly: anything past its date is closed or decided again.
+- Several deviations from one standard say the standard, or the platform, needs to change.
+
+#### [day4#capstone-choice] Choose one of three services; all run on the platform
 
 *Your capstone*
 

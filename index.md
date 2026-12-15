@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-402/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 400
 
 Turn requirements into tested scenarios, costed options and recorded decisions, then design the shared AI platform many teams build on
 
-Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and showback, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation and reliability engineering are left to AE-401 and AE-403.
+Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.
 
 **Who it is for:** Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
 
@@ -23,7 +23,7 @@ Participants practise the architect's loop on AI systems and apply it to the sha
 
 ## The case study
 
-**Ministry of Municipal Services.** The Ministry of Municipal Services is a fictional ministry whose nine product teams build on Asas, its shared AI platform, with data at three classification levels. Participants architect Muyassir, its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design Asas itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, showback, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed.
+**A national ministry of municipal services.** The case organisation is a fictional national ministry of municipal services whose nine product teams build on its shared AI platform, with data at three classification levels. Participants architect its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design the platform itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -61,10 +61,10 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day2.md
   - Test a non-generative baseline on the same data as a generative one
   - Explain when a classical model serves a need better
   - [Lab 2.1: Patterns and a non-generative baseline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_1_patterns.ipynb)
-- **Session 2: Total cost over three years**
-  - Build a three-year cost model with build, run, people, capacity and unanswered work
-  - Compare options per answered question
-  - Test the ranking's sensitivity to volume and token price
+- **Session 2: Three-year cost of ownership**
+  - Build a three-year cost model with build, run, people, usage, unanswered work and exit
+  - Compare options per answered question and by where the money goes
+  - Test the ranking against volume, staffing and token price
   - [Lab 2.2: Three options over three years (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
 - **Session 3: Lock-in and exit**
   - Price the exit of an option from its lock-in factors
@@ -96,11 +96,11 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day3.md
   - Cap a team's share of shared capacity
   - Contain leaked keys and runaway spend with keys and budgets per team
   - [Lab 3.3: Three incidents, two tenancy models (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_3_tenancy.ipynb)
-- **Session 4: Who pays for which tokens**
-  - Allocate invoices to teams by usage, credits and fixed costs included
-  - Reconcile a showback with each invoice within 2%
-  - Name spend that no tag or owner explains
-  - [Lab 3.4: A showback that reconciles (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_showback.ipynb)
+- **Session 4: Resilience across sites and zones**
+  - Compute the availability of a request path in series and in parallel, and test it against a year of outages
+  - Set recovery point and recovery time objectives per data store and check a replication plan against them
+  - Choose the cheapest topology that meets an availability scenario among those the placement rule allows
+  - [Lab 3.4: Resilience inside the placement rule (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D3_4_resilience.ipynb)
 
 ### Day 4: Reference designs and reviews
 
@@ -120,7 +120,7 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/day4.md
   - Prioritise scenarios in a utility tree
   - Tell risks, sensitivity points, trade-off points and non-compliance apart
   - Write a review report with a verdict a team can act on
-  - [Lab 4.3: A structured review of Kashif's design (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
+  - [Lab 4.3: A structured review of the inspections assistant's design (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D4_3_review.ipynb)
 - **Session 4: Deviations and sponsors**
   - Put numbers on what a deviation breaks and what refusing it costs
   - Decide a deviation with verifiable conditions, an expiry and reopen triggers
@@ -133,9 +133,9 @@ Slides: https://sdaiaacademy.github.io/ae-402/slides/capstone.md
 
 ## Capstone
 
-An architecture for one ministry service and the platform slice it runs on (scenarios, views, options paper, at least six decision records, and a working gateway, catalogue entry, golden path and showback) in a public repository, defended before a panel that includes a data architect. The follow-up task writes three decision records for a system from the participant's own work
+An architecture for one ministry service and the platform slice it runs on (scenarios, views, options paper, at least six decision records, and a working gateway, catalogue entry, golden path and resilience decision) in a public repository, defended before a panel that includes a data architect. The follow-up task writes three decision records for a system from the participant's own work
 
-**What you submit:** A public GitHub repository link, sent before the defence. The repository holds the scenario sheet, the architecture document with views as code and one request traced end to end, the options paper with total cost, lock-in and sensitivity, at least six dated decision records, and the platform slice (gateway with its refusal test and logs, catalogue entry, golden-path template, showback that reconciles within 2%), with the fitness checks running in its pipeline.
+**What you submit:** A public GitHub repository link, sent before the defence. The repository holds the scenario sheet, the architecture document with views as code and one request traced end to end, the options paper with total cost, lock-in and sensitivity, at least six dated decision records, and the platform slice (gateway with its refusal test and logs, catalogue entry, golden-path template, the resilience decision with its replayed availability, recovery targets per data store and drill), with the fitness checks running in its pipeline.
 
 **Rubric:**
 
@@ -150,7 +150,7 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - **LO1** Prepare quality-attribute scenarios with measurable targets for answer quality, latency, cost, privacy and human oversight, given the case brief, three interview notes and the data inventory (Applied) Evidence: a scenario sheet a reviewer can test a design against
 - **LO2** Design an end-to-end architecture with context, container and data-flow views and a per-request latency and cost budget, given the scenario sheet and the classification of each data flow (Performance) Evidence: an architecture document with views as code and one request traced end to end
 - **LO3** Evaluate at least three solution options, including a non-generative baseline, and record the resulting decisions, given weighted criteria, a three-year volume forecast and price ranges (Performance) Evidence: an options paper with total cost, lock-in and sensitivity analysis, and at least six decision records
-- **LO4** Design a shared AI platform covering model admission, gateway, tenancy, golden paths and cost attribution, given nine teams, three classification levels, synthetic usage logs and invoices (Performance) Evidence: a design and a working slice whose gateway refuses restricted data to an external model and whose showback reconciles within 2%
+- **LO4** Design a shared AI platform covering model admission, gateway, tenancy, golden paths and resilience across sites, given nine teams, three classification levels, synthetic usage logs and a year of outages (Performance) Evidence: a design and a working slice whose gateway refuses restricted data to an external model, and a topology that meets an availability scenario inside the placement rule
 - **LO5** Design a reference architecture with fitness functions that check conformance automatically, given a recurring pattern: retrieval over classified documents (Performance) Evidence: a template and two automated checks that fail on a non-conforming design
 - **LO6** Review a peer's architecture with a structured trade-off method and decide on a requested deviation, given a peer design, the reference designs and a deviation request (Performance) Evidence: a review report naming risks, sensitivity points and non-compliance, with a recorded decision
 
@@ -161,13 +161,14 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - **AI gateway:** LiteLLM, agentgateway
 - **Fitness checks and policy:** Open Policy Agent with conftest, tests over infrastructure definitions
 - **Project templates:** Copier, Backstage software templates
-- **Cost modelling and allocation:** a Python notebook, OpenCost
+- **Cost modelling:** a Python notebook
 
 ## Prerequisites
 
 - AE-305 Operating Machine Learning and Language Model Systems
 - AE-308 Securing Language Model and Agent Applications
 - AE-311 Shaping the Build: Product Sense and Delivery Practice
+- AE-312 AI Cost Engineering and Model Routing
 - Has built and deployed at least one AI service that other people used
 - Reads a cloud usage export or bill
 - Can name the four national data classification levels
@@ -193,6 +194,7 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - [Architectural fitness function (Thoughtworks Technology Radar)](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function)
 - [CNCF Platforms White Paper (TAG App Delivery)](https://tag-app-delivery.cncf.io/whitepapers/platforms/)
 - [Strangler Fig (Martin Fowler)](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- [Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1 (NIST)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf)
 
 ### Platform tools (examples, interchangeable)
 
@@ -204,12 +206,10 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - [Open Policy Agent documentation](https://www.openpolicyagent.org/docs)
 - [Copier documentation](https://copier.readthedocs.io/en/stable/)
 - [Backstage software templates](https://backstage.io/docs/features/software-templates/)
-- [OpenCost documentation](https://opencost.io/docs/)
-- [FinOps Framework: invoicing and chargeback](https://www.finops.org/framework/capabilities/invoicing-chargeback/)
 - [OpenTofu: Command: plan](https://opentofu.org/docs/cli/commands/plan/)
 
 ---
 
 SDAIA Academy · AI Engineering Track · AI Solution Architecture and Platform Design
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 568669e
+Course version 2027.3.0 · engine 1.0.3 · built 2026-12-15 · commit 3f65022

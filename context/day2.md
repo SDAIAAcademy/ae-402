@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -28,7 +28,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Patterns and when each fits**: Six architecture patterns for AI needs, and the fit questions that choose between them
-- **Session 2 · Total cost over three years**: Three-year total cost with every line the Ministry pays, and the assumptions the ranking depends on
+- **Session 2 · Three-year cost of ownership**: Every line the ministry pays for three years, the team and the cost to leave included, and the assumptions the ranking depends on
 - **Session 3 · Lock-in and exit**: Where lock-in sits, what leaving costs, how weights mislead, and contract terms that keep the exit open
 - **Session 4 · Decision records**: Decision records with both kinds of consequence and a trigger that says when to reopen them
 
@@ -36,7 +36,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for Muyassir's answer model?
+**Question:** Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?
 
 - A. The request costs SAR 0.025, half of its cost target
 - B. The reranker takes 650 ms of the p95
@@ -53,11 +53,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Test a non-generative baseline on the same data as a generative one
 - Explain when a classical model serves a need better
 
-#### [day2#six-patterns] Six patterns cover most of what the Ministry's teams ask for
+#### [day2#six-patterns] Six patterns cover most of what the ministry's teams ask for
 
 *Patterns*
 
-| Pattern | Fits when | A need at the Ministry |
+| Pattern | Fits when | A need at the ministry |
 | --- | --- | --- |
 | Retrieval | answers come from changing documents, with a citation | permit questions from the code |
 | Agentic | several steps whose order depends on results | pre-check of a submission |
@@ -108,7 +108,7 @@ Every status notice that is sent is a status call that is not made: the driver S
 
 *Integration*
 
-| Interface | Muyassir uses it for | Design rule |
+| Interface | The permits assistant uses it for | Design rule |
 | --- | --- | --- |
 | Read API of the permits system | status of one application | read only (S09); timeouts and a hand-over |
 | Status-change events | notices to applicants | at-least-once, so notices are idempotent |
@@ -132,7 +132,7 @@ The classifier trains in seconds on a laptop processor; it is also right more of
 - It shows what the generative model must beat, in quality and in cost.
 - It is the fallback when the model is down or over budget.
 - Sometimes it wins outright, as for report routing.
-- When it loses, say on what: for Muyassir, it answers 70% of questions against 92%.
+- When it loses, say on what: for the permits assistant, it answers 70% of questions against 92%.
 
 #### [day2#check-pattern] Which pattern for the street-light reports?
 
@@ -159,72 +159,78 @@ Match six case needs to patterns, train a classifier on 2,400 citizen reports on
 - [ ] Compare it with the recorded generative run (7 min)
 - [ ] ✱ Stretch: Errors by language
 
-### Session 2: Total cost over three years
+### Session 2: Three-year cost of ownership
 
-#### [day2#s2] Total cost over three years
+#### [day2#s2] Three-year cost of ownership
 
 *Session 2*
 
-- Build a three-year cost model with build, run, people, capacity and unanswered work
-- Compare options per answered question
-- Test the ranking's sensitivity to volume and token price
+- Build a three-year cost model with build, run, people, usage, unanswered work and exit
+- Compare options per answered question and by where the money goes
+- Test the ranking against volume, staffing and token price
 
 #### [day2#three-options] Three options, one of them without a generative model
 
-*Muyassir's options*
+*The permits assistant's options*
 
 - **O1 · Hosted in the Kingdom.** A model in a cloud region of the Kingdom, paid per token. Answers 92% of questions.
-- **O2 · Ministry-hosted.** An open-weight model on the Ministry's accelerators, paid per server. Answers 92%.
+- **O2 · Ministry-hosted.** An open-weight model on the ministry's accelerators, paid per server. Answers 92%.
 - **O3 · Non-generative.** Guided search and a document checklist. Answers 70%.
 
 Prices are the case's synthetic ranges, not vendor prices.
 
-#### [day2#cost-lines] Five lines make a three-year cost, and the last one is often forgotten
+#### [day2#cost-lines] Six lines make a three-year cost; the token bill is one of them
 
 *Total cost of ownership*
 
 | Line | What it holds | Moves with |
 | --- | --- | --- |
 | Build | first year only | scope |
-| Run and people | platform fees, the team that operates it | time |
-| Tokens | requests × tokens × price | volume and price |
-| Capacity units | servers sized for the peak month | peak volume, in steps |
+| Run | platform fees, support contracts | time |
+| People | the team that operates and changes it | the option's skills, and the market |
+| Usage | tokens, or servers sized for the peak month | volume and price |
 | Unanswered work | questions not answered become calls | volume and coverage |
+| Exit | the cost to leave at the end of the period | lock-in, priced in session 3 |
 
-#### [day2#base-result] At the base forecast, O1 costs least over three years
+#### [day2#base-result] O1's team costs twelve times its tokens, and leaving it costs more than all its tokens
 
-*Measured in Lab 2.2*
+*Measured in Lab 2.2, SAR million over three years*
 
-| Option | Three years, SAR | Per answered question | Year-1 run, SAR |
+| Line | O1 hosted in the Kingdom | O2 ministry-hosted | O3 non-generative |
 | --- | --- | --- | --- |
-| O1 hosted in the Kingdom | 6.25 million | 1.08 | 1.40 million |
-| O2 Ministry-hosted | 7.59 million | 1.31 | 1.71 million |
-| O3 non-generative | 11.92 million | 2.71 | 2.27 million |
+| Build and run | 1.26 | 1.58 | 1.55 |
+| People | 2.52 | 3.15 | 1.89 |
+| Usage | 0.21 | 0.60 | 0 |
+| Unanswered work | 2.26 | 2.26 | 8.48 |
+| Exit | 0.54 | 0.32 | 0.36 |
+| **Total** | **6.79** | 7.91 | 12.28 |
 
-Year-1 run includes the calls from unanswered questions. Without them, O1 runs at about SAR 1.0 million, under the SAR 1.2 million cap.
+Per answered question: SAR 1.18, 1.37 and 2.79. O1's first-year run without the calls is about SAR 1.0 million, under the SAR 1.2 million cap.
 
-#### [day2#tornado] Volume moves O1's total by half; token price by 3%
+#### [day2#tornado] Staffing moves O1's total six times more than the token price
 
 *Sensitivity, one assumption at a time*
 
 | Item | Value |
 | --- | --- |
-| Volume high | +58% |
-| Volume low | -20% |
+| Volume high | +54% |
+| People ×1.5 | +19% |
+| Volume low | -19% |
 | Token price ×2 | +3% |
 | Token price ×0.5 | -2% |
 
-O1's three-year total against its base of SAR 6.25 million (Lab 2.2, step 4).
+O1's three-year total against its base of SAR 6.79 million (Lab 2.2, step 4).
 
-#### [day2#crossover] The Ministry-hosted model wins only at high volume and double prices
+#### [day2#crossover] On the usage bill alone, self-hosting wins at 250,000 requests a month; on the full cost, at 810,000
 
-*When would O2 win?*
+*When would O2 win? At double the token price*
 
-**900,000** requests a month, steady, at double the token price: O2 matches O1
+- **250,000** tokens against servers: the running-cost comparison of AE-312
+- **810,000** build, people, usage, unanswered work and exit
 
 - At the base price there is no crossover below three million a month.
-- The high forecast reaches 900,000 only in its last month.
-- So the decision has a trigger: volume, then price.
+- The high forecast passes 810,000 only in its last months.
+- The trigger watches volume first, then price.
 
 #### [day2#ranges-not-points] Show ranges and their sources, never one confident number
 
@@ -240,26 +246,26 @@ O1's three-year total against its base of SAR 6.25 million (Lab 2.2, step 4).
 
 *Checkpoint*
 
-**Question:** In Lab 2.2, doubling the token price moves O1's three-year total by 3%, the high forecast by 58%, and O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?
+**Question:** In Lab 2.2, doubling the token price moves O1's three-year total by 3%, staffing at 1.5 times by 19% and the high forecast by 54%; O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?
 
 - A. Negotiating the token price
 - B. Cutting the build cost of O1
 - C. Choosing O3 because it is cheapest to run
-- D. The volume forecast and how many questions each option answers
+- D. The volume forecast, how many questions each option answers, and the team each needs
 
 #### [day2#lab-2-2] Three options over three years
 
 Lab 2.2 · 25 min
 
-Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forecast, then move volume and token price one at a time.
+Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forecast with seven lines, people and exit included, then move volume, staffing and token price one at a time.
 
 [D2_2_three_year_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_2_three_year_cost.ipynb)
 
 - [ ] Read the forecast and the price ranges (3 min)
-- [ ] The cost model, year by year (9 min)
-- [ ] Three options at the base forecast (5 min)
-- [ ] Sensitivity to volume and token price (8 min)
-- [ ] ✱ Stretch: The crossover volume
+- [ ] The cost model, year by year, people and exit included (9 min)
+- [ ] Three options and where their money goes (5 min)
+- [ ] Sensitivity to volume, staffing and token price (8 min)
+- [ ] ✱ Stretch: Break-even on the usage bill against the full cost
 
 ### Session 3: Lock-in and exit
 
@@ -288,7 +294,7 @@ Cost a hosted, a Ministry-hosted and a non-generative option on a 36-month forec
 | --- | --- |
 | O1 hosted in the Kingdom | 540,000 |
 | O3 non-generative | 357,500 |
-| O2 Ministry-hosted | 322,500 |
+| O2 ministry-hosted | 322,500 |
 
 | Item | Value |
 | --- | --- |
@@ -326,15 +332,15 @@ Person-months at SAR 35,000 plus fees, from the case's exit factors.
 
 **Verifiable (good example):** The provider shall export all indexed documents, their embeddings and metadata in JSON Lines or Parquet within 10 working days of a request, at no extra charge.
 
-Test the export once a year: request it, load it into the Ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.
+Test the export once a year: request it, load it into the ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.
 
 #### [day2#strangler-facade] Replace a legacy system one capability at a time, behind a facade that routes
 
-*Leaving in steps*
+*Leaving in steps · the facade of AE-204*
 
 1. **Applicants** one enquiry address
 2. **Facade** routes each question by its capability
-3. **Muyassir** status, fees, part of documents and setbacks
+3. **The permits assistant** status, fees, part of documents and setbacks
 4. **Guided search** the rest, until retired
 
 - **Route by capability:** move status questions, then fees, then documents, each on its own evidence.
@@ -345,7 +351,7 @@ Test the export once a year: request it, load it into the Ministry's index, re-r
 
 *Week 5 of the move*
 
-| Capability, share on Muyassir | Correct, new / legacy | Hand-over, new / legacy |
+| Capability, share on the permits assistant | Correct, new / legacy | Hand-over, new / legacy |
 | --- | --- | --- |
 | status, 100% | 0.970 / 0.895 | 0.025 / 0.050 |
 | documents, 50% | 0.925 / 0.905 | 0.045 / 0.050 |
@@ -419,7 +425,7 @@ Price each option's exit, fold it into the weighted score, find the weight that 
 <!-- file: 0001.md -->
 ## Decision outcome
 Chosen option: "O1", because it is the cheapest over three years
-(SAR 6.25 million against 7.59 and 11.92), meets S12 and goes live first.
+(SAR 6.79 million against 7.91 and 12.28), meets S12 and goes live first.
 
 ### Consequences
 - Good, because no accelerator servers to buy or operate
@@ -474,12 +480,12 @@ rises above SAR 12 per million.
 
 Lab 2.4 · 25 min
 
-Record where Muyassir's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.
+Record where the permits assistant's model runs and why status questions skip the reranker, lint both, then challenge a peer's record on its consequences and trigger.
 
 [D2_4_decision_records.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D2_4_decision_records.ipynb)
 
 - [ ] Read the template and run the lint (4 min)
-- [ ] Record one: where Muyassir's model runs (8 min)
+- [ ] Record one: where the permits assistant's model runs (8 min)
 - [ ] Record two: no reranking for status questions (6 min)
 - [ ] Challenge a peer's record (7 min)
 - [ ] ✱ Stretch: The decision log index
@@ -489,10 +495,10 @@ Record where Muyassir's model runs and why status questions skip the reranker, l
 *Day 2*
 
 - **Cost a baseline.** A non-generative option shows what the model must beat, and sometimes wins.
-- **Find what the ranking depends on.** Volume and coverage, not token price, at Muyassir's scale.
+- **Find what the ranking depends on.** Volume and coverage, not token price, at the permits assistant's scale.
 - **Record the cost of a choice.** Bad consequences and a trigger that can fire.
 
-#### [day2#next] Tomorrow: nine teams, one platform, and who pays for which tokens
+#### [day2#next] Tomorrow: nine teams, one platform, and a design that survives a lost site
 
 *Day 3*
 

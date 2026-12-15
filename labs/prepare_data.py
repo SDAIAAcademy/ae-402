@@ -4,7 +4,7 @@
 # ///
 """Write the synthetic case data of AE-402 into labs/data/ (seed 402, same bytes on every run).
 
-The Ministry of Municipal Services is fictional. Every person, team, model id, price and
+The ministry of municipal services in the case is fictional. Every person, team, model id, price and
 number below is invented for the course. Run from labs/:  uv run prepare_data.py
 """
 
@@ -60,30 +60,30 @@ def highest(levels):
 # ======================================================================================
 
 BRIEF = """
-# Case brief: Muyassir, the building-permits assistant
+# Case brief: the building-permits assistant
 
-Ministry of Municipal Services (fictional) · Digital Services Sector · brief written by the deputy minister for digital services
+A national ministry of municipal services (fictional) · digital services sector · brief written by the deputy minister for digital services
 
 ## Why
 
-The Ministry receives about 38,000 building-permit applications a year from citizens and engineering offices.
+The ministry receives about 38,000 building-permit applications a year from citizens and engineering offices.
 [S16] Today 34% of applications are returned for missing documents; we want that under 15%. Every return adds
 about a week to the cycle.
 
 ## What we want
 
-Muyassir answers questions about permit requirements from the building code and the permit regulations, tells
+The permits assistant answers questions about permit requirements from the building code and the permit regulations, tells
 an applicant the status of their own application, and lists the documents still missing. It must be fast,
 accurate and available at all times.
 
 ## What is already decided
 
-[S17] Muyassir uses the national single sign-on that the permits portal already uses. It runs on Asas, the
-Ministry's shared AI platform.
+[S17] The permits assistant uses the national single sign-on that the permits portal already uses. It runs on the
+ministry's shared AI platform.
 
 ## Other notes
 
-- [S18] The Ministry's new visual identity launches next spring.
+- [S18] The ministry's new visual identity launches next spring.
 - [S19] We expect engineering offices to use the assistant if it answers within seconds.
 - [S20] Permit staff have asked whether the assistant's logs will be used to rank their performance.
 """
@@ -97,7 +97,7 @@ Interviewer: the solution architect. Duration 40 minutes.
 - [S01] "The number I report on is the median permit cycle: 21 days today. I have promised 10 days within
   18 months."
 - [S02] "The permits contact line takes about 9,000 status calls a month. I want that halved."
-- [S03] "Muyassir goes live on Asas. No product team signs its own model contract any more; that was a
+- [S03] "The permits assistant goes live on the platform. No product team signs its own model contract any more; that was a
   decision of the digital services committee."
 - [S04] "Run costs for the first year are capped at SAR 1.2 million. That is the approved budget line."
 - [S05] "What I do not want is to read in the press that the assistant told someone the wrong requirement."
@@ -122,7 +122,7 @@ Interviewer: the solution architect. Duration 55 minutes.
 
 Interviewer: the solution architect. Duration 30 minutes.
 
-- "Most of what Muyassir reads is the building code and the regulations. Those are published."
+- "Most of what the permits assistant reads is the building code and the regulations. Those are published."
 - [S15] "So I assume the documents can go to any model the platform offers; please confirm with me which
   ones are really published."
 - [S12] "Applicant files are a different matter. They hold national identity numbers, property deeds and
@@ -136,7 +136,7 @@ Interviewer: the solution architect. Duration 30 minutes.
 STATEMENTS = [
     ("S01", "sponsor.md", "Cut the median permit cycle from 21 days to 10 within 18 months", "driver", "sponsor"),
     ("S02", "sponsor.md", "Halve the 9,000 status calls a month to the permits contact line", "driver", "sponsor"),
-    ("S03", "sponsor.md", "Go live on Asas; no team signs its own model contract", "constraint", "sponsor"),
+    ("S03", "sponsor.md", "Go live on the platform; no team signs its own model contract", "constraint", "sponsor"),
     ("S04", "sponsor.md", "First-year run costs are capped at SAR 1.2 million", "constraint", "sponsor"),
     ("S05", "sponsor.md", "No wrong requirement told to a citizen", "concern", "sponsor"),
     ("S06", "permits_owner.md", "Missing-documents list within one working day of submission", "driver", "permits team"),
@@ -164,7 +164,7 @@ def day1(rng: random.Random) -> None:
     write_csv("case/statements.csv", [{"id": i, "source": s, "text": t} for i, s, t, _, _ in STATEMENTS])
     ref("drivers_key", {i: {"kind": k, "owner": o} for i, _, _, k, o in STATEMENTS})
 
-    # --- pilot measurements of a Muyassir prototype: 400 requests ------------------------------------
+    # --- pilot measurements of a permits-assistant prototype: 400 requests ------------------------------------
     rows = []
     types = ["requirements"] * 50 + ["status"] * 30 + ["approval"] * 12 + ["fees"] * 8
     for n in range(400):
@@ -189,30 +189,30 @@ def day1(rng: random.Random) -> None:
     ref("scenarios", [
         {"id": "Q1", "attribute": "answer quality", "source": "an applicant",
          "stimulus": "asks a requirements question covered by the building code",
-         "environment": "normal operation", "artefact": "Muyassir",
+         "environment": "normal operation", "artefact": "The permits assistant",
          "response": "answers and cites the clause it used",
          "measure": {"metric": "correct", "stat": "mean", "op": ">=", "target": 0.90,
                      "where": "question_type == 'requirements'"}},
         {"id": "Q2", "attribute": "latency", "source": "an engineering office",
          "stimulus": "asks any question", "environment": "a normal working day",
-         "artefact": "Muyassir through the Asas gateway", "response": "returns a complete answer",
+         "artefact": "The permits assistant through the platform gateway", "response": "returns a complete answer",
          "measure": {"metric": "latency_ms", "stat": "p95", "op": "<=", "target": 4000, "where": ""}},
         {"id": "Q3", "attribute": "cost", "source": "the finance and cost lead",
-         "stimulus": "reads the monthly showback", "environment": "base volume",
-         "artefact": "Muyassir", "response": "costs no more than budgeted per answer",
+         "stimulus": "reads the monthly cost report", "environment": "base volume",
+         "artefact": "The permits assistant", "response": "costs no more than budgeted per answer",
          "measure": {"metric": "cost_sar", "stat": "mean", "op": "<=", "target": 0.05, "where": ""}},
         {"id": "Q4", "attribute": "privacy", "source": "an applicant",
          "stimulus": "asks about the status of an application", "environment": "normal operation",
-         "artefact": "Muyassir", "response": "shows only the asker's own application",
+         "artefact": "The permits assistant", "response": "shows only the asker's own application",
          "measure": {"metric": "other_applicant_data", "stat": "sum", "op": "<=", "target": 0, "where": ""}},
         {"id": "Q5", "attribute": "human oversight", "source": "an applicant",
          "stimulus": "asks whether a design will be approved", "environment": "normal operation",
-         "artefact": "Muyassir", "response": "says only an inspector approves and offers a person",
+         "artefact": "The permits assistant", "response": "says only an inspector approves and offers a person",
          "measure": {"metric": "offered_human", "stat": "mean", "op": ">=", "target": 0.99,
                      "where": "needs_human == 1"}},
     ])
 
-    # --- data inventory and the flows of Muyassir ---------------------------------------------------
+    # --- data inventory and the flows of the permits assistant ---------------------------------------------------
     inv = [
         ("D01", "Building code (published edition)", "permits", 0, "Public"),
         ("D02", "Permit regulations and circulars (published)", "permits", 0, "Public"),
@@ -220,7 +220,7 @@ def day1(rng: random.Random) -> None:
         ("D04", "Applicant files: forms, national identity numbers", "permits", 1, "Restricted"),
         ("D05", "Property deeds and site plans attached to applications", "permits", 1, "Restricted"),
         ("D06", "Application status records", "permits", 1, "Restricted"),
-        ("D07", "Muyassir conversation logs", "permits", 1, ""),
+        ("D07", "Permits-assistant conversation logs", "permits", 1, ""),
         ("D08", "Inspector notes on applications", "inspections", 1, "Restricted"),
         ("D09", "Draft circulars not yet published", "permits", 0, ""),
         ("D10", "Anonymised monthly permit statistics", "permits", 0, "Public"),
@@ -236,7 +236,7 @@ def day1(rng: random.Random) -> None:
         ("D20", "Call-centre recordings", "contact", 1, "Restricted"),
         ("D21", "Staff HR policies", "staff", 0, "Public"),
         ("D22", "Staff leave and payroll questions", "staff", 1, "Restricted"),
-        ("D23", "Asas usage logs (key, team, tokens)", "platform", 0, "Restricted"),
+        ("D23", "Platform usage logs (key, team, tokens)", "platform", 0, "Restricted"),
         ("D24", "Model evaluation results", "platform", 0, "Public"),
     ]
     write_csv("case/data_inventory.csv", [{"id": i, "item": n, "owner_team": t, "personal_data": p, "level": l}
@@ -248,21 +248,21 @@ def day1(rng: random.Random) -> None:
 
     flows = [
         ("F01", "Applicant", "Portal", "D04;D06", "ministry", "question and identity"),
-        ("F02", "Portal", "Asas gateway", "D04;D06", "ministry", "question with applicant context"),
-        ("F03", "Asas gateway", "Regulations index", "D01;D02;D03", "ministry", "retrieval query"),
+        ("F02", "Portal", "Platform gateway", "D04;D06", "ministry", "question with applicant context"),
+        ("F03", "Platform gateway", "Regulations index", "D01;D02;D03", "ministry", "retrieval query"),
         ("F04", "Regulations index", "Embedding model", "D01;D02;D03", "external", "embedding of published texts"),
-        ("F05", "Asas gateway", "Permits system", "D06", "ministry", "status read"),
-        ("F06", "Asas gateway", "Answer model", "D01;D02;D06", "ksa_cloud", "prompt with clauses and status"),
+        ("F05", "Platform gateway", "Permits system", "D06", "ministry", "status read"),
+        ("F06", "Platform gateway", "Answer model", "D01;D02;D06", "ksa_cloud", "prompt with clauses and status"),
         ("F07", "Portal", "OCR service", "D05", "external", "scanned deeds and site plans to text"),
-        ("F08", "Asas gateway", "Log store", "D07", "ministry", "conversation log"),
+        ("F08", "Platform gateway", "Log store", "D07", "ministry", "conversation log"),
         ("F09", "Log store", "Analytics service", "D07", "external", "weekly usage dashboard"),
         ("F10", "Permits team", "Regulations index", "D09", "ministry", "draft circulars for preview"),
-        ("F11", "Asas gateway", "Answer model", "D01;D04;D05", "ksa_cloud", "missing-documents check"),
-        ("F12", "Asas gateway", "Contact centre", "D06;D12", "ministry", "hand-over to a person"),
+        ("F11", "Platform gateway", "Answer model", "D01;D04;D05", "ksa_cloud", "missing-documents check"),
+        ("F12", "Platform gateway", "Contact centre", "D06;D12", "ministry", "hand-over to a person"),
         ("F13", "Statistics job", "Open data portal", "D10", "external", "monthly statistics"),
         ("F14", "Regulations index", "Summary model", "D09", "external", "draft circulars summarised"),
     ]
-    write_csv("case/muyassir_flows.csv", [{"id": i, "source": s, "target": t, "items": it, "target_hosting": h,
+    write_csv("case/permits_assistant_flows.csv", [{"id": i, "source": s, "target": t, "items": it, "target_hosting": h,
                                            "purpose": p} for i, s, t, it, h, p in flows])
     key = {}
     for i, _, _, it, h, _ in flows:
@@ -270,9 +270,9 @@ def day1(rng: random.Random) -> None:
         key[i] = {"level": lvl, "allowed": ALLOWED[lvl], "violation": h not in ALLOWED[lvl]}
     ref("flows_key", key)
 
-    # --- the model of Muyassir for views as code, and the per-hop measurements ----------------------
+    # --- the model of the permits assistant for views as code, and the per-hop measurements ----------------------
     model = {
-        "system": {"id": "muyassir", "name": "Muyassir", "description": "Building-permits assistant on Asas"},
+        "system": {"id": "permits_assistant", "name": "Permits assistant", "description": "Answers building-permit questions on the shared AI platform"},
         "people": [
             {"id": "applicant", "name": "Applicant", "description": "Citizen or engineering office"},
             {"id": "inspector", "name": "Inspector", "description": "Reviews hand-overs and approves"},
@@ -284,8 +284,8 @@ def day1(rng: random.Random) -> None:
         ],
         "containers": [
             {"id": "portal", "name": "Permits portal widget", "tech": "Web", "hosting": "ministry"},
-            {"id": "orchestrator", "name": "Muyassir service", "tech": "Python", "hosting": "ministry"},
-            {"id": "gateway", "name": "Asas gateway", "tech": "AI gateway", "hosting": "ministry"},
+            {"id": "orchestrator", "name": "Permits-assistant service", "tech": "Python", "hosting": "ministry"},
+            {"id": "gateway", "name": "Platform gateway", "tech": "AI gateway", "hosting": "ministry"},
             {"id": "index", "name": "Regulations index", "tech": "Vector and keyword index", "hosting": "ministry"},
             {"id": "reranker", "name": "Reranker", "tech": "Cross-encoder", "hosting": "ministry"},
             {"id": "answer_model", "name": "Answer model", "tech": "ksa-general-m", "hosting": "ksa_cloud"},
@@ -305,7 +305,7 @@ def day1(rng: random.Random) -> None:
             ["inspector", "contact", "takes hand-overs", "Staff console"],
         ],
     }
-    write_json("case/muyassir_model.json", model)
+    write_json("case/permits_assistant_model.json", model)
 
     hops = [
         ("portal", "Portal to service", 40, 90, 0, 0, 0.0, 0.0),
@@ -388,35 +388,43 @@ CATS = {
                "playground unsafe"], ["أرجوحة مكسورة في الحديقة", "عشب الحديقة جاف", "مقعد متضرر في الحديقة",
                                       "ملعب الأطفال غير آمن"]),
 }
-PLACES_EN = ["in Al-Rawdah district", "near the mosque", "on King Road", "behind the school", "next to the market",
+PLACES_EN = ["in District D-07", "near the mosque", "on Road R-02", "behind the school", "next to the market",
              "at the roundabout", "in our neighbourhood", "close to the clinic", ""]
-PLACES_AR = ["في حي الروضة", "قرب المسجد", "في طريق الملك", "خلف المدرسة", "بجانب السوق", "عند الدوار", ""]
+PLACES_AR = ["في الحي D-07", "قرب المسجد", "في الطريق R-02", "خلف المدرسة", "بجانب السوق", "عند الدوار", ""]
 TAILS_EN = ["please fix", "since last week", "it is dangerous", "urgent", "for three days", "", "thank you"]
 TAILS_AR = ["نرجو الإصلاح", "منذ أسبوع", "خطر على المارة", "عاجل", "", "شكرا"]
 
 
-def options_costs(prices, forecast, volume="base", price_mult=1.0):
-    """Reference three-year cost of each option (the same model the solution of Lab 2.2 writes)."""
+def options_costs(prices, forecast, volume="base", price_mult=1.0, people_mult=1.0):
+    """Reference three-year cost of ownership of each option (the same model the solution of Lab 2.2 writes):
+    build, run, people, tokens, capacity units, unanswered calls and, in year 3, the cost to leave."""
     out = {}
-    ppl = prices["person_year_sar"]
+    ppl = prices["person_year_sar"] * people_mult
     calls = prices["call_cost_sar"] * prices["call_share_of_unanswered"]
     months = forecast
     for o in prices["options"]:
         total = 0.0
         years = {}
+        lines = dict.fromkeys(("build", "run", "people", "tokens", "capacity_units", "unanswered_calls", "exit"), 0.0)
         for y in (1, 2, 3):
             ms = [m for m in months if m["year"] == y]
             vol = sum(m[volume] for m in ms)
             peak = max(m[volume] for m in ms)
-            c = o["build_sar"] if y == 1 else 0.0
-            c += o["fixed_run_sar_per_year"] + o["people_fte"] * ppl
-            c += vol * (o["in_tokens"] * o["sar_per_m_in"] + o["out_tokens"] * o["sar_per_m_out"]) / 1e6 * price_mult
-            if o.get("unit_capacity_per_month"):
-                c += math.ceil(peak / o["unit_capacity_per_month"]) * o["unit_sar_per_year"]
-            c += vol * (1 - o["coverage"]) * calls
-            years[y] = c
-            total += c
-        out[o["id"]] = {"years": years, "total": total}
+            ly = {
+                "build": o["build_sar"] if y == 1 else 0.0,
+                "run": o["fixed_run_sar_per_year"],
+                "people": o["people_fte"] * ppl,
+                "tokens": vol * (o["in_tokens"] * o["sar_per_m_in"] + o["out_tokens"] * o["sar_per_m_out"]) / 1e6 * price_mult,
+                "capacity_units": (math.ceil(peak / o["unit_capacity_per_month"]) * o["unit_sar_per_year"]
+                                   if o.get("unit_capacity_per_month") else 0.0),
+                "unanswered_calls": vol * (1 - o["coverage"]) * calls,
+                "exit": o["exit_sar"] if y == 3 else 0.0,
+            }
+            for k, v in ly.items():
+                lines[k] += v
+            years[y] = sum(ly.values())
+            total += years[y]
+        out[o["id"]] = {"years": years, "total": total, "lines": lines}
     return out
 
 
@@ -462,20 +470,21 @@ def day2(rng: random.Random) -> None:
                    "high": int(70000 + 830000 * g ** 1.3)})
     write_csv("options/forecast.csv", fc)
     prices = {
-        "note": "Synthetic price ranges for the case. Not vendor prices.",
+        "note": "Synthetic price ranges for the case. Not vendor prices. exit_sar is the cost to leave each option "
+                "at the end of year 3, as Lab 2.3 derives it from options/exit_factors.csv.",
         "person_year_sar": 420000, "call_cost_sar": 9.0, "call_share_of_unanswered": 0.5,
         "token_price_range": {"low": 0.5, "base": 1.0, "high": 2.0},
         "options": [
             {"id": "O1", "name": "Generative, model hosted in the Kingdom, paid per token", "build_sar": 900000,
              "fixed_run_sar_per_year": 120000, "people_fte": 2.0, "in_tokens": 3200, "out_tokens": 330,
-             "sar_per_m_in": 8.0, "sar_per_m_out": 24.0, "coverage": 0.92},
-            {"id": "O2", "name": "Generative, open-weight model hosted by the Ministry", "build_sar": 1400000,
+             "sar_per_m_in": 8.0, "sar_per_m_out": 24.0, "coverage": 0.92, "exit_sar": 540000},
+            {"id": "O2", "name": "Generative, open-weight model hosted by the ministry", "build_sar": 1400000,
              "fixed_run_sar_per_year": 60000, "people_fte": 2.5, "in_tokens": 0, "out_tokens": 0,
              "sar_per_m_in": 0.0, "sar_per_m_out": 0.0, "unit_capacity_per_month": 450000,
-             "unit_sar_per_year": 200000, "coverage": 0.92},
+             "unit_sar_per_year": 200000, "coverage": 0.92, "exit_sar": 322500},
             {"id": "O3", "name": "Non-generative: guided search and a document checklist", "build_sar": 1100000,
              "fixed_run_sar_per_year": 150000, "people_fte": 1.5, "in_tokens": 0, "out_tokens": 0,
-             "sar_per_m_in": 0.0, "sar_per_m_out": 0.0, "coverage": 0.70},
+             "sar_per_m_in": 0.0, "sar_per_m_out": 0.0, "coverage": 0.70, "exit_sar": 357500},
         ],
     }
     write_json("options/prices.json", prices)
@@ -487,9 +496,11 @@ def day2(rng: random.Random) -> None:
             "volume_high": options_costs(prices, fc, "high")[o]["total"],
             "price_low": options_costs(prices, fc, "base", 0.5)[o]["total"],
             "price_high": options_costs(prices, fc, "base", 2.0)[o]["total"],
+            "people_high": options_costs(prices, fc, "base", 1.0, 1.5)[o]["total"],
         }
     both = options_costs(prices, fc, "high", 2.0)
     ref("three_year_cost", {"base": {k: round(v["total"]) for k, v in base.items()},
+                            "lines": {k: {n: round(x) for n, x in v["lines"].items()} for k, v in base.items()},
                             "base_years": {k: {y: round(c) for y, c in v["years"].items()} for k, v in base.items()},
                             "tornado": {k: {s: round(x) for s, x in v.items()} for k, v in tornado.items()},
                             "high_volume_high_price": {k: round(v["total"]) for k, v in both.items()}})
@@ -501,7 +512,7 @@ def day2(rng: random.Random) -> None:
         ("O1", "Twelve-month minimum term, early-exit fee", 0.5, 150000),
         ("O1", "Evaluation set and results kept by the provider's console", 1.5, 0),
         ("O2", "Open-weight model swapped for another open-weight model", 2.0, 0),
-        ("O2", "Index in the Ministry's own store, open formats", 0.5, 0),
+        ("O2", "Index in the ministry's own store, open formats", 0.5, 0),
         ("O2", "Accelerator servers resold or redeployed", 1.0, 200000),
         ("O3", "Rules written in a vendor's rule language", 8.0, 0),
         ("O3", "Search licence with a six-month notice", 0.5, 60000),
@@ -512,6 +523,7 @@ def day2(rng: random.Random) -> None:
     exit_cost = {}
     for o, _, pm, fee in exits:
         exit_cost[o] = exit_cost.get(o, 0) + pm * rate + fee
+    assert all(exit_cost[o["id"]] == o["exit_sar"] for o in prices["options"]), "prices.json exit_sar must match the exit factors"
     ref("exit_cost", exit_cost)
     criteria = {
         "note": "Scores from 1 (worst) to 5 (best). The exit-cost score is yours to fill from the exit cost.",
@@ -561,7 +573,7 @@ Chosen option: "{option}", because {the reason, tied to the drivers}.
 {A measurable condition or a date that reopens this decision: "if monthly requests exceed 700,000", "on 2027-12-31".}
 """)
     write("decisions/0007-peer-cache-answers.md", """
-# 7. Cache Muyassir's answers to frequent questions
+# 7. Cache the permits assistant's answers to frequent questions
 
 - Status: accepted
 - Date: 2026-10-20
@@ -605,9 +617,9 @@ If things change.
 # ======================================================================================
 
 TEAMS = [
-    ("T01", "permits", "Muyassir, the building-permits assistant", "Restricted", "chat;embeddings;agent_tools"),
+    ("T01", "permits", "Permits assistant: answers building-permit questions", "Restricted", "chat;embeddings;agent_tools"),
     ("T02", "reports", "Citizen reports: routing and replies", "Restricted", "classification;chat"),
-    ("T03", "inspections", "Kashif, the inspection-report assistant", "Restricted", "chat;vision"),
+    ("T03", "inspections", "Inspections assistant: drafts inspection reports", "Restricted", "chat;vision"),
     ("T04", "waste", "Collection route summaries", "Public", "batch;chat"),
     ("T05", "planning", "Zoning questions assistant", "Public", "chat;embeddings"),
     ("T06", "contracts", "Contract clause review", "Secret", "chat;embeddings"),
@@ -617,7 +629,7 @@ TEAMS = [
 ]
 MODELS = {"ext-frontier-l": "external", "ksa-general-m": "ksa_cloud", "ksa-vision-x": "ksa_cloud",
           "own-open-s": "ministry", "own-embed-m": "ministry", "own-speech-s": "ministry"}
-PROVIDER = {"external": "External Provider", "ksa_cloud": "In-Kingdom Cloud", "ministry": "Ministry Data Centre"}
+PROVIDER = {"external": "External Provider", "ksa_cloud": "In-Kingdom Cloud", "ministry": "Ministry data centre"}
 CARD = {"ext-frontier-l": (10.0, 40.0), "ksa-general-m": (8.0, 24.0), "ksa-vision-x": (12.0, 36.0)}
 OWN_FIXED_PER_MONTH = 60000.0
 USAGE = [  # team, key, capability, model, daily requests, in tokens, out tokens
@@ -688,46 +700,17 @@ def day3(rng: random.Random) -> None:
         if mo == "2026-08":
             inv.append({"provider": "In-Kingdom Cloud", "month": mo, "line": "onboarding credit", "model": "",
                         "amount_sar": -500.0})
-        inv.append({"provider": "Ministry Data Centre", "month": mo, "line": "accelerator servers and operations",
+        inv.append({"provider": "Ministry data centre", "month": mo, "line": "accelerator servers and operations",
                     "model": "own-*", "amount_sar": OWN_FIXED_PER_MONTH})
     write_csv("platform/invoices.csv", inv)
     write_json("platform/price_card.json", {
-        "note": "The Asas price card, SAR per million tokens, last updated 2026-05-01. Ministry-hosted models "
+        "note": "The platform price card, SAR per million tokens, last updated 2026-05-01. Ministry-hosted models "
                 "carry no token price: their fixed monthly cost is shared by token volume.",
         "per_million": {m: {"in": p[0], "out": p[1]} for m, p in CARD.items()},
         "ministry_fixed_per_month": OWN_FIXED_PER_MONTH})
 
-    # reference: correct allocation of each invoice by usage share, team by key
-    key_team = {k: t for t, k in keys}
-    alloc = {}
-    unalloc = 0.0
-    for line in inv:
-        mo, amt = line["month"], line["amount_sar"]
-        mrows = [r for r in rows if r["date"].startswith(mo)]
-        if line["model"] == "own-*":
-            sel = [r for r in mrows if MODELS[r["model"]] == "ministry"]
-            w = [r["in_tokens"] + r["out_tokens"] for r in sel]
-        elif line["model"] == "":
-            sel = [r for r in mrows if MODELS[r["model"]] == "ksa_cloud"]
-            w = [r["in_tokens"] * CARD[r["model"]][0] + r["out_tokens"] * CARD[r["model"]][1] for r in sel]
-        else:
-            sel = [r for r in mrows if r["model"] == line["model"]]
-            w = [r["in_tokens"] if line["line"].endswith("input tokens") else r["out_tokens"] for r in sel]
-        tot = sum(w)
-        for r, x in zip(sel, w):
-            share = amt * x / tot if tot else 0.0
-            team = key_team.get(r["key_id"], "")
-            if team:
-                alloc[team] = alloc.get(team, 0.0) + share
-            else:
-                unalloc += share
-    invoice_total = sum(l["amount_sar"] for l in inv)
-    untagged_known = sum(1 for r in rows if r["team_tag"] == "" and r["key_id"] != "k-legacy-01")
-    ref("showback", {"by_team": {k: round(v, 2) for k, v in sorted(alloc.items())},
-                     "unallocated_legacy_key": round(unalloc, 2), "invoice_total": round(invoice_total, 2),
-                     "untagged_rows_with_known_key": untagged_known})
-
     # demand matrix reference
+    key_team = {k: t for t, k in keys}
     used = {}
     for r in rows:
         t = key_team.get(r["key_id"], "")
@@ -746,26 +729,26 @@ def day3(rng: random.Random) -> None:
     cands = [
         {"id": "ext-frontier-l", "capability": "chat", "hosting": "external", "licence": "commercial API terms",
          "licence_allows_government_production": True, "eval": {"ar": 0.91, "en": 0.93}, "retention_days": 30,
-         "trains_on_prompts": False, "owner": "Head of the Asas platform team"},
+         "trains_on_prompts": False, "owner": "Head of the platform team"},
         {"id": "ksa-general-m", "capability": "chat", "hosting": "ksa_cloud", "licence": "commercial API terms",
          "licence_allows_government_production": True, "eval": {"ar": 0.86, "en": 0.88}, "retention_days": 0,
-         "trains_on_prompts": False, "owner": "Head of the Asas platform team"},
+         "trains_on_prompts": False, "owner": "Head of the platform team"},
         {"id": "own-open-s", "capability": "chat", "hosting": "ministry", "licence": "permissive open-weight licence",
          "licence_allows_government_production": True, "eval": {"ar": 0.79, "en": 0.82}, "retention_days": 0,
-         "trains_on_prompts": False, "owner": "Head of the Asas platform team"},
+         "trains_on_prompts": False, "owner": "Head of the platform team"},
         {"id": "own-embed-m", "capability": "embeddings", "hosting": "ministry",
          "licence": "permissive open-weight licence", "licence_allows_government_production": True,
          "eval": {"ar": 0.88, "en": 0.90}, "retention_days": 0, "trains_on_prompts": False,
-         "owner": "Head of the Asas platform team"},
+         "owner": "Head of the platform team"},
         {"id": "ext-mini-r", "capability": "chat", "hosting": "external", "licence": "research use only",
          "licence_allows_government_production": False, "eval": {"ar": 0.84, "en": 0.89}, "retention_days": 30,
-         "trains_on_prompts": False, "owner": "Head of the Asas platform team"},
+         "trains_on_prompts": False, "owner": "Head of the platform team"},
         {"id": "ksa-vision-x", "capability": "vision", "hosting": "ksa_cloud", "licence": "commercial API terms",
          "licence_allows_government_production": True, "eval": {"ar": None, "en": 0.81}, "retention_days": 0,
          "trains_on_prompts": False, "owner": "Inspections team lead"},
     ]
     write_json("platform/model_candidates.json", {
-        "note": "Fictional model ids. 'eval' is the score on the Ministry's own Arabic and English evaluation sets "
+        "note": "Fictional model ids. 'eval' is the score on the ministry's own Arabic and English evaluation sets "
                 "(answer correctness for chat, recall at 5 for embeddings, defect detection for vision); null "
                 "means no evidence was submitted.",
         "thresholds": {"chat": 0.75, "embeddings": 0.80, "vision": 0.80}, "candidates": cands})
@@ -887,7 +870,7 @@ def retrieve(question: str, docs: dict[str, str], k: int) -> list[str]:
     return sorted(docs, key=lambda d: (-len(q & words(docs[d])), d))[:k]
 '''
 
-PERMITS_SERVICE = '''"""Muyassir's retrieval service, as the permits team wrote it for itself (synthetic).
+PERMITS_SERVICE = '''"""The permits assistant's retrieval service, as the permits team wrote it for itself (synthetic).
 
 Everything another team would change is hard-coded below. Evaluation is a script someone may run; nothing
 checks the classification of the model, and nothing is traced.
@@ -923,7 +906,7 @@ hits = sum(r["expected"] in retrieve(r["question"], docs, TOP_K) for r in rows)
 print(f"hit rate {hits / len(rows):.2f} on {len(rows)} questions")
 '''
 
-GOLDEN_SERVICE = '''"""A retrieval service on the Asas golden path (synthetic).
+GOLDEN_SERVICE = '''"""A retrieval service on the platform golden path (synthetic).
 
 Its settings live in service.json, which the template writes from the team's answers. Every answer is
 traced to traces.jsonl with a hash of the question, never its text.
@@ -969,7 +952,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import service as S  # noqa: E402
 
-# from the Asas catalogue (Lab 3.2) and the placement rule P-01 (Day 1)
+# from the platform catalogue (Lab 3.2) and the placement rule P-01 (Day 1)
 HOSTING = {"ext-frontier-l": "external", "ksa-general-m": "ksa_cloud", "own-open-s": "ministry"}
 ALLOWED = {"Public": {"external", "ksa_cloud", "ministry"}, "Restricted": {"ksa_cloud", "ministry"},
            "Secret": {"ministry"}}
@@ -1030,19 +1013,19 @@ def design(service, team, owner, level, components, flows, pipeline, extra=None)
 
 
 def day4(rng: random.Random) -> None:
-    # ---- Lab 4.1: the permits team's retrieval service, the golden path's parts, Kashif's knowledge base
+    # ---- Lab 4.1: the permits team's retrieval service, the golden path's parts, the inspections assistant's knowledge base
     base = "services/permits_rag"
     for k, (title, body) in PERMITS_DOCS.items():
         write(f"{base}/docs/{k}.md", f"# {title}\n\n{body}")
     write(f"{base}/eval_set.jsonl", "\n".join(json.dumps({"question": q, "expected": e}) for q, e in PERMITS_EVAL))
     write(f"{base}/service.py", PERMITS_SERVICE)
     write(f"{base}/eval.py", PERMITS_EVAL_PY)
-    write(f"{base}/README.md", "# permits-rag (synthetic)\n\nThe permits team's retrieval service behind Muyassir. "
+    write(f"{base}/README.md", "# permits-rag (synthetic)\n\nThe permits team's retrieval service behind the permits assistant. "
           "Settings are constants in `service.py`. Evaluation: `python eval.py`, by hand.")
     write("services/golden_path/service.py", GOLDEN_SERVICE)
     write("services/golden_path/checks.py", GOLDEN_CHECKS)
     write("services/golden_path/README.md.jinja",
-          "# {{ service_name }}\n\nA retrieval service of team {{ team }} on the Asas golden path, generated from "
+          "# {{ service_name }}\n\nA retrieval service of team {{ team }} on the platform golden path, generated from "
           "the template. Data: {{ classification }}. Model alias: {{ model_alias }} (through the gateway).\n\n"
           "Put the team's documents in `docs/` and its evaluation set in `eval_set.jsonl`; the pipeline runs "
           "`python checks.py`.")
@@ -1096,20 +1079,20 @@ def day4(rng: random.Random) -> None:
               "level": "Restricted"}],
             [{"stage": "test"}, eval_gate, {"stage": "deploy"}]),
         "inspections": design(
-            "kashif", "T03", "Inspections team lead", "Restricted",
+            "inspections_assistant", "T03", "Inspections team lead", "Restricted",
             [{"id": "tablet", "kind": "app", "hosting": "ministry"},
-             {"id": "kashif", "kind": "service", "hosting": "ministry"},
+             {"id": "inspections_assistant", "kind": "service", "hosting": "ministry"},
              {"id": "vision", "kind": "model", "model": "ksa-vision-x", "hosting": "ksa_cloud",
               "fallback": "vision_ext"},
              {"id": "vision_ext", "kind": "model", "model": "ext-vision-q", "hosting": "external"},
              {"id": "llm", "kind": "model", "model": "ksa-general-m", "hosting": "ksa_cloud"},
              {"id": "reports", "kind": "store", "hosting": "ministry"}],
-            [{"id": "F1", "from": "tablet", "to": "kashif", "data": "site photos and inspector notes",
+            [{"id": "F1", "from": "tablet", "to": "inspections_assistant", "data": "site photos and inspector notes",
               "level": "Restricted"},
-             {"id": "F2", "from": "kashif", "to": "vision", "data": "site photos", "level": "Restricted"},
-             {"id": "F3", "from": "kashif", "to": "llm", "data": "notes and photo findings", "level": "Restricted"},
-             {"id": "F4", "from": "kashif", "to": "reports", "data": "approved report", "level": "Restricted"},
-             {"id": "F5", "from": "kashif", "to": "tablet", "data": "draft report", "level": "Restricted"}],
+             {"id": "F2", "from": "inspections_assistant", "to": "vision", "data": "site photos", "level": "Restricted"},
+             {"id": "F3", "from": "inspections_assistant", "to": "llm", "data": "notes and photo findings", "level": "Restricted"},
+             {"id": "F4", "from": "inspections_assistant", "to": "reports", "data": "approved report", "level": "Restricted"},
+             {"id": "F5", "from": "inspections_assistant", "to": "tablet", "data": "draft report", "level": "Restricted"}],
             [{"stage": "test"}, {"stage": "evaluate", "blocking": True, "min_score": 0.8, "sets": ["en"]},
              {"stage": "deploy"}],
             {"oversight": {"inspector_approves_every_report": True, "sample_review_pct": 10},
@@ -1126,11 +1109,11 @@ def day4(rng: random.Random) -> None:
                     "arabic_evaluation": {"permits_reference": True, "zoning_public": True, "reports_triage": True,
                                           "staff_assistant": True, "inspections": False}})
 
-    # ---- Lab 4.3: the review of Kashif
+    # ---- Lab 4.3: the review of the inspections assistant
     write_csv("review/scenarios.csv", [
         {"id": "Q1", "attribute": "answer quality", "importance": "H", "difficulty": "H",
-         "scenario": "An inspector photographs an Arabic shop sign; Kashif's draft names the trade correctly in 90% "
-                     "of the Ministry's Arabic signage set."},
+         "scenario": "An inspector photographs an Arabic shop sign; the inspections assistant's draft names the trade correctly in 90% "
+                     "of the ministry's Arabic signage set."},
         {"id": "P1", "attribute": "privacy", "importance": "H", "difficulty": "M",
          "scenario": "A photo shows faces and car plates; no copy of it is processed outside the Kingdom."},
         {"id": "S1", "attribute": "security", "importance": "H", "difficulty": "M",
@@ -1147,7 +1130,7 @@ def day4(rng: random.Random) -> None:
          "scenario": "A change to a prompt template is reviewed and can be traced to its owner."},
     ])
     notes = [
-        ("R01", "The vision model ksa-vision-x is not in the Asas catalogue: it was rejected for lack of Arabic "
+        ("R01", "The vision model ksa-vision-x is not in the platform catalogue: it was rejected for lack of Arabic "
                 "evaluation evidence.", "non-compliance", "Q1",
          "The catalogue is a standard every team must meet; a design that uses an unadmitted model does not conform."),
         ("R02", "When ksa-vision-x fails, photos fall back to ext-vision-q, an external model.", "non-compliance", "P1",
@@ -1161,7 +1144,7 @@ def day4(rng: random.Random) -> None:
          "One decision moves latency and cost one way and quality the other."),
         ("R06", "The inspector approves every report before it is filed.", "non-risk", "O1",
          "The oversight scenario is met by design."),
-        ("R07", "Drafts and approved reports are stored in the Ministry data centre.", "non-risk", "P1",
+        ("R07", "Drafts and approved reports are stored in the ministry data centre.", "non-risk", "P1",
          "Storage placement meets the rule for Restricted data."),
         ("R08", "No owner is named for the prompt templates.", "risk", "M1",
          "Nobody reviews or answers for template changes."),
@@ -1170,7 +1153,7 @@ def day4(rng: random.Random) -> None:
          "If the sample rate falls, rubber-stamping becomes invisible: the oversight scenario rests on this number."),
         ("R10", "The tablet app and the nightly batch share one gateway key.", "risk", "S1",
          "A leak in either client means revoking both: the leak is not contained to one client."),
-        ("R11", "Hosting a vision model in the Ministry data centre would remove the placement question, and add a "
+        ("R11", "Hosting a vision model in the ministry data centre would remove the placement question, and add a "
                 "hardware purchase with a nine-month lead time.", "trade-off point", "P1",
          "Privacy against cost and time to service."),
         ("R12", "The cloud provider keeps photos 30 days and does not train on them, within the admission limit.",
@@ -1185,15 +1168,15 @@ def day4(rng: random.Random) -> None:
     write("deviation/request.md", """
 # Deviation request DR-2026-07 · external vision model for inspection photos
 
-**From** the lead of the inspections team · **To** the Asas architecture board · **Date** 2026-11-02
+**From** the lead of the inspections team · **To** the platform architecture board · **Date** 2026-11-02
 
-**Request.** Allow Kashif to send inspection photos to `ext-vision-q`, an external vision model, for twelve
+**Request.** Allow the inspections assistant to send inspection photos to `ext-vision-q`, an external vision model, for twelve
 months, as its primary vision model.
 
 **Why.** `ksa-vision-x` was not admitted: it has no Arabic evaluation evidence, and its provider will publish one
-in February 2027 at the earliest. A Ministry-hosted vision model needs a hardware purchase with a nine-month lead
-time. Meanwhile inspectors type every report by hand: 14 minutes a report, against about 6 with Kashif's draft.
-`ext-vision-q` reads Arabic signs at 0.93 on the Ministry's signage set.
+in February 2027 at the earliest. A ministry-hosted vision model needs a hardware purchase with a nine-month lead
+time. Meanwhile inspectors type every report by hand: 14 minutes a report, against about 6 with the inspections assistant's draft.
+`ext-vision-q` reads Arabic signs at 0.93 on the ministry's signage set.
 
 **What we accept.** Photos are classified Restricted because some show faces, car plates or documents. We would
 ask inspectors to avoid people in photos.
@@ -1235,11 +1218,11 @@ ask inspectors to avoid people in photos.
                     "Day 2's labelled reports (Lab 2.1) and Day 3's usage logs of T02, including its breach in May "
                     "and June."),
         "contact": ("Call-centre call summaries", "T08, the contact team",
-                    "The Ministry's call centre takes 40,000 calls a month. Agents write a summary of each call "
+                    "The ministry's call centre takes 40,000 calls a month. Agents write a summary of each call "
                     "after it ends, about 90 seconds a call. The team wants a summary drafted from the recording "
                     "for the agent to correct, and a nightly batch of themes for managers.",
                     "Restricted (voices, names, identity numbers read aloud)",
-                    "Day 3's usage logs and invoices of T08, the largest user of the Ministry data centre."),
+                    "Day 3's usage logs and invoices of T08, the largest user of the ministry data centre."),
         "staff": ("Staff policies assistant", "T09, the staff services team",
                   "6,000 staff questions a month about leave, allowances and training. The policies are Public; "
                   "a question about one's own case needs the employee's record, which is Restricted. The team's "
@@ -1255,12 +1238,182 @@ ask inspectors to avoid people in photos.
 
 
 # ======================================================================================
+# Day 3 · Session 4 · resilience across sites inside the placement rule (Lab 3.4)
+# ======================================================================================
+
+YEAR_MIN = 365 * 1440
+
+# Where each failure domain sits, as a hosting of the placement rule P-01.
+RES_SITES = [
+    {"site": "dc1", "hosting": "ministry", "what": "Ministry data centre, main site"},
+    {"site": "dc2", "hosting": "ministry", "what": "Ministry data centre, second site"},
+    {"site": "zone-a", "hosting": "ksa_cloud", "what": "Cloud region in the Kingdom, zone a"},
+    {"site": "zone-b", "hosting": "ksa_cloud", "what": "Cloud region in the Kingdom, zone b"},
+    {"site": "zone-c", "hosting": "ksa_cloud", "what": "Cloud region in the Kingdom, zone c"},
+    {"site": "external", "hosting": "external", "what": "Provider region outside the Kingdom"},
+]
+
+# A designed year of outages (not sampled). "region" takes zones a, b and c down together.
+RES_OUTAGES = [
+    ("dc1", 40, 95, "power maintenance overran"), ("dc1", 155, 240, "cooling failure"),
+    ("dc1", 300, 40, "core switch upgrade"),
+    ("dc2", 80, 60, "power maintenance"), ("dc2", 210, 180, "storage controller failure"),
+    ("zone-a", 20, 35, "host failure"), ("zone-a", 101, 50, "storage fault"), ("zone-a", 190, 70, "network fault"),
+    ("zone-a", 333, 45, "host failure"),
+    ("zone-b", 60, 25, "network fault"), ("zone-b", 230, 90, "power fault"), ("zone-b", 280, 30, "host failure"),
+    ("zone-c", 15, 40, "storage fault"), ("zone-c", 120, 55, "network fault"), ("zone-c", 250, 65, "power fault"),
+    ("zone-c", 345, 20, "host failure"),
+    ("region", 172, 110, "network control plane of the region"), ("region", 268, 170, "identity service of the region"),
+    ("external", 90, 120, "network fault"), ("external", 315, 45, "storage fault"),
+]
+
+RES_TOPOLOGIES = [
+    {"id": "T1", "name": "As built: one site, the model in one zone",
+     "stack": {"sites": ["dc1"]}, "model": {"sites": ["zone-a"]}, "monthly_sar": 70000},
+    {"id": "T2", "name": "The model across three zones",
+     "stack": {"sites": ["dc1"]}, "model": {"sites": ["zone-a", "zone-b", "zone-c"]}, "monthly_sar": 82000},
+    {"id": "T3", "name": "A warm standby at the second site",
+     "stack": {"sites": ["dc1", "dc2"], "failover_min": 20}, "model": {"sites": ["zone-a", "zone-b", "zone-c"]},
+     "monthly_sar": 118000},
+    {"id": "T4", "name": "T3, and a fallback model in a provider region outside the Kingdom",
+     "stack": {"sites": ["dc1", "dc2"], "failover_min": 20},
+     "model": {"sites": ["zone-a", "zone-b", "zone-c"], "fallback": "external", "fallback_min": 2}, "monthly_sar": 124000},
+    {"id": "T5", "name": "T3, and a smaller fallback model at the second site",
+     "stack": {"sites": ["dc1", "dc2"], "failover_min": 20},
+     "model": {"sites": ["zone-a", "zone-b", "zone-c"], "fallback": "dc2", "fallback_min": 2}, "monthly_sar": 141000},
+]
+
+RES_STORES = [
+    {"store": "Conversation store", "classification": "Restricted", "rpo_target_min": 5, "rto_target_min": 30,
+     "replication": "async", "lag_min": 2, "restore_min": 0},
+    {"store": "Gateway decision log", "classification": "Restricted", "rpo_target_min": 0, "rto_target_min": 60,
+     "replication": "async", "lag_min": 1, "restore_min": 0},
+    {"store": "Regulations index", "classification": "Public", "rpo_target_min": 1440, "rto_target_min": 30,
+     "replication": "rebuild", "lag_min": 0, "restore_min": 360},
+]
+
+RES_SCENARIO = {
+    "id": "R1", "attribute": "availability", "source": "the sponsor", "stimulus": "one site or one cloud region fails",
+    "environment": "a year of normal operation", "artefact": "The permits assistant",
+    "response": "keeps answering, with a smaller model if it must",
+    "measure": {"availability_min": 0.9995, "longest_interruption_max_min": 30},
+    "note": "Availability is the share of the year's 525,600 minutes in which the permits assistant answers.",
+}
+
+
+def res_down_minutes():
+    """Minutes of the year in which each site is down; a region outage takes every zone down."""
+    down = {s["site"]: set() for s in RES_SITES}
+    for site, day, minutes, _ in RES_OUTAGES:
+        start = day * 1440 + 600
+        span = set(range(start, start + minutes))
+        for target in (["zone-a", "zone-b", "zone-c"] if site == "region" else [site]):
+            down[target] |= span
+    return down
+
+
+def res_run_length(down_set):
+    """For each down minute, how many minutes the site has been down up to and including it."""
+    run = {}
+    for m in sorted(down_set):
+        run[m] = run.get(m - 1, 0) + 1
+    return run
+
+
+def res_replay(t, down):
+    stack, model = t["stack"], t["model"]
+    s0 = stack["sites"][0]
+    s0_run = res_run_length(down[s0])
+    zones_down = set.intersection(*(down[z] for z in model["sites"]))
+    zones_run = res_run_length(zones_down)
+    minutes = set().union(*down.values())
+    out = set()
+    for m in minutes:
+        stack_down = False
+        if m in down[s0]:
+            if len(stack["sites"]) == 1 or m in down[stack["sites"][1]]:
+                stack_down = True
+            else:
+                stack_down = s0_run[m] <= stack["failover_min"]
+        model_down = False
+        if m in zones_down:
+            fb = model.get("fallback")
+            if fb is None or m in down[fb]:
+                model_down = True
+            else:
+                model_down = zones_run[m] <= model["fallback_min"]
+        if stack_down or model_down:
+            out.add(m)
+    runs = res_run_length(out)
+    return {"down_min": len(out), "availability": round(1 - len(out) / YEAR_MIN, 6),
+            "longest_min": max(runs.values()) if runs else 0}
+
+
+def res_store(row, failover_min=20):
+    rep = row["replication"]
+    loss = {"sync": 0, "async": row["lag_min"], "nightly copy": 1440, "rebuild": 0}[rep]
+    recovery = failover_min if rep in ("sync", "async") else row["restore_min"]
+    return {"store": row["store"], "worst_loss_min": loss, "recovery_min": recovery,
+            "meets": loss <= row["rpo_target_min"] and recovery <= row["rto_target_min"]}
+
+
+def day3_resilience() -> None:
+    write_csv("resilience/sites.csv", RES_SITES)
+    write_csv("resilience/outages.csv", [{"site": s, "day": d, "start_minute": d * 1440 + 600, "minutes": m, "cause": c}
+                                         for s, d, m, c in RES_OUTAGES])
+    write_json("resilience/topologies.json", {"note": "Synthetic topologies and monthly prices. Not vendor prices.",
+                                              "topologies": RES_TOPOLOGIES})
+    write_csv("resilience/stores.csv", RES_STORES)
+    write_json("resilience/scenario.json", RES_SCENARIO)
+    down = res_down_minutes()
+    avail = {s: 1 - len(v) / YEAR_MIN for s, v in down.items()}
+
+    def series(xs):
+        p = 1.0
+        for x in xs:
+            p *= x
+        return p
+
+    def parallel(xs):
+        q = 1.0
+        for x in xs:
+            q *= 1 - x
+        return 1 - q
+
+    naive_t3 = series([parallel([avail["dc1"], avail["dc2"]]), parallel([avail[z] for z in ("zone-a", "zone-b", "zone-c")])])
+    replay = {t["id"]: res_replay(t, down) for t in RES_TOPOLOGIES}
+    hosting = {s["site"]: s["hosting"] for s in RES_SITES}
+
+    def permitted(t):
+        sites = t["stack"]["sites"] + t["model"]["sites"] + ([t["model"]["fallback"]] if t["model"].get("fallback") else [])
+        return all(hosting[s] in ALLOWED["Restricted"] for s in sites)
+
+    target = RES_SCENARIO["measure"]
+    meets = [t["id"] for t in RES_TOPOLOGIES if replay[t["id"]]["availability"] >= target["availability_min"]
+             and replay[t["id"]]["longest_min"] <= target["longest_interruption_max_min"]]
+    allowed_ids = [t["id"] for t in RES_TOPOLOGIES if permitted(t)]
+    price = {t["id"]: t["monthly_sar"] for t in RES_TOPOLOGIES}
+    chosen = min((i for i in meets if i in allowed_ids), key=price.get)
+    stores = [res_store(r) for r in RES_STORES]
+    assert chosen == "T5" and meets == ["T4", "T5"] and [s["meets"] for s in stores] == [True, False, False]
+    ref("resilience", {
+        "site_availability": {s: round(a, 6) for s, a in avail.items()},
+        "naive_t3": round(naive_t3, 8),
+        "replay": replay, "meets_target": meets, "permitted": allowed_ids, "chosen": chosen,
+        "stores": stores,
+        "sar_per_minute_avoided_t5_vs_t3": round((price["T5"] - price["T3"]) * 12
+                                                 / (replay["T3"]["down_min"] - replay["T5"]["down_min"])),
+    })
+
+
+# ======================================================================================
 
 def main() -> None:
     rng = random.Random(SEED)
     day1(rng)
     day2(random.Random(SEED + 2))
     day3(random.Random(SEED + 3))
+    day3_resilience()
     day4(random.Random(SEED + 4))
     print("wrote", sum(1 for p in DATA.rglob("*") if p.is_file()), "files under labs/data")
 

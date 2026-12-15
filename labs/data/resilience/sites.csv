@@ -1,0 +1,7 @@
+site,hosting,what
+dc1,ministry,"Ministry data centre, main site"
+dc2,ministry,"Ministry data centre, second site"
+zone-a,ksa_cloud,"Cloud region in the Kingdom, zone a"
+zone-b,ksa_cloud,"Cloud region in the Kingdom, zone b"
+zone-c,ksa_cloud,"Cloud region in the Kingdom, zone c"
+external,external,Provider region outside the Kingdom

@@ -1,8 +1,8 @@
-"""Shared helpers for the AE-402 labs (Ministry of Municipal Services, the Asas platform).
+"""Shared helpers for the AE-402 labs (a ministry of municipal services and its shared AI platform).
 
 Everything here runs on a laptop processor with the Python standard library and pandas.
 No model is downloaded and no key is needed: model calls go to scripted stand-ins
-(`StandInModel`), unless ASAS_UPSTREAM_URL points the gateway at a hosted model.
+(`StandInModel`), unless LAB_UPSTREAM_URL points the gateway at a hosted model.
 """
 
 from __future__ import annotations
@@ -20,11 +20,11 @@ DATA = LABS / "data"
 REF = DATA / "reference"
 ARTIFACTS = LABS / "artifacts"
 
-QUICK = os.environ.get("ASAS_QUICK", "0") == "1"
+QUICK = os.environ.get("LAB_QUICK", "0") == "1"
 
 
 def pick(full, quick):
-    """The small value in quick mode (ASAS_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (LAB_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -69,12 +69,12 @@ def read_csv(rel: str):
 
 
 # --------------------------------------------------------------------------------------
-# Classification and placement: the Ministry's rule for the case
+# Classification and placement: the ministry's rule for the case
 # --------------------------------------------------------------------------------------
 
 LEVELS = ["Public", "Restricted", "Secret", "Top Secret"]
 
-# Where data of each level may be processed, by the Ministry's placement rule (Asas policy P-01).
+# Where data of each level may be processed, by the ministry's placement rule (platform policy P-01).
 # This is the case's own rule, stricter than the minimum the national texts require.
 HOSTING_ALLOWED = {
     "Public": {"ministry", "ksa_cloud", "external"},
@@ -109,7 +109,7 @@ def tokens(text: str) -> int:
 
 
 class StandInModel:
-    """A scripted stand-in for a hosted or Ministry-hosted model.
+    """A scripted stand-in for a hosted or ministry-hosted model.
 
     It answers with a fixed, labelled text and counts tokens, so gateways, quotas, costs and
     audit logs can be exercised without a key. It is not a language model.
@@ -131,12 +131,12 @@ class StandInModel:
 
 
 def upstream_from_env():
-    """An OpenAI-compatible hosted model, when ASAS_UPSTREAM_URL, _KEY and _MODEL are set.
+    """An OpenAI-compatible hosted model, when LAB_UPSTREAM_URL, _KEY and _MODEL are set.
 
     Optional: the labs never need it. Use a free model (for example one whose id ends in
     ':free' on OpenRouter). Returns None when the variables are not set.
     """
-    url, key, model = (os.environ.get(f"ASAS_UPSTREAM_{k}") for k in ("URL", "KEY", "MODEL"))
+    url, key, model = (os.environ.get(f"LAB_UPSTREAM_{k}") for k in ("URL", "KEY", "MODEL"))
     if not (url and key and model):
         return None
 

@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-402/slides/day1.html"
 
 ## Day 1: From requirements to architecture
 
-Drivers, scenarios with numbers, classified flows and views as code for Muyassir
+Drivers, scenarios with numbers, classified flows and views as code for the permits assistant
 
 #### [day1#title] From requirements to architecture
 
 *SDAIA Academy · AI Solution Architecture and Platform Design*
 
-Day 1: Drivers, scenarios with numbers, classified flows and views as code for Muyassir
+Day 1: Drivers, scenarios with numbers, classified flows and views as code for the permits assistant
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-402
 
@@ -86,17 +86,17 @@ Views are drawn all along the loop. A review that finds a failed scenario sends 
 
 *The case study*
 
-- **9** product teams on Asas, the shared AI platform
+- **9** product teams on the shared AI platform
 - **3** classification levels in use: Public, Restricted, Secret
 - **38,000** building-permit applications a year
 
-The Ministry of Municipal Services is fictional and its data synthetic. Days 1 and 2 architect **Muyassir**, the building-permits assistant; Days 3 and 4 design **Asas** itself.
+A national ministry of municipal services, the case organisation: fictional, with synthetic data. Days 1 and 2 architect the **permits assistant**, which answers building-permit questions; Days 3 and 4 design the **platform** itself.
 
 #### [day1#four-kinds] Drivers, constraints, concerns and assumptions need different handling
 
 *Sorting what people say*
 
-| Kind | What it is | From the Muyassir interviews | What you do with it |
+| Kind | What it is | From the permits-assistant interviews | What you do with it |
 | --- | --- | --- | --- |
 | **Driver** | A goal the system exists for | Median permit cycle from 21 to 10 days | Turn it into a measure |
 | **Constraint** | A decision already taken | The permits system offers reads only | Obey it; record its owner |
@@ -140,7 +140,7 @@ The Ministry of Municipal Services is fictional and its data synthetic. Days 1 a
 
 *Checkpoint*
 
-**Question:** Four sentences from the Muyassir notes. Which one is a constraint the design must obey?
+**Question:** Four sentences from the permits-assistant notes. Which one is a constraint the design must obey?
 
 - A. Cut the median permit cycle from 21 to 10 days
 - B. The permits system offers a read interface only this year
@@ -151,7 +151,7 @@ The Ministry of Municipal Services is fictional and its data synthetic. Days 1 a
 
 Lab 1.1 · 25 min
 
-Sort twenty statements from the Muyassir brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.
+Sort twenty statements from the permits-assistant brief and three interview notes into drivers, constraints, concerns and assumptions, name each concern's owner, and find the constraint said once that rules out three designs.
 
 [D1_1_drivers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_1_drivers.ipynb)
 
@@ -171,7 +171,7 @@ Sort twenty statements from the Muyassir brief and three interview notes into dr
 - Express answer quality, privacy and human oversight as targets
 - Test a scenario against measurements
 
-#### [day1#ai-attributes] Five attributes carry most of Muyassir's risk
+#### [day1#ai-attributes] Five attributes carry most of the permits assistant's risk
 
 *Quality attributes for AI*
 
@@ -189,7 +189,7 @@ Sort twenty statements from the Muyassir brief and three interview notes into dr
 1. **Source** an engineering office
 2. **Stimulus** asks any question
 3. **Environment** a normal working day
-4. **Artefact** Muyassir via the gateway
+4. **Artefact** The permits assistant via the gateway
 5. **Response** a complete answer
 6. **Measure** p95 ≤ 4,000 ms
 
@@ -257,7 +257,7 @@ Sort twenty statements from the Muyassir brief and three interview notes into dr
 
 **Question:** Four drafts for the inspectors' concern. Which one can be tested against pilot data?
 
-- A. Muyassir never sounds as if it approves a design
+- A. The permits assistant never sounds as if it approves a design
 - B. At least 99% of all answers offer a person
 - C. At least 99% of approval questions get an offer of a person
 - D. The prompt tells the model that only inspectors approve
@@ -288,9 +288,9 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 
 #### [day1#four-levels] Four levels, set by the impact of unauthorised disclosure
 
-*National data classification*
+*National data classification · recall from FN-106*
 
-| Level | Impact of disclosure | In the Ministry |
+| Level | Impact of disclosure | In the ministry |
 | --- | --- | --- |
 | Top Secret | high | none in this case |
 | Secret | medium | tender documents, land disputes, state land surveys |
@@ -317,7 +317,7 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 
 #### [day1#placement-rule] Each level maps to where its data may be processed
 
-*The Ministry's own rule*
+*The ministry's own rule*
 
 | Level | Ministry data centre | Cloud region in the Kingdom | External service |
 | --- | --- | --- | --- |
@@ -325,7 +325,7 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 | Restricted | yes | yes | no |
 | Secret | yes | no | no |
 
-Asas policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.
+Platform policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.
 
 #### [day1#prompt-is-a-flow] A prompt is a data flow, and it takes the level of what it holds
 
@@ -337,7 +337,7 @@ Asas policy P-01. It is the case's rule, stricter by choice than the minimum the
 - prompt level: Restricted: the highest of its parts
 - placement: Ministry or a cloud region in the Kingdom only
 
-#### [day1#three-violations] Three of Muyassir's fourteen flows break the rule
+#### [day1#three-violations] Three of the permits assistant's fourteen flows break the rule
 
 *Measured in Lab 1.3*
 
@@ -361,18 +361,18 @@ Asas policy P-01. It is the case's rule, stricter by choice than the minimum the
 
 *Checkpoint*
 
-**Question:** A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the Ministry's rule, where may the model run?
+**Question:** A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the ministry's rule, where may the model run?
 
-- A. In the Ministry or in a cloud region in the Kingdom
+- A. In the ministry or in a cloud region in the Kingdom
 - B. Anywhere, since most of the prompt is the published code
-- C. Only in the Ministry's own data centre
+- C. Only in the ministry's own data centre
 - D. Anywhere, once the identity number is masked
 
 #### [day1#lab-1-3] Classified flows and placement
 
 Lab 1.3 · 25 min
 
-Complete the data inventory, give each of Muyassir's fourteen flows its level, derive where it may be processed, and find the three flows that break the Ministry's placement rule.
+Complete the data inventory, give each of the permits assistant's fourteen flows its level, derive where it may be processed, and find the three flows that break the ministry's placement rule.
 
 [D1_3_data_flows.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_3_data_flows.ipynb)
 
@@ -401,11 +401,13 @@ Complete the data inventory, give each of Muyassir's fourteen flows its level, d
 - **Data flow.** Which data, at which level, goes where? The data protection officer.
 - **Request trace.** One request through every hop, with time and cost.
 
-#### [day1#muyassir-context] In the context view, Muyassir is one box
+#### [day1#permits-assistant-context] In the context view, the permits assistant is one box
 
-*Muyassir's context*
+*The permits assistant's context*
 
-**Applicant** citizen or office → **Muyassir** permits assistant on Asas → **Permits system** status, read only
+1. **Applicant** citizen or office
+2. **Permits assistant** on the shared AI platform
+3. **Permits system** status, read only
 
 - **National single sign-on.** signs the applicant in
 - **Contact centre.** takes hand-overs
@@ -418,8 +420,8 @@ Complete the data inventory, give each of Muyassir's fourteen flows its level, d
 ```text
 # file: views/containers.mmd
 flowchart LR
-  subgraph muyassir["Muyassir"]
-    gateway["Asas gateway<br/>hosting: ministry"]
+  subgraph permits_assistant["Permits assistant"]
+    gateway["Platform gateway<br/>hosting: ministry"]
     answer_model["Answer model<br/>hosting: ksa_cloud"]
   end
   gateway -->|routes by classification| answer_model
@@ -435,8 +437,8 @@ flowchart LR
 
 | Container | Technology | Hosting |
 | --- | --- | --- |
-| Muyassir service | Python | ministry |
-| Asas gateway | AI gateway | ministry |
+| Permits-assistant service | Python | ministry |
+| Platform gateway | AI gateway | ministry |
 | Regulations index | vector and keyword index | ministry |
 | Reranker | cross-encoder | ministry |
 | Answer model | ksa-general-m | ksa_cloud |
@@ -474,7 +476,7 @@ p95 per hop, from the supplied hop measurements (synthetic). The log write is of
 
 > **What goes wrong.** A budget built from p50s. It fits on paper, and half the users wait longer.
 
-#### [day1#check-budget] Which change can bring Muyassir under 4,000 ms?
+#### [day1#check-budget] Which change can bring the permits assistant under 4,000 ms?
 
 *Checkpoint*
 
@@ -489,11 +491,11 @@ p95 per hop, from the supplied hop measurements (synthetic). The log write is of
 
 Lab 1.4 · 25 min
 
-Generate Muyassir's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.
+Generate the permits assistant's context and container views as Mermaid from one model file, then trace a request through eight hops and add up its latency and cost against the scenarios.
 
 [D1_4_views_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-402/blob/main/labs/D1_4_views_budget.ipynb)
 
-- [ ] Read the model of Muyassir (3 min)
+- [ ] Read the model of the permits assistant (3 min)
 - [ ] The context view as Mermaid (7 min)
 - [ ] The container view, with hosting on every box (7 min)
 - [ ] One request end to end: latency and cost (8 min)

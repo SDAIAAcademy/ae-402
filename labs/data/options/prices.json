@@ -1,5 +1,5 @@
 {
- "note": "Synthetic price ranges for the case. Not vendor prices.",
+ "note": "Synthetic price ranges for the case. Not vendor prices. exit_sar is the cost to leave each option at the end of year 3, as Lab 2.3 derives it from options/exit_factors.csv.",
  "person_year_sar": 420000,
  "call_cost_sar": 9.0,
  "call_share_of_unanswered": 0.5,
@@ -19,11 +19,12 @@
    "out_tokens": 330,
    "sar_per_m_in": 8.0,
    "sar_per_m_out": 24.0,
-   "coverage": 0.92
+   "coverage": 0.92,
+   "exit_sar": 540000
   },
   {
    "id": "O2",
-   "name": "Generative, open-weight model hosted by the Ministry",
+   "name": "Generative, open-weight model hosted by the ministry",
    "build_sar": 1400000,
    "fixed_run_sar_per_year": 60000,
    "people_fte": 2.5,
@@ -33,7 +34,8 @@
    "sar_per_m_out": 0.0,
    "unit_capacity_per_month": 450000,
    "unit_sar_per_year": 200000,
-   "coverage": 0.92
+   "coverage": 0.92,
+   "exit_sar": 322500
   },
   {
    "id": "O3",
@@ -45,7 +47,8 @@
    "out_tokens": 0,
    "sar_per_m_in": 0.0,
    "sar_per_m_out": 0.0,
-   "coverage": 0.7
+   "coverage": 0.7,
+   "exit_sar": 357500
   }
  ]
 }

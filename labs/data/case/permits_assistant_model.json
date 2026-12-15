@@ -1,8 +1,8 @@
 {
  "system": {
-  "id": "muyassir",
-  "name": "Muyassir",
-  "description": "Building-permits assistant on Asas"
+  "id": "permits_assistant",
+  "name": "Permits assistant",
+  "description": "Answers building-permit questions on the shared AI platform"
  },
  "people": [
   {
@@ -42,13 +42,13 @@
   },
   {
    "id": "orchestrator",
-   "name": "Muyassir service",
+   "name": "Permits-assistant service",
    "tech": "Python",
    "hosting": "ministry"
   },
   {
    "id": "gateway",
-   "name": "Asas gateway",
+   "name": "Platform gateway",
    "tech": "AI gateway",
    "hosting": "ministry"
   },

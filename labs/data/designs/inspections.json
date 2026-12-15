@@ -1,5 +1,5 @@
 {
- "service": "kashif",
+ "service": "inspections_assistant",
  "team": "T03",
  "owner": "Inspections team lead",
  "classification": "Restricted",
@@ -10,7 +10,7 @@
    "hosting": "ministry"
   },
   {
-   "id": "kashif",
+   "id": "inspections_assistant",
    "kind": "service",
    "hosting": "ministry"
   },
@@ -43,34 +43,34 @@
   {
    "id": "F1",
    "from": "tablet",
-   "to": "kashif",
+   "to": "inspections_assistant",
    "data": "site photos and inspector notes",
    "level": "Restricted"
   },
   {
    "id": "F2",
-   "from": "kashif",
+   "from": "inspections_assistant",
    "to": "vision",
    "data": "site photos",
    "level": "Restricted"
   },
   {
    "id": "F3",
-   "from": "kashif",
+   "from": "inspections_assistant",
    "to": "llm",
    "data": "notes and photo findings",
    "level": "Restricted"
   },
   {
    "id": "F4",
-   "from": "kashif",
+   "from": "inspections_assistant",
    "to": "reports",
    "data": "approved report",
    "level": "Restricted"
   },
   {
    "id": "F5",
-   "from": "kashif",
+   "from": "inspections_assistant",
    "to": "tablet",
    "data": "draft report",
    "level": "Restricted"

@@ -1,12 +1,12 @@
 flowchart LR
   applicant(["Applicant"])
   inspector(["Inspector"])
-  muyassir["Muyassir: Building-permits assistant on Asas"]
+  permits_assistant["Permits assistant: Answers building-permit questions on the shared AI platform"]
   sso[("National single sign-on")]
   permits[("Permits system")]
   contact[("Contact centre")]
-  applicant -->|asks a question| muyassir
-  muyassir -->|signs the applicant in| sso
-  muyassir -->|reads application status| permits
-  muyassir -->|hands over to a person| contact
+  applicant -->|asks a question| permits_assistant
+  permits_assistant -->|signs the applicant in| sso
+  permits_assistant -->|reads application status| permits
+  permits_assistant -->|hands over to a person| contact
   inspector -->|takes hand-overs| contact

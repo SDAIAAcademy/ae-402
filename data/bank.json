@@ -6,13 +6,13 @@
     "code": "AE-402",
     "title": "AI Solution Architecture and Platform Design",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
       "id": "check-constraint-q1",
       "type": "single",
-      "prompt": "Four sentences from the Muyassir notes. Which one is a constraint the design must obey?",
+      "prompt": "Four sentences from the permits-assistant notes. Which one is a constraint the design must obey?",
       "options": [
         "Cut the median permit cycle from 21 to 10 days",
         "The permits system offers a read interface only this year",
@@ -22,7 +22,7 @@
       "correct": [
         1
       ],
-      "explanation": "A constraint is a decision already taken elsewhere. The vendor's read-only interface fixes how Muyassir integrates, whatever the architect prefers.",
+      "explanation": "A constraint is a decision already taken elsewhere. The vendor's read-only interface fixes how the permits assistant integrates, whatever the architect prefers.",
       "misconceptions": [
         "A goal with a number is a driver: the system exists to reach it, nothing forbids other designs",
         "",
@@ -44,7 +44,7 @@
       "type": "single",
       "prompt": "Four drafts for the inspectors' concern. Which one can be tested against pilot data?",
       "options": [
-        "Muyassir never sounds as if it approves a design",
+        "The permits assistant never sounds as if it approves a design",
         "At least 99% of all answers offer a person",
         "At least 99% of approval questions get an offer of a person",
         "The prompt tells the model that only inspectors approve"
@@ -72,17 +72,17 @@
     {
       "id": "check-flow-level-q1",
       "type": "single",
-      "prompt": "A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the Ministry's rule, where may the model run?",
+      "prompt": "A missing-documents check sends the published building code, an applicant's form with identity number and a site plan to a model. Under the ministry's rule, where may the model run?",
       "options": [
-        "In the Ministry or in a cloud region in the Kingdom",
+        "In the ministry or in a cloud region in the Kingdom",
         "Anywhere, since most of the prompt is the published code",
-        "Only in the Ministry's own data centre",
+        "Only in the ministry's own data centre",
         "Anywhere, once the identity number is masked"
       ],
       "correct": [
         0
       ],
-      "explanation": "The set combines Public and Restricted items, so it is Restricted, which the rule allows in the Ministry and in a cloud region in the Kingdom.",
+      "explanation": "The set combines Public and Restricted items, so it is Restricted, which the rule allows in the ministry and in a cloud region in the Kingdom.",
       "misconceptions": [
         "",
         "Takes the level of most of the text: the code is the longest part, but the highest level in the set decides",
@@ -132,7 +132,7 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for Muyassir's answer model?",
+      "prompt": "Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?",
       "options": [
         "The request costs SAR 0.025, half of its cost target",
         "The reranker takes 650 ms of the p95",
@@ -192,17 +192,17 @@
     {
       "id": "check-tco-q1",
       "type": "single",
-      "prompt": "In Lab 2.2, doubling the token price moves O1's three-year total by 3%, the high forecast by 58%, and O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?",
+      "prompt": "In Lab 2.2, doubling the token price moves O1's three-year total by 3%, staffing at 1.5 times by 19% and the high forecast by 54%; O3 loses on unanswered calls. Where should the sponsor's meeting spend its time?",
       "options": [
         "Negotiating the token price",
         "Cutting the build cost of O1",
         "Choosing O3 because it is cheapest to run",
-        "The volume forecast and how many questions each option answers"
+        "The volume forecast, how many questions each option answers, and the team each needs"
       ],
       "correct": [
         3
       ],
-      "explanation": "The ranking depends on volume and coverage; the sensitivity table shows it, so the meeting argues about those.",
+      "explanation": "The ranking depends on volume, coverage and staffing; the sensitivity table shows it, so the meeting argues about those.",
       "misconceptions": [
         "Debates the input with the least effect: the token price barely moves the ranking at this volume",
         "Ignores that build is a small share of three years and similar across options",
@@ -282,7 +282,7 @@
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Decision record 1 hosts Muyassir's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?",
+      "prompt": "Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?",
       "options": [
         "The provider's token price",
         "Monthly requests, against a threshold below the crossover",
@@ -292,7 +292,7 @@
       "correct": [
         1
       ],
-      "explanation": "The ranking depends on volume; the trigger fires before the volume at which the Ministry-hosted option catches up.",
+      "explanation": "The ranking depends on volume; the trigger fires before the volume at which the ministry-hosted option catches up.",
       "misconceptions": [
         "Watches the input that barely moves the ranking at this volume",
         "",
@@ -371,11 +371,11 @@
     {
       "id": "check-tenancy-q1",
       "type": "single",
-      "prompt": "The contact team's nightly batch moves to working hours and asks the Ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?",
+      "prompt": "The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?",
       "options": [
         "A lower budget on the contact team's key",
         "Revoke the contact team's key",
-        "A cap on any team's share of the Ministry-hosted model",
+        "A cap on any team's share of the ministry-hosted model",
         "Fall back to a cloud model when the queue is long"
       ],
       "correct": [
@@ -399,31 +399,31 @@
       "timer": 30
     },
     {
-      "id": "check-showback-q1",
+      "id": "check-resilience-q1",
       "type": "single",
-      "prompt": "Priced with the platform's card, August's In-Kingdom Cloud showback is SAR 500 above the invoice. Every token is accounted for. What is the right fix?",
+      "prompt": "A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%. The year's log shows 280 minutes without the model. What explains the gap?",
       "options": [
-        "Add a correction line of SAR -500 to the unallocated bucket",
-        "Update the price card for August",
-        "Ask teams to tag their calls better",
-        "Allocate the invoice lines, the credit included, to the usage they cover"
+        "The parallel formula was applied with the wrong zone figures",
+        "The region failed as one domain, taking all three zones down together",
+        "Three zones are too few; a fourth zone would close the gap",
+        "Each zone was too busy to take the others' traffic"
       ],
       "correct": [
-        3
+        1
       ],
-      "explanation": "The invoice holds a credit the card cannot know; allocating the invoice passes it to the teams in proportion to their use.",
+      "explanation": "Parallel copies help only against failures they do not share. A region outage is shared by every zone in it.",
       "misconceptions": [
-        "Hides a gap instead of explaining it: a fudge line makes the next month's gap invisible too",
-        "Updates a card that was right: the provider's prices did not change in August",
-        "Blames tags for a pricing gap: tags decide who pays, not how much",
-        ""
+        "Blames the arithmetic: the formula is right for copies that fail independently",
+        "",
+        "Adds copies inside the same failure domain: a fourth zone fails with the other three",
+        "Confuses capacity with availability: a busy zone is slow, not down"
       ],
       "lo": [
         "LO4"
       ],
       "day": 3,
       "session": 4,
-      "slide": "check-showback",
+      "slide": "check-resilience",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -431,12 +431,12 @@
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "Asas moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?",
+      "prompt": "The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?",
       "options": [
         "Revoking that team's key when its rate spikes, under per-team budgets",
-        "A cap on each team's share of the Ministry-hosted model",
+        "A cap on each team's share of the ministry-hosted model",
         "A larger shared budget for the hour",
-        "A showback that names the planning team"
+        "A monthly cost report that names the planning team"
       ],
       "correct": [
         0
@@ -638,6 +638,36 @@
       "timer": 30
     },
     {
+      "id": "d1-scenario-driver",
+      "type": "single",
+      "prompt": "Notes from interviews for a building-permits assistant:\nSponsor: first-year run cost may not exceed SAR 1.2 million;\nData office: applicant files are Restricted and stay in the Kingdom;\nContact-centre lead: about 40% of 6,000 weekly calls ask which documents a permit needs;\nEngineering lead: the team would like to keep the web framework it knows.\nWhich statement should become a scenario with a measure that the design is tested against, rather than a constraint or a concern?",
+      "options": [
+        "The sponsor's: the cap becomes a scenario that measures each month's spend against it",
+        "The data office's: hosting in the Kingdom becomes a scenario traded against latency",
+        "The engineering lead's: the familiar framework becomes a scenario the design must maximise",
+        "The contact-centre lead's: a goal the design must reach, measured as questions answered"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The documents question is a goal the system exists to meet, so it gets a scenario with a measure. The cap and the hosting rule are decisions already taken that bound every option; a preference is a concern to weigh.",
+      "misconceptions": [
+        "A cap is a decision already taken: it bounds every option and is recorded as a constraint",
+        "A legal and policy rule is not traded: every option must meet it",
+        "A preference is a concern to weigh, not a quality the system delivers to users",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d1-measure-oversight",
       "type": "single",
       "prompt": "Which response measure turns the inspectors' concern (only an inspector approves) into a testable scenario?",
@@ -698,6 +728,36 @@
       "timer": 30
     },
     {
+      "id": "d1-p95-reading",
+      "type": "single",
+      "prompt": "A latency scenario says: an engineering office asks a question in working hours, and the complete answer arrives within 3,000 ms at the 95th percentile (p95). The pilot report shows:\nRequests: 400, of them 260 in working hours;\nMean latency, all requests: 1,900 ms;\np95 latency, all requests: 2,900 ms;\np95 latency, working hours only: 3,400 ms;\np99 latency, all requests: 6,100 ms.\nWhat does the report say about the scenario?",
+      "options": [
+        "It passes: the mean of 1,900 ms is well inside the 3,000 ms target",
+        "It passes: p95 over all 400 requests is 2,900 ms, inside the 3,000 ms target",
+        "It fails: in the working hours that the scenario names, p95 is 3,400 ms against 3,000",
+        "It fails only because of p99: 6,100 ms is twice the 3,000 ms target"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The scenario's stimulus is working hours, so the measure is the p95 of the 260 working-hour requests: 3,400 ms against 3,000. Quiet hours pull the overall p95 down to 2,900 ms; the mean says nothing about the slowest 5%.",
+      "misconceptions": [
+        "Reads the mean: the scenario names the 95th percentile, which slow requests decide",
+        "Measures a different stimulus: quiet hours outside the scenario pull the overall p95 down",
+        "",
+        "Reads the wrong percentile: the scenario names p95, not p99"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d1-flow-level",
       "type": "single",
       "prompt": "A summary job combines published zoning maps with the names and mobile numbers of engineering office contacts. Under the highest-level principle, what is the job's output?",
@@ -716,6 +776,36 @@
         "",
         "Thinks combining raises the level by itself",
         "Ignores that data is classified when it is created"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d1-combined-level",
+      "type": "single",
+      "prompt": "A permits assistant builds each prompt from two sources: a clause of the public building code (Public) and the status of the applicant's file (Restricted). The ministry's placement rule allows Public data at its data centre, in a cloud region in the Kingdom or with a provider abroad. It allows Restricted data only at its data centre or in a cloud region in the Kingdom. Where may the combined prompt be processed?",
+      "options": [
+        "Anywhere the rule allows Public data, since most of the prompt's words are Public",
+        "Only at the ministry's data centre, since combining two levels raises the result to Secret",
+        "With the provider abroad, if its contract says it will not train on the prompts",
+        "At the ministry's data centre or in a cloud region in the Kingdom, as Restricted data"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Data that combines levels takes the highest level it contains, here Restricted, so the rule for Restricted data applies.",
+      "misconceptions": [
+        "Classifies by the share of text: a combination takes the highest level it contains",
+        "Combining takes the highest level present; it does not raise it further",
+        "A contract term does not change where the rule lets Restricted data go",
+        ""
       ],
       "lo": [
         "LO2"
@@ -788,6 +878,36 @@
       "timer": 30
     },
     {
+      "id": "d1-hop-budget",
+      "type": "single",
+      "prompt": "One request to the assistant, traced hop by hop, with p95 (95th-percentile) latency and cost:\nPortal: 50 ms;\nOrchestrator: 80 ms;\nIndex search: 250 ms; SAR 0.001;\nReranker: 300 ms; SAR 0.004;\nAnswer model: 2,600 ms; SAR 0.0335;\nLog write: 40 ms.\nThe budgets are 4,000 ms at p95, taken as the sum of the hops' p95 values, and SAR 0.05 per answer. A team proposes a second call to the same model to check each answer before it is sent; the check takes about as long and costs about as much as the answer call. Which budgets does the change break?",
+      "options": [
+        "Only latency: about 5,920 ms, and the check adds no cost because it reuses the prompt",
+        "Both: about 5,920 ms against 4,000, and about SAR 0.072 against 0.05",
+        "Only cost: about SAR 0.072, because the check runs at the same time as the answer",
+        "Neither: the check replaces the reranker, so its time and cost cancel out"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The path is 3,320 ms and SAR 0.0385 today. A second model call after the answer adds 2,600 ms and SAR 0.0335: 5,920 ms and SAR 0.072.",
+      "misconceptions": [
+        "Forgets that the second call is paid for its own tokens",
+        "",
+        "A check of the answer can only start once the answer exists",
+        "Assumes a removal the proposal does not make; and the check costs more than the reranker"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d2-pattern-letters",
       "type": "single",
       "prompt": "The inspections team wants its standard letters drafted in the house style from inspector notes; 9,000 approved letters exist. The building code changes monthly. What does fine-tuning give them, and what must still come from elsewhere?",
@@ -818,12 +938,42 @@
       "timer": 30
     },
     {
+      "id": "d2-pattern-reports",
+      "type": "single",
+      "prompt": "A municipality receives about 3,000 citizen reports a day, such as broken street lights or blocked drains. Each must go to one of 8 departments within a day. Staff have labelled 20,000 past reports by department, and the categories have not changed in 2 years. Which pattern fits this need best?",
+      "options": [
+        "A generative model prompted with the 8 department names, since it needs no training",
+        "An agent that reads each report and calls tools to file it in the right system",
+        "Retrieval over past reports, with a generated answer for each new one",
+        "A text classifier trained on the labelled reports, with unsure cases sent to staff"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A fixed choice among 8 stable categories with 20,000 labels is a classification. A trained classifier is cheap per report, and unsure cases can go to people.",
+      "misconceptions": [
+        "Ignores 20,000 labels and pays a model call for each of 3,000 reports a day",
+        "Adds planning and tool calls to a single fixed choice among 8",
+        "Retrieval with generation answers questions from documents; routing is a classification",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d2-unanswered-cost",
       "type": "single",
       "prompt": "Option O3 has the lowest build and run cost but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
       "options": [
         "Its build cost is paid every year",
-        "Unanswered questions become calls the Ministry also pays for",
+        "Unanswered questions become calls the ministry also pays for",
         "Non-generative systems need more servers",
         "Its token price is higher"
       ],
@@ -850,7 +1000,7 @@
     {
       "id": "d2-sensitivity",
       "type": "single",
-      "prompt": "Doubling the token price moves O1's three-year total by 3%; the high volume forecast moves it by 58%. What belongs in the decision's review trigger?",
+      "prompt": "Doubling the token price moves O1's three-year total by 3%; the high volume forecast moves it by 54%. What belongs in the decision's review trigger?",
       "options": [
         "The token price only",
         "A monthly request volume, then the price",
@@ -866,6 +1016,66 @@
         "",
         "Build is spent and cannot reopen the decision",
         "A cheapest option today can stop being cheapest; that is what triggers are for"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d2-tco-lines",
+      "type": "single",
+      "prompt": "Three-year cost lines for one option:\nBuild: SAR 600,000 in year 1;\nRun: SAR 90,000 a year;\nPeople: 1.5 full-time staff at SAR 420,000 a year each;\nTokens: SAR 50,000 a year;\nExit: SAR 300,000 at the end of year 3.\nWhat is the three-year cost of ownership, and which line should the sensitivity analysis vary first?",
+      "options": [
+        "SAR 2.91 million, and tokens first, since their price changes most often",
+        "SAR 3.21 million, and people first, at about 59% of the total",
+        "SAR 1.32 million, and build first, as the largest line",
+        "SAR 1.95 million, and people first, at one year of salaries"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "600,000 + 3 × 90,000 + 3 × 630,000 + 3 × 50,000 + 300,000 = SAR 3.21 million. People are 1.89 million of it, about 59%; tokens are about 5%.",
+      "misconceptions": [
+        "Leaves out the exit line, and tests a line that is 5% of the total",
+        "",
+        "Leaves out the people, as a usage bill does",
+        "Counts the team for one year of three"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d2-crossover-gap",
+      "type": "single",
+      "prompt": "A cost engineer compares two ways to run the permits assistant's model at double today's token price. Paying a provider in the Kingdom per token costs about SAR 0.067 a request. Hosting an open-weight model on the ministry's servers costs SAR 200,000 a year for each server, and one server handles 450,000 requests a month. On running cost alone, self-hosting matches per-token pricing at about 250,000 requests a month. The architect's three-year model adds a build cost SAR 500,000 higher and half a person more each year for self-hosting, and a lower cost to leave; it puts the crossover at about 810,000. Today's volume is 300,000 requests a month and grows slowly. What should the decision record say?",
+      "options": [
+        "Self-host now, since 300,000 requests a month is above the 250,000 break-even",
+        "Stay with per-token pricing, and reopen the decision before volume reaches 810,000 a month",
+        "Discard the cost engineer's figure, because the architect's model replaces it",
+        "Self-host now, and move back to per-token pricing if volume stays below 810,000"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Both figures are right for their scope. The running-cost break-even leaves out the larger build and the extra staff; with them, self-hosting wins only near 810,000, so the trigger sits below that.",
+      "misconceptions": [
+        "Uses running cost only: the build and staff that self-hosting needs are left out",
+        "",
+        "Both figures are right for their scope; the gap between them is the build and the team",
+        "Pays the larger build and team now for a volume years away, and moving back costs an exit"
       ],
       "lo": [
         "LO3"
@@ -968,6 +1178,36 @@
       "timer": 30
     },
     {
+      "id": "d2-exit-terms",
+      "type": "single",
+      "prompt": "Exit factors for a hosted model option, at SAR 30,000 per person-month:\nPrompts and tool definitions in the provider's own format: 3 person-months;\nDocuments indexed in the provider's store, with no bulk export: 5 person-months to rebuild;\nEvaluation results kept only in the provider's console: 1 person-month;\nTwo-year minimum term: early-exit fee of SAR 200,000.\nThe ministry may have to leave in year 1 if the provider's terms change. Which contract term, agreed now, lowers the exit cost the most?",
+      "options": [
+        "A bulk export of the index in an open format, which saves about SAR 150,000",
+        "A standard format for prompts and tools, which saves about SAR 90,000",
+        "No minimum term, which removes the SAR 200,000 fee",
+        "An export of evaluation results, which saves about SAR 30,000"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The four lines cost SAR 90,000, 150,000, 30,000 and 200,000. An exit in year 1 pays the fee, the largest of them.",
+      "misconceptions": [
+        "Saves less than the fee, which any exit in the first 2 years pays",
+        "Picks the most visible lock-in, not the largest",
+        "",
+        "Saves the smallest line of the four"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d2-adr-trigger",
       "type": "single",
       "prompt": "Which review trigger can fire?",
@@ -993,6 +1233,36 @@
       "day": 2,
       "session": 4,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d2-record-revision",
+      "type": "single",
+      "prompt": "A decision record says: host the assistant's model with a provider in the Kingdom, because it is cheapest over 3 years. Its consequences list three benefits and no drawbacks. Its review trigger reads: revisit if the situation changes. The options paper showed that the ranking flips if the exit-cost weight rises from 0.10 to 0.13, or if volume reaches 810,000 requests a month. What should the reviewer ask for?",
+      "options": [
+        "Name the fragile ranking as a drawback, and a trigger of 600,000 requests a month in the logs",
+        "Add a fourth option, so that the record shows that more alternatives were weighed",
+        "Add the roles of everyone who approved it, so that the decision has clear owners",
+        "Replace the record with a new one each quarter, so that it never goes stale"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A record a reviewer can trust names its drawbacks and a trigger that a measurement can fire, below the volume at which the ranking flips.",
+      "misconceptions": [
+        "",
+        "Adds options instead of fixing the missing drawbacks and the trigger",
+        "Owners matter, and the record still cannot be reopened by anything measured",
+        "Rewrites by calendar instead of by a measured trigger"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1028,9 +1298,39 @@
       "timer": 30
     },
     {
+      "id": "d3-demand-phase",
+      "type": "single",
+      "prompt": "A demand matrix from 6 months of usage across nine product teams:\nModel gateway with keys and logs: needed by 9 of 9 teams;\nRetrieval over documents: 6 of 9 teams;\nSpeech to text: 2 of 9 teams;\nModel fine-tuning: 1 of 9 teams, once a year.\nThe platform team has capacity for 2 shared services in the first phase. What should the first phase build?",
+      "options": [
+        "The gateway and retrieval as shared services, with a documented paved road for the other two",
+        "Fine-tuning and speech first, because the teams that need them cannot build them alone",
+        "All four as shared services, each built to half its planned scope",
+        "Only the gateway, and let each team build its own retrieval"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Build first what most teams need: the gateway serves 9 teams and retrieval 6. The rest get a documented route until demand grows.",
+      "misconceptions": [
+        "",
+        "Serves 3 teams of 9 first and leaves the gateway that all 9 need",
+        "Ignores the stated capacity of 2 and finishes none of the four",
+        "Leaves 6 teams to build the same service six times"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d3-admit",
       "type": "single",
-      "prompt": "A candidate model tops a public leaderboard, has no evaluation on the Ministry's Arabic set, and its licence forbids production use. What does admission decide?",
+      "prompt": "A candidate model tops a public leaderboard, has no evaluation on the ministry's Arabic set, and its licence forbids production use. What does admission decide?",
       "options": [
         "Admit it for Public data only",
         "Reject it on the licence, and ask for Arabic evidence if it is proposed again",
@@ -1040,7 +1340,7 @@
       "correct": [
         1
       ],
-      "explanation": "Admission rests on the licence and the Ministry's own evaluations; a leaderboard is neither.",
+      "explanation": "Admission rests on the licence and the ministry's own evaluations; a leaderboard is neither.",
       "misconceptions": [
         "Data level does not cure a licence that forbids production use",
         "",
@@ -1118,14 +1418,75 @@
       "timer": 30
     },
     {
+      "id": "d3-gateway-label",
+      "type": "single",
+      "prompt": "Four entries from the platform gateway's log:\nR1: team T02; data Public; model hosted abroad; forwarded;\nR2: team T05; data Restricted; model in a cloud region in the Kingdom; forwarded;\nR3: team T07; file marked Restricted in the register; caller's header says Public; model hosted abroad; forwarded;\nR4: team T03; data Secret; model in a cloud region in the Kingdom; refused.\nThe rule allows Restricted data only at ministry sites or in the Kingdom, and Secret data only at ministry sites. Which entry shows a defect in the gateway's design?",
+      "options": [
+        "R4: the gateway refused a model that is hosted in a cloud region in the Kingdom",
+        "R1: the gateway sent data to a model that is hosted abroad",
+        "R3: the gateway trusted the caller's label instead of the register",
+        "R2: the gateway forwarded Restricted data to a cloud model"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A gateway that enforces placement must take the level from the register or the content, not from a header the caller sets. R1, R2 and R4 follow the rule.",
+      "misconceptions": [
+        "Secret data may be processed only at ministry sites, so the refusal is right",
+        "The rule lets Public data go abroad",
+        "",
+        "The rule allows Restricted data in a cloud region in the Kingdom"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d3-admission-evidence",
+      "type": "multi",
+      "prompt": "A team asks to admit a new model to the platform's catalogue for Restricted use. The request includes:\nPublic leaderboard: rank 4 of 60, on English tasks;\nLicence: commercial use allowed;\nVendor statement: enterprise-grade security;\nHosting: the vendor's choice of region, not stated in the contract.\nWhich TWO pieces of evidence must be added before the model is admitted? (Choose TWO.)",
+      "options": [
+        "A latency test from the vendor's region abroad, against the ministry's 4,000 ms budget",
+        "Results on the ministry's own Arabic and English test sets, against the admission threshold",
+        "A model card from the vendor listing the languages the model was trained on",
+        "A contract term that fixes hosting in a region inside the Kingdom"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Admission rests on evidence the platform can check: the model's quality on the ministry's own questions, and a binding hosting location that Restricted data allows.",
+      "misconceptions": [
+        "Measures from a region that Restricted data may not use; the hosting place is still open",
+        "",
+        "A list of training languages is a claim; only results on the ministry's own questions show quality",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d3-tenancy",
       "type": "single",
       "prompt": "Under one shared key and budget, a leaked key at one team cuts every team off paid models. Which change contains the leak to that team?",
       "options": [
         "A larger shared budget",
-        "A cap on each team's share of the Ministry-hosted model",
+        "A cap on each team's share of the ministry-hosted model",
         "A key and budget per team, with revocation of a key that spikes",
-        "A fallback to the Ministry-hosted model"
+        "A fallback to the ministry-hosted model"
       ],
       "correct": [
         2
@@ -1148,53 +1509,174 @@
       "timer": 30
     },
     {
-      "id": "d3-reconcile",
+      "id": "d3-tenancy-case",
       "type": "single",
-      "prompt": "A showback priced with the platform's price card is 10.9% above the provider's September invoice after a price cut. What makes the showback reconcile every month?",
+      "prompt": "Nine teams share one account with a provider in the Kingdom, limited to 2 million tokens a minute. One morning the reports team started a batch job that used 85% of the limit for 3 hours. During those hours the permits assistant and four other services received rate-limit errors (HTTP 429), and the contact centre took 600 extra calls. The platform has no budget this year for separate accounts per team. The finance and cost lead asks for a control that keeps one team's surge inside that team. Which control should the platform add?",
       "options": [
-        "Allocate each invoice line to the usage it covers",
-        "Update the price card each quarter",
-        "Add the difference to an 'other' line",
-        "Ask the teams to tag every call"
+        "A higher account limit from the provider, so the next batch job fits beside the others",
+        "A separate provider account for each of the 9 teams",
+        "Per-team token quotas at the gateway, with unused share lent to others under a cap",
+        "An alert to the platform team when rate-limit errors rise above 1%"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "Allocating the invoice reproduces what the Ministry pays, including credits and price changes.",
+      "explanation": "A quota per team at the gateway keeps a surge inside the team that caused it, and lending unused share keeps the limit used. It needs no new accounts.",
       "misconceptions": [
+        "Raises the ceiling that the next surge fills; nothing keeps it inside the team",
+        "Contains the surge, at a cost that the stated budget does not cover",
         "",
-        "Still drifts between updates and misses credits",
-        "Hides the gap instead of explaining it",
-        "Tags decide who pays, not how much"
+        "Detects the incident; it does not contain it"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d3-series-path",
+      "type": "single",
+      "prompt": "A request to the assistant passes through four parts, and each must work: the gateway (99.95% available), the retrieval service (99.9%), the model endpoint (99.8%) and the log store (99.95%). Their failures are independent. What availability can the path offer at best, and about how many minutes is that down in a 30-day month?",
+      "options": [
+        "About 99.80%, or about 86 minutes down in a 30-day month",
+        "About 99.90%, or about 43 minutes down in a 30-day month",
+        "About 99.60%, or about 17 minutes down in a 30-day month",
+        "About 99.60%, or about 173 minutes down in a 30-day month"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Parts in series multiply: 0.9995 × 0.999 × 0.998 × 0.9995 = 0.9960. A 30-day month has 43,200 minutes, and 0.40% of it is about 173.",
+      "misconceptions": [
+        "Takes the weakest part for the path: parts in series multiply",
+        "Averages availabilities instead of multiplying them",
+        "Right availability, wrong conversion: 0.40% of 43,200 minutes is about 173, not 17",
+        ""
       ],
       "lo": [
         "LO4"
       ],
       "day": 3,
       "session": 4,
-      "level": "evaluate",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "d3-alloc-key",
+      "id": "d3-rpo-plan",
       "type": "single",
-      "prompt": "The data centre's fixed cost is shared by tokens and the contact team, whose speech model counts many tokens per call, gets 71% of it; by requests it would get 24%. What should the architect do?",
+      "prompt": "Two data stores are copied to a second ministry site. The decision log may lose no record in a failover; the conversation store may lose up to 10 minutes. Synchronous copying adds about 8 ms to every write; asynchronous copying adds nothing and lags up to 3 minutes. The latency budget is 4,000 ms at the 95th percentile. Which plan meets both recovery point objectives at the lowest cost in latency?",
       "options": [
-        "Use tokens, since it is the default",
-        "Use whichever share the contact team accepts",
-        "Split the difference at 47%",
-        "Choose the key that best tracks server time, measure it, and record the choice"
+        "Copy the decision log synchronously and the conversation store asynchronously",
+        "Copy both asynchronously, since a 3-minute lag is short for any store",
+        "Copy both synchronously, since 8 ms is small against 4,000 ms",
+        "Copy the conversation store synchronously and the decision log asynchronously"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The log's recovery point objective is zero, so only synchronous copying meets it. The conversation store allows 10 minutes, so a 3-minute lag meets it without the extra 8 ms.",
+      "misconceptions": [
+        "",
+        "Loses up to 3 minutes of a log that may lose none",
+        "Meets both, and pays the delay on writes that do not need it",
+        "Swaps the targets: the log is the store that may lose nothing"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d3-rpo-meaning",
+      "type": "single",
+      "prompt": "A data store at the ministry has a recovery point objective (RPO) of 5 minutes and a recovery time objective (RTO) of 30 minutes. What does the 5-minute RPO limit?",
+      "options": [
+        "How long the store may stay unavailable after a failure before service must return",
+        "The delay that copying to the second site may add to each write in the store",
+        "The share of the year in which the store must be available to the services that read it",
+        "The recent writes a failover may lose: at most those of the 5 minutes before the failure"
       ],
       "correct": [
         3
       ],
-      "explanation": "The allocation key is a decision with consequences; it is measured and recorded, not defaulted.",
+      "explanation": "The RPO limits data loss, counted back in time from the failure; with asynchronous copying, the lag must stay under it. How long the store may be down is the RTO, 30 minutes here. The delay added to writes and the availability over a year are other measures.",
       "misconceptions": [
-        "A default is not a reason",
-        "Negotiation is not measurement",
-        "Averages two keys without a reason for either",
+        "Describes the recovery time objective, not the recovery point objective",
+        "Confuses the price of synchronous copying with the target it serves",
+        "Confuses a recovery target with an availability target over the year",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d3-parallel-assumption",
+      "type": "single",
+      "prompt": "Two copies of the answer model run in different zones, and each is available 99.9% of the year. The parallel formula gives 1 − 0.001 × 0.001 = 99.9999%. Which assumption must hold for that figure to be true?",
+      "options": [
+        "The two copies fail independently, and traffic moves to the surviving copy at once",
+        "The two copies run in the same zone, so that traffic can move between them quickly",
+        "Each copy restarts by itself within one minute of any failure it meets",
+        "The two copies serve the same model version, so that their answers agree"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Multiplying the chances of being down is valid only when the copies do not fail for the same reason and the switch takes no time. A shared region, a shared dependency or a slow failover breaks the figure, as the year of outages in Lab 3.4 shows.",
+      "misconceptions": [
+        "",
+        "Puts both copies in one failure domain, so they fail together and the formula no longer holds",
+        "The formula takes each copy's availability as given; how fast it restarts is already inside the 99.9%",
+        "Matching versions keeps answers consistent; it does not decide whether the service answers at all"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d3-region-case",
+      "type": "multi",
+      "prompt": "The ministry's permits assistant has an answer model that runs in three zones of a cloud region in the Kingdom. Its own services run at the ministry's main site, with a warm standby at a second site. Scenario R1 asks for 99.95% availability over the year and no interruption longer than 30 minutes. Last year the region was down twice, for 150 and 190 minutes, and both times the model stopped answering. In the one real failover to the second site, switching took 45 minutes against 20 in the design. Prompts carry application status and are Restricted; the ministry's rule keeps Restricted data at ministry sites or in a cloud region in the Kingdom. A provider offers a fallback model abroad for SAR 6,000 a month. Which TWO changes should the architect make? (Choose TWO.)",
+      "options": [
+        "Take the provider's fallback abroad, the cheapest way to cover a region outage",
+        "Add a fourth zone in the same region, so that one more copy covers the outage",
+        "Add a smaller fallback model at the second site, used when the whole region is down",
+        "Rehearse the failover twice a year and fix its steps until it takes under 30 minutes"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "The region outages need a copy outside the region that the rule allows: the second site. The 45-minute switch breaks the 30-minute limit until a rehearsed failover proves it shorter.",
+      "misconceptions": [
+        "Restricted prompts may not leave the Kingdom under the ministry's rule",
+        "A fourth zone fails with the region, like the other three",
+        "",
         ""
       ],
       "lo": [
@@ -1268,6 +1750,36 @@
       "timer": 30
     },
     {
+      "id": "d4-golden-quick",
+      "type": "single",
+      "prompt": "A golden-path template creates a retrieval service with an evaluation gate, a classification check and tracing switched on. In 6 months, 7 of 9 teams used it. The other 2 teams copied an older service, which took them 1 day instead of the template's 3, and skipped the evaluation gate. Which change follows the golden-path idea?",
+      "options": [
+        "Switch the gates off by default, so the template is as quick as copying",
+        "Make the template the quickest route to a deployed service, with its gates already passing",
+        "Forbid copying old services in the platform's written policy",
+        "Review the two teams' services once a quarter and report the gaps"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A golden path makes the compliant way the easy way. If copying is faster, teams copy; the fix is a faster path that keeps its gates.",
+      "misconceptions": [
+        "Buys speed by dropping the controls the path exists to carry",
+        "",
+        "A rule with a slower compliant path gets bypassed",
+        "Finds the gap months later and leaves the slow path slow"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d4-fallback",
       "type": "single",
       "prompt": "A design sends Restricted photos to a vision model hosted in the Kingdom, with an external model as its fallback. A placement check looks only at each flow's destination. What happens?",
@@ -1330,7 +1842,7 @@
     {
       "id": "d4-drift-codify",
       "type": "single",
-      "prompt": "A weekly comparison of Asas's declared settings with the running gateway finds the contracts team's rate limit at 90 calls a minute; the reviewed file says 60. The change was made by hand in a deadline week, under an emergency ticket the platform owner approved. What should the platform team do now?",
+      "prompt": "A weekly comparison of the platform's declared settings with the running gateway finds the contracts team's rate limit at 90 calls a minute; the reviewed file says 60. The change was made by hand in a deadline week, under an emergency ticket the platform owner approved. What should the platform team do now?",
       "options": [
         "Write 90 into the declared file through a reviewed change, then apply it",
         "Apply the declared file again, so the limit returns to 60",
@@ -1353,6 +1865,36 @@
       "day": 4,
       "session": 2,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d4-fitness-fallback",
+      "type": "single",
+      "prompt": "A design file for one service:\nService: S-4; classification: Restricted;\nPrimary model: hosted in a cloud region in the Kingdom;\nFallback model: hosted by a provider abroad, used when the primary fails;\nEvaluation: run before every deployment.\nBoth fitness checks in the pipeline pass: every service runs its evaluation before deployment, and every primary model is allowed for the service's classification. Which change to the checks catches the problem?",
+      "options": [
+        "Check every model the design can call, fallbacks included, against the classification",
+        "Run the evaluation check twice, before and after each deployment",
+        "Check that the primary model has been admitted to the catalogue",
+        "Add a third check that every design names a fallback model"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The fallback sends Restricted data abroad when the primary fails. A check that reads only the primary model cannot see it.",
+      "misconceptions": [
+        "",
+        "Strengthens a check that already passes; the flaw is in placement",
+        "Checks the model that is already allowed and misses the fallback",
+        "This design already names one; the flaw is where the fallback runs"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 2,
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1418,6 +1960,36 @@
       "timer": 30
     },
     {
+      "id": "d4-tradeoff-point",
+      "type": "single",
+      "prompt": "A reviewer records one measured change to a design:\nRetrieval depth: raised from 5 to 10 passages;\nAnswer quality: up 3 points on the evaluation set;\np95 latency: up 600 ms, to 3,700 ms against a budget of 4,000 ms;\nCost per answer: up SAR 0.004.\nIn an Architecture Tradeoff Analysis Method (ATAM) review, what is retrieval depth?",
+      "options": [
+        "A sensitivity point only: one quality depends on it, and the others do not",
+        "A trade-off point: one setting moves several qualities, some for the better and some for the worse",
+        "A risk: the change already breaks the latency budget",
+        "A non-risk: each change is small, so nothing needs recording"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Quality improves while latency and cost get worse with the same setting: that is a trade-off point, recorded with its measurements.",
+      "misconceptions": [
+        "Several qualities move with it, in opposite directions",
+        "",
+        "3,700 ms is inside 4,000 ms; nothing is broken yet",
+        "Small moves in several qualities at once are what a review records"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "d4-deviation",
       "type": "single",
       "prompt": "A deviation lets a team send photos the on-device detector passes as clean to an external model. Which record is complete?",
@@ -1436,6 +2008,36 @@
         "Has no end: it becomes the standard",
         "",
         "Refusing has a cost too, and the record must state it"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "d4-deviation-case",
+      "type": "single",
+      "prompt": "The reference design requires every model to be admitted to the catalogue, and Restricted data to stay in the Kingdom. The Personal Data Protection Law (PDPL) also limits transfers of personal data, such as faces, outside the Kingdom. Site photos are Restricted personal data until faces and plates are removed, and Public after. The inspections team asks for a 3-month deviation: send site photos to a vision model abroad, not yet admitted, until a model in the Kingdom passes admission. Its tool blurs faces and vehicle plates on the device, and 1,992 of 2,000 test photos came out clean. Without the deviation, 1,200 inspections a month wait 2 extra days. What should the architecture board decide?",
+      "options": [
+        "Approve for 3 months, if the gateway runs a second blur check and blocks any photo that fails",
+        "Approve without conditions, since 99.6% of the test photos came out clean",
+        "Refuse, because the reference design allows no exceptions of any kind",
+        "Approve for 3 months, if the team reports any face found in a photo afterwards"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A deviation is a time-boxed decision with conditions. Eight photos in 2,000 still showed faces, so a second check must stop them before they leave the Kingdom; only photos that pass it are Public.",
+      "misconceptions": [
+        "",
+        "8 photos in 2,000 would still send faces abroad; the deviation needs a condition that stops them",
+        "Ignores 2 extra days for 1,200 inspections a month when a safe condition exists",
+        "Finds the faces after they have left the Kingdom; the condition must stop them before"
       ],
       "lo": [
         "LO6"

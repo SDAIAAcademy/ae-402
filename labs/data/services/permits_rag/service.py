@@ -1,4 +1,4 @@
-"""Muyassir's retrieval service, as the permits team wrote it for itself (synthetic).
+"""The permits assistant's retrieval service, as the permits team wrote it for itself (synthetic).
 
 Everything another team would change is hard-coded below. Evaluation is a script someone may run; nothing
 checks the classification of the model, and nothing is traced.
