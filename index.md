@@ -212,4 +212,4 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 SDAIA Academy · AI Engineering Track · AI Solution Architecture and Platform Design
 
-Course version 2027.3.0 · engine 1.0.3 · built 2026-12-15 · commit 3f65022
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 3f65022
