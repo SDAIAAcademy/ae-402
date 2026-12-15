@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+- Recall instead of re-teaching. Day 3, session 4: `nines-as-minutes` no longer teaches availability as minutes (the table of nines is removed). It recalls AE-403 (objectives and error budgets) in one line and keeps this course's decision: R1 leaves about 263 minutes a year, a single model copy at 99.9% spends twice that, parts in series spend it together, and only copies in other failure domains close the gap, so R1 removes topologies before price compares them. No figure, checkpoint, lab or question changed.
+
 ## 2027.3.0 (2026-12-14)
 
 - Replaced: day 3, session 4 "Who pays for which tokens" (cost attribution and showback, now taught in AE-312) with "Resilience across sites and zones": failure domains, availability in series and in parallel tested against a designed year of outages, recovery point and recovery time objectives per data store (NIST SP 800-34 Rev. 1), and the cheapest topology that meets an availability scenario among those the placement rule allows. Slides `failure-domains` to `check-resilience`; Lab 3.4 `D3_4_resilience.ipynb` replaces `D3_4_showback.ipynb`.

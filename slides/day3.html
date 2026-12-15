@@ -484,24 +484,21 @@ T3     = series(stack, model) = 99.99997%</code></pre>
 </section>
 
 <section class="slide" id="nines-as-minutes" data-lo="LO4" data-label="Nines as minutes">
-  <div class="kicker">Reading an availability target</div>
-  <h2>Each nine is a budget of minutes, and parts in series spend it together</h2>
+  <div class="kicker">Recall · AE-403, objectives and error budgets: a target is a budget of minutes</div>
+  <h2>R1 leaves about 263 minutes a year, and every part in series on the path spends them</h2>
   <div class="cols cols-2 mid">
-    <table class="t small">
-      <tr><th class="num">Availability</th><th class="num">Down in a year, min</th><th class="num">Down in 30 days, min</th></tr>
-      <tr><td class="num">99%</td><td class="num">5,256</td><td class="num">432</td></tr>
-      <tr><td class="num">99.9%</td><td class="num">526</td><td class="num">43</td></tr>
-      <tr class="hl"><td class="num">99.95%</td><td class="num">263</td><td class="num">22</td></tr>
-      <tr><td class="num">99.99%</td><td class="num">53</td><td class="num">4</td></tr>
-    </table>
+    <pre class="code s" data-file="R1 against the request path"><code class="language-text">R1      0.05% of 525,600 min  ≈ 263 min a year
+gateway 99.95%
+model   99.9%   alone ≈ 526 min a year
+path    0.9995 × 0.999 = 99.85%  ≈ 788 min a year</code></pre>
     <ul class="bullets small">
-      <li>A year has 525,600 minutes; a 30-day month has 43,200.</li>
-      <li>A gateway at 99.95% in front of a model at 99.9%: 0.9995 × 0.999 = 99.85%, about 788 minutes a year.</li>
-      <li>A path is never better than its weakest part, and each part added in series lowers it.</li>
+      <li>One model copy at 99.9% already spends twice what R1 allows.</li>
+      <li>Unless one copy beats 99.95% by itself, only copies in other failure domains close the gap.</li>
+      <li>So R1 removes topologies before price compares them.</li>
     </ul>
   </div>
-  <div class="callout note mt"><b>R1 allows about 263 minutes a year.</b> Every part on the request path shares that budget.</div>
-  <aside class="notes"><p>Work one line aloud: 0.05% of 525,600 is 262.8 minutes. Turning a percentage into minutes is the step most readers skip, and it is the step that makes a target arguable with a sponsor: "4 hours and 23 minutes a year" is easier to weigh than "99.95%". The error budget that follows from the same arithmetic is how AE-403 runs the service; here it decides which topology can meet R1 at all.</p></aside>
+  <div class="callout note mt"><b>The architect's question:</b> which copies, in which zones, sites or regions, bring the path under 263 minutes?</div>
+  <aside class="notes"><p>AE-403 owns this arithmetic (objectives and error budgets: a budget read as minutes of full outage, burn rates) and runs the service against it; do not teach it again. AE-402 does not require AE-403, so this is the one recap slide the alignment rule allows, and it carries no lab step of its own. A year has 525,600 minutes and a 30-day month 43,200; 0.05% of 525,600 is 262.8 minutes. Here the minutes have one job: deciding which topology can meet R1 at all, which the year of outages on the next slide tests.</p></aside>
 </section>
 
 <section class="slide" id="year-of-outages" data-lo="LO4" data-label="A year">
