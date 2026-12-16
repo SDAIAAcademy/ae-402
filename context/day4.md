@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Put evaluation, classification checks and tracing on by default
 - Make switching a gate off visible to the platform
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#golden-path] Make the compliant way the easiest way to start
 
 *Golden paths*
@@ -187,6 +189,8 @@ Turn the permits team's retrieval service into a Copier template whose questions
 - Write a check for a blocking evaluation gate before deployment
 - Write a placement check that follows fallbacks
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#fitness-function] A fitness function turns a sentence in a standard into a failing build
 
 *Fitness functions*
@@ -319,6 +323,8 @@ Write two checks over five teams' design files, one for a blocking evaluation ga
 - Prioritise scenarios in a utility tree
 - Tell risks, sensitivity points, trade-off points and non-compliance apart
 - Write a review report with a verdict a team can act on
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#atam] Review against prioritised scenarios, not against a checklist
 
@@ -455,6 +461,8 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 - Put numbers on what a deviation breaks and what refusing it costs
 - Decide a deviation with verifiable conditions, an expiry and reopen triggers
 - Explain a trade-off on one page for a sponsor
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#deviation] A deviation is a decision record with an expiry
 

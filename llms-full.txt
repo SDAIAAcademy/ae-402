@@ -75,6 +75,8 @@ In Colab, the first cell of each notebook clones the course and installs what is
 - Separate drivers, constraints, concerns and assumptions in a brief
 - Name the stakeholder who owns each concern
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#architects-loop] Architecture is a loop from drivers to decisions, then back
 
 *The architect's loop*
@@ -186,6 +188,8 @@ Sort twenty statements from the permits-assistant brief and three interview note
 - Write a scenario with its six parts and a measurable response
 - Express answer quality, privacy and human oversight as targets
 - Test a scenario against measurements
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#ai-attributes] Five attributes carry most of the permits assistant's risk
 
@@ -302,6 +306,8 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 - Derive placement constraints from classification and transfer rules
 - Find the flows a design must change
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#four-levels] Four levels, set by the impact of unauthorised disclosure
 
 *National data classification · recall from FN-106*
@@ -407,6 +413,8 @@ Complete the data inventory, give each of the permits assistant's fourteen flows
 - Generate context and container views from a model as code
 - Show hosting and classification on the views
 - Budget one request's latency and cost against the scenarios
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#c4-levels] Each view answers one question for one audience
 
@@ -575,6 +583,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Test a non-generative baseline on the same data as a generative one
 - Explain when a classical model serves a need better
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#six-patterns] Six patterns cover most of what the ministry's teams ask for
 
 *Patterns*
@@ -691,6 +701,8 @@ Match six case needs to patterns, train a classifier on 2,400 citizen reports on
 - Compare options per answered question and by where the money goes
 - Test the ranking against volume, staffing and token price
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#three-options] Three options, one of them without a generative model
 
 *The permits assistant's options*
@@ -798,6 +810,8 @@ Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forec
 - Price the exit of an option from its lock-in factors
 - Find the weight at which a weighted ranking flips
 - Write procurement requirements a reviewer can verify
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#where-lockin] Lock-in sits in the data and the contract, rarely in the model
 
@@ -919,6 +933,8 @@ Price each option's exit, fold it into the weighted score, find the weight that 
 - Write a decision record with drivers, options and consequences both ways
 - Set a review trigger someone can test
 - Challenge a peer's record for what a lint cannot see
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#why-records] A decision record is written for the architect who reopens it
 
@@ -1070,6 +1086,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Phase platform capabilities by shared demand
 - Spot in the logs what the platform should already prevent
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#platform-product] A platform's users are teams, and they can choose not to use it
 
 *The platform as a product*
@@ -1197,6 +1215,8 @@ Build a teams-by-capabilities matrix from six months of synthetic gateway logs a
 - Admit models on licence, evaluation and data-term evidence
 - Write catalogue entries with the highest level each model may receive
 - Make a gateway refuse Restricted data to an external model
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#admission] A model enters the catalogue on evidence, not on a leaderboard
 
@@ -1342,6 +1362,8 @@ Admit four of six candidate models on evidence, write their catalogue entries an
 - Cap a team's share of shared capacity
 - Contain leaked keys and runaway spend with keys and budgets per team
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#isolation-levels] Tenancy is a choice of what teams share and what each gets alone
 
 *Tenancy*
@@ -1469,6 +1491,8 @@ Replay an hour with a leaked key, a noisy neighbour and a runaway agent under th
 - Compute the availability of a request path in series and in parallel, and test it against a year of outages
 - Set recovery point and recovery time objectives per data store and check a replication plan against them
 - Choose the cheapest topology that meets an availability scenario among those the placement rule allows
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#failure-domains] Zones, a region and each site fail as units; the architect places copies across them
 
@@ -1664,6 +1688,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Put evaluation, classification checks and tracing on by default
 - Make switching a gate off visible to the platform
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#golden-path] Make the compliant way the easiest way to start
 
 *Golden paths*
@@ -1798,6 +1824,8 @@ Turn the permits team's retrieval service into a Copier template whose questions
 - Write a check for a blocking evaluation gate before deployment
 - Write a placement check that follows fallbacks
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#fitness-function] A fitness function turns a sentence in a standard into a failing build
 
 *Fitness functions*
@@ -1930,6 +1958,8 @@ Write two checks over five teams' design files, one for a blocking evaluation ga
 - Prioritise scenarios in a utility tree
 - Tell risks, sensitivity points, trade-off points and non-compliance apart
 - Write a review report with a verdict a team can act on
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#atam] Review against prioritised scenarios, not against a checklist
 
@@ -2066,6 +2096,8 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 - Put numbers on what a deviation breaks and what refusing it costs
 - Decide a deviation with verifiable conditions, an expiry and reopen triggers
 - Explain a trade-off on one page for a sponsor
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#deviation] A deviation is a decision record with an expiry
 

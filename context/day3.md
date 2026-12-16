@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Phase platform capabilities by shared demand
 - Spot in the logs what the platform should already prevent
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#platform-product] A platform's users are teams, and they can choose not to use it
 
 *The platform as a product*
@@ -180,6 +182,8 @@ Build a teams-by-capabilities matrix from six months of synthetic gateway logs a
 - Admit models on licence, evaluation and data-term evidence
 - Write catalogue entries with the highest level each model may receive
 - Make a gateway refuse Restricted data to an external model
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#admission] A model enters the catalogue on evidence, not on a leaderboard
 
@@ -325,6 +329,8 @@ Admit four of six candidate models on evidence, write their catalogue entries an
 - Cap a team's share of shared capacity
 - Contain leaked keys and runaway spend with keys and budgets per team
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#isolation-levels] Tenancy is a choice of what teams share and what each gets alone
 
 *Tenancy*
@@ -452,6 +458,8 @@ Replay an hour with a leaked key, a noisy neighbour and a runaway agent under th
 - Compute the availability of a request path in series and in parallel, and test it against a year of outages
 - Set recovery point and recovery time objectives per data store and check a replication plan against them
 - Choose the cheapest topology that meets an availability scenario among those the placement rule allows
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#failure-domains] Zones, a region and each site fail as units; the architect places copies across them
 

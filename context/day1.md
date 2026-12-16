@@ -59,6 +59,8 @@ In Colab, the first cell of each notebook clones the course and installs what is
 - Separate drivers, constraints, concerns and assumptions in a brief
 - Name the stakeholder who owns each concern
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#architects-loop] Architecture is a loop from drivers to decisions, then back
 
 *The architect's loop*
@@ -170,6 +172,8 @@ Sort twenty statements from the permits-assistant brief and three interview note
 - Write a scenario with its six parts and a measurable response
 - Express answer quality, privacy and human oversight as targets
 - Test a scenario against measurements
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#ai-attributes] Five attributes carry most of the permits assistant's risk
 
@@ -286,6 +290,8 @@ Rewrite the brief's vague targets, write five scenarios for answer quality, late
 - Derive placement constraints from classification and transfer rules
 - Find the flows a design must change
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#four-levels] Four levels, set by the impact of unauthorised disclosure
 
 *National data classification · recall from FN-106*
@@ -391,6 +397,8 @@ Complete the data inventory, give each of the permits assistant's fourteen flows
 - Generate context and container views from a model as code
 - Show hosting and classification on the views
 - Budget one request's latency and cost against the scenarios
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#c4-levels] Each view answers one question for one audience
 

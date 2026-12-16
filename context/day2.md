@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Test a non-generative baseline on the same data as a generative one
 - Explain when a classical model serves a need better
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#six-patterns] Six patterns cover most of what the ministry's teams ask for
 
 *Patterns*
@@ -169,6 +171,8 @@ Match six case needs to patterns, train a classifier on 2,400 citizen reports on
 - Compare options per answered question and by where the money goes
 - Test the ranking against volume, staffing and token price
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#three-options] Three options, one of them without a generative model
 
 *The permits assistant's options*
@@ -276,6 +280,8 @@ Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forec
 - Price the exit of an option from its lock-in factors
 - Find the weight at which a weighted ranking flips
 - Write procurement requirements a reviewer can verify
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#where-lockin] Lock-in sits in the data and the contract, rarely in the model
 
@@ -397,6 +403,8 @@ Price each option's exit, fold it into the weighted score, find the weight that 
 - Write a decision record with drivers, options and consequences both ways
 - Set a review trigger someone can test
 - Challenge a peer's record for what a lint cannot see
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#why-records] A decision record is written for the architect who reopens it
 

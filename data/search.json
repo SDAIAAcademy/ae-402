@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T13:43:06Z",
     "version": "2027.3.1",
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 1,
       "title": "The architect's loop for AI systems",
-      "text": "Session 1 The architect's loop for AI systems Describe the architect's loop and where an AI system adds steps to it Separate drivers, constraints, concerns and assumptions in a brief Name the stakeholder who owns each concern 01",
+      "text": "Session 1 The architect's loop for AI systems Describe the architect's loop and where an AI system adds steps to it Separate drivers, constraints, concerns and assumptions in a brief Name the stakeholder who owns each concern 01 Day 1 From requirements to architecture You are here Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 2,
       "title": "Quality attributes with numbers",
-      "text": "Session 2 Quality attributes with numbers Write a scenario with its six parts and a measurable response Express answer quality, privacy and human oversight as targets Test a scenario against measurements 02",
+      "text": "Session 2 Quality attributes with numbers Write a scenario with its six parts and a measurable response Express answer quality, privacy and human oversight as targets Test a scenario against measurements 02 Day 1 From requirements to architecture You are here Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 3,
       "title": "Regulation as a design constraint",
-      "text": "Session 3 Regulation as a design constraint Classify a data flow by the highest level it carries Derive placement constraints from classification and transfer rules Find the flows a design must change 03",
+      "text": "Session 3 Regulation as a design constraint Classify a data flow by the highest level it carries Derive placement constraints from classification and transfer rules Find the flows a design must change 03 Day 1 From requirements to architecture You are here Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 4,
       "title": "Views as code",
-      "text": "Session 4 Views as code Generate context and container views from a model as code Show hosting and classification on the views Budget one request's latency and cost against the scenarios 04",
+      "text": "Session 4 Views as code Generate context and container views from a model as code Show hosting and classification on the views Budget one request's latency and cost against the scenarios 04 Day 1 From requirements to architecture You are here Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -447,7 +447,7 @@
       "n": 4,
       "session": 1,
       "title": "Patterns and when each fits",
-      "text": "Session 1 Patterns and when each fits Match a need to a pattern with fit questions Test a non-generative baseline on the same data as a generative one Explain when a classical model serves a need better 01",
+      "text": "Session 1 Patterns and when each fits Match a need to a pattern with fit questions Test a non-generative baseline on the same data as a generative one Explain when a classical model serves a need better 01 Day 1 From requirements… Day 2 Options and decisions You are here Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -546,7 +546,7 @@
       "n": 15,
       "session": 2,
       "title": "Three-year cost of ownership",
-      "text": "Session 2 Three-year cost of ownership Build a three-year cost model with build, run, people, usage, unanswered work and exit Compare options per answered question and by where the money goes Test the ranking against volume, staffing and token price 02",
+      "text": "Session 2 Three-year cost of ownership Build a three-year cost model with build, run, people, usage, unanswered work and exit Compare options per answered question and by where the money goes Test the ranking against volume, staffing and token price 02 Day 1 From requirements… Day 2 Options and decisions You are here Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -627,7 +627,7 @@
       "n": 24,
       "session": 3,
       "title": "Lock-in and exit",
-      "text": "Session 3 Lock-in and exit Price the exit of an option from its lock-in factors Find the weight at which a weighted ranking flips Write procurement requirements a reviewer can verify 03",
+      "text": "Session 3 Lock-in and exit Price the exit of an option from its lock-in factors Find the weight at which a weighted ranking flips Write procurement requirements a reviewer can verify 03 Day 1 From requirements… Day 2 Options and decisions You are here Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -717,7 +717,7 @@
       "n": 34,
       "session": 4,
       "title": "Decision records",
-      "text": "Session 4 Decision records Write a decision record with drivers, options and consequences both ways Set a review trigger someone can test Challenge a peer's record for what a lint cannot see 04",
+      "text": "Session 4 Decision records Write a decision record with drivers, options and consequences both ways Set a review trigger someone can test Challenge a peer's record for what a lint cannot see 04 Day 1 From requirements… Day 2 Options and decisions You are here Day 3 The shared platform Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -843,7 +843,7 @@
       "n": 4,
       "session": 1,
       "title": "The platform is a product",
-      "text": "Session 1 The platform is a product Build a demand matrix from usage logs and a team survey Phase platform capabilities by shared demand Spot in the logs what the platform should already prevent 01",
+      "text": "Session 1 The platform is a product Build a demand matrix from usage logs and a team survey Phase platform capabilities by shared demand Spot in the logs what the platform should already prevent 01 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform You are here Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -951,7 +951,7 @@
       "n": 16,
       "session": 2,
       "title": "Catalogue, admission and the gateway",
-      "text": "Session 2 Catalogue, admission and the gateway Admit models on licence, evaluation and data-term evidence Write catalogue entries with the highest level each model may receive Make a gateway refuse Restricted data to an external model 02",
+      "text": "Session 2 Catalogue, admission and the gateway Admit models on licence, evaluation and data-term evidence Write catalogue entries with the highest level each model may receive Make a gateway refuse Restricted data to an external model 02 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform You are here Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 28,
       "session": 3,
       "title": "Tenancy and shared capacity",
-      "text": "Session 3 Tenancy and shared capacity Compare a shared and a per-team tenancy model under incidents Cap a team's share of shared capacity Contain leaked keys and runaway spend with keys and budgets per team 03",
+      "text": "Session 3 Tenancy and shared capacity Compare a shared and a per-team tenancy model under incidents Cap a team's share of shared capacity Contain leaked keys and runaway spend with keys and budgets per team 03 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform You are here Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1167,7 +1167,7 @@
       "n": 40,
       "session": 4,
       "title": "Resilience across sites and zones",
-      "text": "Session 4 Resilience across sites and zones Compute the availability of a request path in series and in parallel, and test it against a year of outages Set recovery point and recovery time objectives per data store and check a replication plan against them Choose the cheapest topology that meets an availability scenario among those the placement rule allows 04",
+      "text": "Session 4 Resilience across sites and zones Compute the availability of a request path in series and in parallel, and test it against a year of outages Set recovery point and recovery time objectives per data store and check a replication plan against them Choose the cheapest topology that meets an availability scenario among those the placement rule allows 04 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform You are here Day 4 Reference designs and reviews Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 4,
       "session": 1,
       "title": "Golden paths",
-      "text": "Session 1 Golden paths Turn a team's service into a template other teams generate from Put evaluation, classification checks and tracing on by default Make switching a gate off visible to the platform 01",
+      "text": "Session 1 Golden paths Turn a team's service into a template other teams generate from Put evaluation, classification checks and tracing on by default Make switching a gate off visible to the platform 01 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1428,7 +1428,7 @@
       "n": 16,
       "session": 2,
       "title": "Fitness functions",
-      "text": "Session 2 Fitness functions Describe a design as data a program can read Write a check for a blocking evaluation gate before deployment Write a placement check that follows fallbacks 02",
+      "text": "Session 2 Fitness functions Describe a design as data a program can read Write a check for a blocking evaluation gate before deployment Write a placement check that follows fallbacks 02 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1536,7 +1536,7 @@
       "n": 28,
       "session": 3,
       "title": "Structured architecture review",
-      "text": "Session 3 Structured architecture review Prioritise scenarios in a utility tree Tell risks, sensitivity points, trade-off points and non-compliance apart Write a review report with a verdict a team can act on 03",
+      "text": "Session 3 Structured architecture review Prioritise scenarios in a utility tree Tell risks, sensitivity points, trade-off points and non-compliance apart Write a review report with a verdict a team can act on 03 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1644,7 +1644,7 @@
       "n": 40,
       "session": 4,
       "title": "Deviations and sponsors",
-      "text": "Session 4 Deviations and sponsors Put numbers on what a deviation breaks and what refusing it costs Decide a deviation with verifiable conditions, an expiry and reopen triggers Explain a trade-off on one page for a sponsor 04",
+      "text": "Session 4 Deviations and sponsors Put numbers on what a deviation breaks and what refusing it costs Decide a deviation with verifiable conditions, an expiry and reopen triggers Explain a trade-off on one page for a sponsor 04 Day 1 From requirements… Day 2 Options and decisions Day 3 The shared platform Day 4 Reference designs and reviews You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
