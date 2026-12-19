@@ -458,7 +458,7 @@ review: 2027-03-31</code></pre>
     <tr><td>A ministry site</td><td class="frag" data-frag="1">everything in one data centre</td></tr>
     <tr><td>A provider region abroad</td><td class="frag" data-frag="1">its own zones, and none of the others</td></tr>
   </table>
-  <div class="callout note mt frag"><b>Scenario R1, from the sponsor.</b> When one site or region fails: up 99.95% of the year's minutes, no interruption over 30.</div>
+  <div class="callout note mt frag"><b>Scenario R1, from the sponsor.</b> When one site or region fails: up 99.95% of the year's minutes, no interruption over 30 minutes.</div>
   <aside class="notes"><p>Ask: what would each of these four take down with it? Press 1: the answers; one fault in a shared service, such as identity, can take all three zones of the region. Under P-01 the first two count as hosting in the Kingdom, the third as the ministry's own, the fourth as outside the Kingdom. Press 2: the scenario this session designs for.</p><p>The permits assistant crosses two domains today: its stack at the ministry's main site, its answer model in one zone. Depth on zones inside one cluster, and on running the service against its objectives, is in AE-403; here the architect works one level up and chooses which sites and regions hold copies, before anything runs.</p></aside>
 </section>
 
@@ -477,7 +477,7 @@ model  = parallel(zone a, b, c, about 99.91% each)</code></pre>
       <p class="small mb0 frag">Parts that must all work are <dfn>in series</dfn>.</p>
       <p class="small mb0 frag">Copies of which one is enough are <dfn>in parallel</dfn>.</p>
       <pre class="code s frag" data-file="topology T3"><code class="language-text">T3 = series(stack, model) = 99.99997%</code></pre>
-      <p class="small mb0 frag">If copies fail <b>independently</b> and switch <b>at once</b>.</p>
+      <p class="small mb0 frag">True if copies fail <b>independently</b> and switch <b>at once</b>.</p>
     </div>
   </div>
   <aside class="notes"><p>Press 1: in series. Press 2: in parallel. Ask for a guess: how many nines for the whole path? Press 3: six. Press 4: what the formula takes for granted; ask which of the two the room trusts less, and leave it open until the year of outages.</p><p>T3 is the third of five topologies, that is, choices of which copies run where: a standby site for the stack, three zones for the model. Each site's availability is its share of the year's minutes up, from the designed year of outages; a zone counts the region's outages as its own. Lab 3.4, step 1.</p></aside>

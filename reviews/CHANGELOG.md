@@ -2,7 +2,7 @@
 
 ## 2027.4.0 (2026-12-20)
 
-- Pace: each teaching day is between 1,900 and 2,600 words on its slides (2,542, 2,510, 2,596 and 2,591). Days 3 and 4 were 3,038 and 2,949; wording was tightened and explanations moved to the notes. No slide, figure, checkpoint answer, lab or question was removed.
+- Pace: each teaching day is between 1,900 and 2,600 words on its slides (2,542, 2,510, 2,598 and 2,591). Days 3 and 4 were 3,038 and 2,949; wording was tightened and explanations moved to the notes. No slide, figure, checkpoint answer, lab or question was removed.
 - Terms: `course.json` lists 61 terms, each defined once on a slide before its first use.
 - Added: `course-map` and `course-assumes` (day 1), the plan of the course and the ideas it assumes, in one line each. Later assumed ideas have a recap line where they are used.
 - Steps: content slides reveal their points in up to five steps, and the notes say what each step shows. Headings that gave an answer away are now questions or neutral statements.
