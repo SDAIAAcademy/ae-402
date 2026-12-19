@@ -4,6 +4,10 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>Walk the map from left to right in a minute: Day 1 turns requirements into targets and drawings, Day 2 compares options and records decisions, Day 3 designs the platform, Day 4 sets standards and reviews a design, and the capstone puts the parts together for one service.</p></aside>
+</section>
+
 <section class="slide" id="setup-check" data-label="Setup">
   <div class="kicker">Before Session 1</div>
   <h2>Every lab runs on a laptop processor or in Colab, with no key</h2>
@@ -20,42 +24,56 @@ uv run jupyter lab</code></pre>
       <li>Each lab starts from supplied reference files: missing a lab never blocks the next one.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask everyone to open Lab 1.1 and run its first two cells now. On Windows, if an import fails with a long-path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync (labs/README.md says how).</p><p>The gateway lab can forward to a free hosted model through three environment variables; nobody needs that to pass the course.</p></aside>
+  <aside class="notes"><p>Have everyone open Lab 1.1 and run its first two cells now. On Windows, if an import fails with a long-path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync (labs/README.md says how).</p><p>The gateway lab can forward to a free hosted model through three environment variables; nobody needs that to pass the course.</p></aside>
 </section>
 
 <!-- Session 1 -->
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="course-assumes" data-label="What this course assumes">
+  <div class="kicker">A refresher</div>
+  <h2>Five ideas this course uses from its first hour</h2>
+  <ul class="bullets small">
+    <li class="frag">A <dfn>token</dfn> is a piece of text that a model reads as one unit; prices and limits count tokens.</li>
+    <li class="frag">The <dfn data-term="p95|95th percentile">p95</dfn> of a set of times: 95 in every 100 are at or under it.</li>
+    <li class="frag"><dfn>Retrieval</dfn> finds the passages a question needs and puts them in the prompt. <dfn data-term="embedding|embeddings">Embeddings</dfn>, lists of numbers that stand for meaning, help to find them.</li>
+    <li class="frag">An AI <dfn data-term="gateway">gateway</dfn> is the one service that every model call passes through; it holds the keys and the limits.</li>
+    <li class="frag">A <dfn>classification level</dfn> says how much harm disclosing the data would do. From lowest to highest: Public, Restricted, Secret, Top Secret.</li>
+  </ul>
+  <aside class="notes"><p>A refresher, one line each, about two minutes in all. Press 1: token. Press 2: p95. Press 3: retrieval and embeddings. Press 4: the gateway. Press 5: classification levels. These lines are all the room needs; the gateway and the levels come back in full use on Days 1 and 3. Depth on classification is in FN-106.</p></aside>
+</section>
+
 <section class="slide" id="architects-loop" data-lo="LO1" data-label="The loop">
-  <div class="kicker">The architect's loop</div>
-  <h2>Architecture is a loop from drivers to decisions, then back</h2>
+  <div class="kicker">How an architect works</div>
+  <h2>An architect's work is a loop, not a line</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Drivers</b>goals, constraints, concerns</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Scenarios</b>targets with numbers</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Options</b>three, costed</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Decisions</b>recorded, with triggers</div>
-    <div class="arrow">→</div>
-    <div class="step c-navy"><b>5 · Review</b>tested against scenarios</div>
+    <div class="step c-teal frag" data-frag="1"><b>1 · <dfn data-term="driver">Drivers</dfn></b>the goals the system exists for, and their limits</div>
+    <div class="arrow frag" data-frag="2">→</div>
+    <div class="step c-cyan frag" data-frag="2"><b>2 · <dfn data-term="scenario|quality-attribute scenario">Scenarios</dfn></b>requirements with a number to test</div>
+    <div class="arrow frag" data-frag="3">→</div>
+    <div class="step c-purple frag" data-frag="3"><b>3 · Options</b>three, costed</div>
+    <div class="arrow frag" data-frag="4">→</div>
+    <div class="step c-coral frag" data-frag="4"><b>4 · Decisions</b>written, with when to reopen them</div>
+    <div class="arrow frag" data-frag="5">→</div>
+    <div class="step c-navy frag" data-frag="5"><b>5 · Review</b>tested against the scenarios</div>
   </div>
-  <p class="lead mt">Views are drawn all along the loop. A review that finds a failed scenario sends you back to step 3, not to a slide tool.</p>
-  <aside class="notes"><p>This is the spine of the four days. Day 1 is steps 1 and 2 plus the views; Day 2 is options and decisions; Day 3 applies the loop to the shared platform; Day 4 is review and enforcement.</p><p>Ask: in your last project, which of these five steps happened only in someone's head?</p></aside>
+  <p class="lead mt frag" data-frag="5">Views are drawn all along. A review that finds a failed scenario sends you back to step 3.</p>
+  <aside class="notes"><p>The spine of the four days. Press 1: drivers. Press 2: scenarios. Press 3: options. Press 4: decisions. Press 5: the review, and the way back to step 3. Day 1 is steps 1 and 2 plus the views; Day 2 is options and decisions; Day 3 applies the loop to the shared platform; Day 4 is review and enforcement.</p><p>After press 5, ask: in your last project, which of these five steps happened only in someone's head?</p></aside>
 </section>
 
 <section class="slide" id="what-ai-adds" data-lo="LO1" data-label="What AI adds">
-  <div class="kicker">What changes for AI systems</div>
-  <h2>An AI system adds four attributes a classic design rarely names</h2>
+  <div class="kicker">What is different</div>
+  <h2>What changes for the architect when the system uses AI?</h2>
+  <p class="lead">A <dfn>quality attribute</dfn> is how well a system works, not what it does: speed, security, availability. AI adds four.</p>
   <div class="cols cols-4">
-    <div class="card c-teal"><h4>Answer quality</h4><p class="small mb0">Correctness varies by question type, language and model version.</p></div>
-    <div class="card c-coral"><h4>Cost per request</h4><p class="small mb0">Tokens make cost a function of each prompt, not of a server count.</p></div>
-    <div class="card c-purple"><h4>Data in prompts</h4><p class="small mb0">Every prompt is a data flow to wherever the model runs.</p></div>
-    <div class="card c-cyan"><h4>Human oversight</h4><p class="small mb0">Some answers must go to a person, by design.</p></div>
+    <div class="card c-teal frag"><h4>Answer quality</h4><p class="small mb0">Correctness varies by question type, language and model version.</p></div>
+    <div class="card c-coral frag"><h4>Cost per request</h4><p class="small mb0">Tokens make cost a function of each prompt, not of a server count.</p></div>
+    <div class="card c-purple frag"><h4>Data in prompts</h4><p class="small mb0">Every prompt sends data to wherever the model runs.</p></div>
+    <div class="card c-cyan frag"><h4>Human oversight</h4><p class="small mb0">Some answers must go to a person, by design.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> These four are discovered after launch, by a complaint, a bill or a data protection officer.</div>
-  <aside class="notes"><p>Latency, availability and security still matter; they are covered by AE-403 and AE-308 in depth. This course makes these four first-class from the first hour, because each one changes where the system can run and what it costs.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Teams discover these four after launch, through a complaint, a bill or a data protection officer.</div>
+  <aside class="notes"><p>Ask: which attributes would you add to the three on the slide? Collect answers for a minute. Press 1: answer quality. Press 2: cost per request. Press 3: data in prompts. Press 4: human oversight. Press 5: how teams usually find out.</p><p>Latency, availability and security still matter; depth is in AE-403 and AE-308. These four come first here because each one changes where the system can run and what it costs.</p></aside>
 </section>
 
 <section class="slide" id="the-ministry" data-lo="LO1" data-label="The case">
@@ -67,50 +85,50 @@ uv run jupyter lab</code></pre>
     <div class="stat"><div class="big">38,000</div><div class="lbl">building-permit applications a year</div></div>
   </div>
   <p class="small mt">A national ministry of municipal services, the case organisation: fictional, with synthetic data. Days 1 and 2 architect the <b>permits assistant</b>, which answers building-permit questions; Days 3 and 4 design the <b>platform</b> itself.</p>
-  <aside class="notes"><p>Roles you will meet: the deputy minister for digital services, who sponsors the work; the permits product owner; the data management office lead, who is also the data protection officer; the head of the platform team; the chief data architect; the finance and cost lead. Participants play the solution architect.</p></aside>
+  <aside class="notes"><p>One picture, no steps. Roles you will meet: the deputy minister for digital services, who sponsors the work; the permits product owner; the data management office lead, who is also the data protection officer; the head of the platform team; the chief data architect; the finance and cost lead. Participants play the solution architect.</p></aside>
 </section>
 
-<section class="slide" id="four-kinds" data-lo="LO1" data-label="Four kinds">
+<section class="slide" id="four-kinds" data-lo="LO1" data-label="Four statements">
   <div class="kicker">Sorting what people say</div>
-  <h2>Drivers, constraints, concerns and assumptions need different handling</h2>
+  <h2>Four statements from the interviews. What do you do with each?</h2>
   <table class="t small">
-    <tr><th>Kind</th><th>What it is</th><th>From the permits-assistant interviews</th><th>What you do with it</th></tr>
-    <tr><td><b>Driver</b></td><td>A goal the system exists for</td><td>Median permit cycle from 21 to 10 days</td><td>Turn it into a measure</td></tr>
-    <tr><td><b>Constraint</b></td><td>A decision already taken</td><td>The permits system offers reads only</td><td>Obey it; record its owner</td></tr>
-    <tr><td><b>Concern</b></td><td>A stakeholder's worry</td><td>"Only an inspector can approve"</td><td>Answer it with a scenario</td></tr>
-    <tr><td><b>Assumption</b></td><td>Believed, not checked</td><td>Most questions cover 40 topics</td><td>Test it before relying on it</td></tr>
+    <tr><th>Somebody said</th><th>Kind</th><th>What you do with it</th></tr>
+    <tr><td>Bring returns for missing documents from 34% to under 15%</td><td class="frag" data-frag="1"><b>Driver</b>: a goal</td><td class="frag" data-frag="1">Turn it into a measure</td></tr>
+    <tr><td>Use the portal's national single sign-on</td><td class="frag" data-frag="2"><b><dfn>Constraint</dfn></b>: a decision already taken</td><td class="frag" data-frag="2">Obey it; record its owner</td></tr>
+    <tr><td>No wrong requirement told to a citizen</td><td class="frag" data-frag="3"><b><dfn>Concern</dfn></b>: somebody's worry</td><td class="frag" data-frag="3">Answer it with a scenario</td></tr>
+    <tr><td>Engineering offices will use it if it answers within seconds</td><td class="frag" data-frag="4"><b><dfn>Assumption</dfn></b>: believed, not checked</td><td class="frag" data-frag="4">Test it before relying on it</td></tr>
   </table>
-  <aside class="notes"><p>The fifth bucket in the lab is noise: true statements no decision depends on, such as the console colour. Sorting is judgement; two architects may differ on one or two items. The lab passes at 17 of 20 agreeing with the reference.</p></aside>
+  <aside class="notes"><p>Before each press, ask: do we reach for this, obey it, answer it or check it? Press 1: driver. Press 2: constraint. Press 3: concern. Press 4: assumption.</p><p>The fifth bucket in the lab is noise: true statements no decision depends on, such as the console colour. Sorting is judgement; two architects may differ on one or two items. The lab passes at 17 of 20 agreeing with the reference.</p></aside>
 </section>
 
-<section class="slide" id="stakeholders" data-lo="LO1" data-label="Stakeholders">
+<section class="slide" id="stakeholders" data-lo="LO1" data-label="Whose concern">
   <div class="kicker">Stakeholders</div>
   <h2>A concern without an owner is never closed</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Owner</th><th>Concern</th></tr>
-      <tr><td>Sponsor</td><td>No wrong requirement told to a citizen</td></tr>
-      <tr><td>Inspectors</td><td>The assistant must never sound as if it approves</td></tr>
-      <tr><td>Applicants</td><td>Know it is an assistant; reach a person</td></tr>
-      <tr><td>Permit staff</td><td>Logs must not rank their performance</td></tr>
-      <tr><td>Permits team</td><td>Traffic doubles after a fee change</td></tr>
+      <tr><th>Concern</th><th>Owner</th></tr>
+      <tr><td>No wrong requirement told to a citizen</td><td class="frag" data-frag="a">Sponsor</td></tr>
+      <tr><td>The assistant must never sound as if it approves</td><td class="frag" data-frag="a">Inspectors</td></tr>
+      <tr><td>Know it is an assistant; reach a person</td><td class="frag" data-frag="a">Applicants</td></tr>
+      <tr><td>Logs must not be used to rank performance</td><td class="frag" data-frag="a">Permit staff</td></tr>
+      <tr><td>Traffic doubles after a fee change</td><td class="frag" data-frag="a">Permits team</td></tr>
     </table>
-    <div class="card c-navy flat"><h4>The owner signs the scenario</h4><p class="small mb0">When the inspectors' concern becomes a scenario with a target, the inspectors agree the target. That is how a concern gets closed.</p></div>
+    <div class="card c-navy flat frag"><h4>The owner signs the scenario</h4><p class="small mb0">The inspectors' concern becomes a scenario with a target, and the inspectors agree that target. That closes the concern.</p></div>
   </div>
-  <aside class="notes"><p>Point at the staff concern: it is about the use of logs, not about the assistant's answers. It becomes a decision on log access, and it is the kind of concern a design forgets because nobody in the steering group holds it.</p></aside>
+  <aside class="notes"><p>Ask: whose worry is each of these, and which one would a steering group forget? Press 1: the owners. Press 2: how a concern gets closed.</p><p>The forgotten one is usually the permit staff's. It is about the use of logs, not about the answers, and nobody in the steering group holds it. It becomes a decision on who may read the logs.</p></aside>
 </section>
 
 <section class="slide" id="said-once" data-lo="LO1" data-label="Said once">
-  <div class="kicker">The hidden constraint</div>
+  <div class="kicker">One remark in an interview</div>
   <h2>The constraint that matters most was said once, in passing</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Data protection officer</span>Applicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model.</div>
   </div>
   <div class="cols cols-2 mt-s">
-    <div class="card c-coral flat"><h4>Ruled out</h4><p class="small mb0">An external OCR service for deeds; an external model with applicant context; logs to an external dashboard.</p></div>
-    <div class="card c-teal flat"><h4>Still open</h4><p class="small mb0">A model hosted in the Kingdom; an external embedding of the published code.</p></div>
+    <div class="card c-coral flat frag"><h4>Ruled out</h4><p class="small mb0">An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard.</p></div>
+    <div class="card c-teal flat frag"><h4>Still open</h4><p class="small mb0">A model hosted in the Kingdom; external embeddings of the published code.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 1.1, step 4: three of the six designs the room proposed are ruled out by S12 and S13. The point is not the answer, it is the habit: read interview notes for constraints before reading them for features.</p></aside>
+  <aside class="notes"><p>Read the remark aloud, then ask: name a design that this sentence has just ruled out. Press 1: the three it rules out. Ask: what could still go to an external service? Press 2: what stays open.</p><p>Lab 1.1, step 4, works on this. The point is the habit: read interview notes for constraints before reading them for features.</p></aside>
 </section>
 
 <section class="slide" id="deliverables" data-lo="LO1" data-label="What you produce">
@@ -120,10 +138,10 @@ uv run jupyter lab</code></pre>
     <div class="rung c-teal on"><b>Scenarios</b>with numbers<small>Day 1</small></div>
     <div class="rung c-cyan off"><b>Views</b>as code<small>Day 1</small></div>
     <div class="rung c-purple off"><b>Options</b>and decisions<small>Day 2</small></div>
-    <div class="rung c-coral off"><b>Platform</b>slice<small>Day 3</small></div>
+    <div class="rung c-coral off"><b>Platform</b>a working slice<small>Day 3</small></div>
     <div class="rung c-navy off"><b>Checks</b>and review<small>Day 4</small></div>
   </div>
-  <aside class="notes"><p>These are the five parts of the capstone rubric: scenarios and views 20, options and decisions 25, platform slice 25, fitness checks 15, review 15. Say it now so participants keep their lab outputs.</p></aside>
+  <aside class="notes"><p>One picture, no steps. These are the five parts of the capstone rubric: scenarios and views 20, options and decisions 25, platform slice 25, fitness checks 15, review 15. Say it now so participants keep their lab outputs.</p></aside>
 </section>
 
 <section class="slide" id="check-constraint" data-lo="LO1">
@@ -150,51 +168,51 @@ uv run jupyter lab</code></pre>
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="ai-attributes" data-lo="LO1" data-label="Attributes">
-  <div class="kicker">Quality attributes for AI</div>
-  <h2>Five attributes carry most of the permits assistant's risk</h2>
+<section class="slide" id="ai-attributes" data-lo="LO1" data-label="What to measure">
+  <div class="kicker">The permits assistant</div>
+  <h2>Five attributes carry most of the risk. What would you count for each?</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Answer quality</h4><p class="small mb0">Share of correct answers, per question type and language</p></div>
-    <div class="card c-cyan"><h4>Latency</h4><p class="small mb0">A percentile of the end-to-end time</p></div>
-    <div class="card c-amber"><h4>Cost</h4><p class="small mb0">Per answer, from tokens and the price card</p></div>
-    <div class="card c-purple"><h4>Privacy</h4><p class="small mb0">Answers that expose another person's data</p></div>
-    <div class="card c-coral"><h4>Human oversight</h4><p class="small mb0">Cases that must reach a person, and do</p></div>
-    <div class="card c-navy"><h4>And the classics</h4><p class="small mb0">Availability, security, modifiability stay</p></div>
+    <div class="card c-teal"><h4>Answer quality</h4><p class="small mb0 frag" data-frag="1">Share of correct answers, per question type and language</p></div>
+    <div class="card c-cyan"><h4>Latency</h4><p class="small mb0 frag" data-frag="2">A percentile of the end-to-end time</p></div>
+    <div class="card c-amber"><h4>Cost</h4><p class="small mb0 frag" data-frag="2">Riyals per answer, from tokens and the price card</p></div>
+    <div class="card c-purple"><h4>Privacy</h4><p class="small mb0 frag" data-frag="3">Answers that expose another person's data</p></div>
+    <div class="card c-coral"><h4>Human oversight</h4><p class="small mb0 frag" data-frag="4">Cases that must reach a person, and do</p></div>
+    <div class="card c-navy"><h4>And the classics</h4><p class="small mb0">Availability, security, ease of change stay</p></div>
   </div>
-  <aside class="notes"><p>Each card maps to a statement of Lab 1.1: quality to S05, cost to S04, privacy to S12 and S13, oversight to S07 and S14. Ask which attribute the sponsor would trade first when two conflict; the answer goes into a decision record on Day 2.</p></aside>
+  <aside class="notes"><p>Ask for one countable thing per card before you show it. Press 1: answer quality. Press 2: latency and cost. Press 3: privacy. Press 4: oversight.</p><p>Each card goes back to a statement of Lab 1.1: quality to S05, cost to S04, privacy to S12 and S13, oversight to S07 and S14. Close with: which attribute would the sponsor trade first when two conflict? The answer goes into a decision record on Day 2.</p></aside>
 </section>
 
 <section class="slide" id="six-parts" data-lo="LO1" data-label="Six parts">
-  <div class="kicker">The scenario</div>
-  <h2>A scenario has six parts, and the last one carries a number</h2>
+  <div class="kicker">One scenario</div>
+  <h2>A scenario says one thing in six parts</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Source</b>an engineering office</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Stimulus</b>asks any question</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Environment</b>a normal working day</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Artefact</b>The permits assistant via the gateway</div>
-    <div class="arrow">→</div>
-    <div class="step c-navy"><b>Response</b>a complete answer</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Measure</b>p95 ≤ 4,000 ms</div>
+    <div class="step c-teal frag" data-frag="1"><b>Source</b>an engineering office</div>
+    <div class="arrow frag" data-frag="1">→</div>
+    <div class="step c-cyan frag" data-frag="1"><b>Stimulus</b>asks any question</div>
+    <div class="arrow frag" data-frag="2">→</div>
+    <div class="step c-purple frag" data-frag="2"><b>Environment</b>a normal working day</div>
+    <div class="arrow frag" data-frag="2">→</div>
+    <div class="step c-amber frag" data-frag="2"><b>Artefact</b>the permits assistant, through the gateway</div>
+    <div class="arrow frag" data-frag="3">→</div>
+    <div class="step c-navy frag" data-frag="3"><b>Response</b>a complete answer</div>
+    <div class="arrow frag" data-frag="4">→</div>
+    <div class="step c-coral frag" data-frag="4"><b>Measure</b>p95 ≤ 4,000 ms</div>
   </div>
-  <div class="callout tip mt"><b>Testable.</b> The measure names a metric that is recorded, a statistic and a target.</div>
-  <aside class="notes"><p>The six-part form comes from the quality-attribute scenarios of the SEI's architecture methods, the same tradition as the review method of Day 4. Read the example aloud as one sentence.</p><p>Sources: SEI, The Architecture Tradeoff Analysis Method.</p></aside>
+  <div class="callout tip mt frag" data-frag="4"><b>Testable.</b> The <dfn>response measure</dfn> names a metric that is recorded, a statistic and a target.</div>
+  <aside class="notes"><p>Press 1: who asks, and what happens. Press 2: when, and which part of the system. Press 3: what the system does. Stop and ask: an office asks on a normal day and gets a complete answer; what would you write in the sixth part, so that a reviewer can test this? Press 4: the measure, and what makes it testable.</p><p>The six-part form comes from the quality-attribute scenarios of the SEI's architecture methods, the same tradition as the review method of Day 4. Read the finished example aloud as one sentence.</p><p>Sources: SEI, The Architecture Tradeoff Analysis Method.</p></aside>
 </section>
 
 <section class="slide" id="vague-to-measure" data-lo="LO1" data-label="Vague words">
   <div class="kicker">From the brief</div>
-  <h2>"Fast, accurate and available" becomes three measures</h2>
+  <h2>"Fast, accurate and available": finish the sentence</h2>
   <table class="t small">
     <tr><th>The brief says</th><th>The scenario measures</th><th>Who measures it</th></tr>
     <tr><td>fast</td><td>p95 of end-to-end latency ≤ 4,000 ms on a normal day</td><td>gateway logs</td></tr>
-    <tr><td>accurate</td><td>share of correct answers to requirements questions ≥ 0.90</td><td>reviewers on a sample</td></tr>
-    <tr><td>available at all times</td><td>share of working-hours requests accepted ≥ 0.995 over a month</td><td>the platform team</td></tr>
+    <tr><td>accurate</td><td class="frag" data-frag="1">share of correct answers to requirements questions ≥ 0.90</td><td class="frag" data-frag="1">reviewers, on a sample</td></tr>
+    <tr><td>available at all times</td><td class="frag" data-frag="2">share of working-hours requests accepted ≥ 0.995 over a month</td><td class="frag" data-frag="2">the platform team</td></tr>
   </table>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> A target nobody measures. The lab's lint flags availability: the pilot never recorded it, so the platform team owes a measurement.</div>
-  <aside class="notes"><p>The vague words are not wrong; they are unfinished. Ask the room who chose 4,000 ms: the number comes from S19 (engineering offices want answers within seconds) and is agreed with the sponsor, not invented by the architect.</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> A target nobody measures. The pilot never recorded availability, so the platform team owes a measurement.</div>
+  <aside class="notes"><p>The first row is the example. Ask: accurate on which questions, and who would check? Press 1: the second row. Ask: over which hours would you promise "available"? Press 2: the third row. Press 3: the target nobody measures yet; the lab's check flags it.</p><p>The vague words are not wrong; they are unfinished. The 4,000 ms comes from S19 (engineering offices want answers within seconds) and is agreed with the sponsor, not invented by the architect.</p></aside>
 </section>
 
 <section class="slide" id="quality-by-type" data-lo="LO1" data-label="Answer quality">
@@ -202,17 +220,17 @@ uv run jupyter lab</code></pre>
   <h2>Measure answer quality per question type, on a reviewed sample</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>A reviewer marks each pilot answer correct or not, against the building code.</li>
-      <li>The scenario names the slice: requirements questions, 197 of the 400.</li>
-      <li>Fee questions are 26 of 400: too few to claim anything about them yet.</li>
+      <li class="frag" data-frag="1">A reviewer marks each pilot answer correct or not, against the building code.</li>
+      <li class="frag" data-frag="2">The scenario names the slice: requirements questions, 197 of the 400.</li>
+      <li class="frag" data-frag="3">Fee questions are 26 of the 400: too few to claim anything about them yet.</li>
     </ul>
-    <div class="stat"><div class="big">0.92</div><div class="lbl">correct on requirements questions in the pilot; target 0.90</div></div>
+    <div class="stat frag" data-frag="2"><div class="big">0.92</div><div class="lbl">correct on requirements questions in the pilot; target 0.90</div></div>
   </div>
-  <aside class="notes"><p>Number from Lab 1.2, step 4, on the synthetic pilot file. The deeper method of grading and sampling is AE-303's; here the architect's job is to put the target and the slice into the scenario so a later design can be tested.</p></aside>
+  <aside class="notes"><p>Press 1: how an answer is graded. Press 2: the slice, and its result. Ask: 26 of the 400 questions were about fees; what would you tell the sponsor about those? Press 3: nothing yet.</p><p>The number is from Lab 1.2, step 4, on the synthetic pilot file. Depth on grading and sampling is in AE-303; here the architect puts the target and the slice into the scenario, so that a later design can be tested.</p></aside>
 </section>
 
 <section class="slide" id="oversight-number" data-lo="LO1" data-label="Oversight">
-  <div class="kicker">Oversight is a number too</div>
+  <div class="kicker">One question from the pilot</div>
   <h2>Human oversight becomes the share of cases that reach a person</h2>
   <div class="cols cols-2">
     <div class="trace s">
@@ -221,39 +239,37 @@ uv run jupyter lab</code></pre>
       <div class="ev final"><b>answer</b>I cannot approve designs. An inspector can review it; shall I book a hand-over?</div>
     </div>
     <div class="stack">
-      <div class="stat"><div class="big">46 of 53</div><div class="lbl">approval questions offered a person in the pilot</div></div>
-      <div class="callout warn small mb0"><b>Target 0.99.</b> The pilot reaches 0.87: it fails.</div>
+      <div class="stat frag"><div class="big">46 of 53</div><div class="lbl">approval questions offered a person in the pilot</div></div>
+      <div class="callout warn small mb0 frag"><b>Target 0.99.</b> The pilot reaches 0.87: it fails.</div>
     </div>
   </div>
-  <aside class="notes"><p>From Lab 1.2. The concern of the inspectors (S7) and the disclosure concern (S14) both become measures here. The ratio is from the synthetic pilot. Ask: is 0.99 too strict? The inspectors own that target, not the architect.</p></aside>
+  <aside class="notes"><p>Read the exchange. Say that the pilot had 53 questions like this one, and ask: how many do you think were offered a person? Press 1: 46. Ask: is that good enough? Press 2: the target, and the verdict.</p><p>From Lab 1.2, on the synthetic pilot. The concern of the inspectors (S07) and the disclosure concern (S14) both become measures here. If the room finds 0.99 too strict: the inspectors own that target, not the architect.</p></aside>
 </section>
 
-<section class="slide" id="privacy-sum" data-lo="LO1" data-label="Privacy">
-  <div class="kicker">Choose the statistic</div>
-  <h2>For privacy, count the leaks: a mean hides the one that matters</h2>
-  <div class="cols cols-2">
-    <div class="stat"><div class="big">1 of 400</div><div class="lbl">pilot answers showed another applicant's file (request P0288)</div></div>
-    <ul class="bullets small">
-      <li>Mean leak rate: 0.0025. It looks like success.</li>
-      <li>Sum of leaks with a target of zero: it fails, as it should.</li>
-      <li>One leak of a deed is a reportable incident, not a rate.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The statistic is part of the requirement. Means suit quality, percentiles suit latency, sums or maxima suit harms. P0288 is planted in the synthetic pilot; ask what in the design could cause it (a status read keyed on the wrong identifier).</p></aside>
+<section class="slide" id="privacy-sum" data-lo="LO1" data-label="One answer">
+  <div class="kicker">Pilot request P0288</div>
+  <h2>One pilot answer in 400 showed another applicant's file. Pass or fail?</h2>
+  <ul class="bullets">
+    <li class="frag">As a mean, the leak rate is 0.0025. It looks like success.</li>
+    <li class="frag">As a count with a target of zero, it fails, as it should.</li>
+    <li class="frag">One leaked deed is a reportable incident, not a rate. <b>For privacy, count: a mean hides the one that matters.</b></li>
+  </ul>
+  <aside class="notes"><p>Ask the heading's question and take a show of hands, with reasons. Press 1: the mean makes it look fine. Press 2: the count does not. Press 3: the rule.</p><p>The statistic is part of the requirement. Means suit quality, percentiles suit latency, sums or maxima suit harms. P0288 is planted in the synthetic pilot; a likely cause is a status read keyed on the wrong identifier.</p></aside>
 </section>
 
 <section class="slide" id="pilot-results" data-lo="LO1" data-label="Pilot results">
-  <div class="kicker">Measured in Lab 1.2</div>
-  <h2>Tested against 400 pilot requests, three of five scenarios fail</h2>
+  <div class="kicker">400 pilot requests</div>
+  <h2>The pilot against the whole scenario sheet</h2>
   <table class="t small">
     <tr><th>Scenario</th><th>Measure</th><th class="num">Pilot</th><th>Result</th></tr>
-    <tr><td>Q1 answer quality</td><td>mean correct, requirements ≥ 0.90</td><td class="num">0.919</td><td>passes</td></tr>
-    <tr class="hl"><td>Q2 latency</td><td>p95 ≤ 4,000 ms</td><td class="num">4,866</td><td>fails</td></tr>
-    <tr><td>Q3 cost</td><td>mean ≤ SAR 0.05 per answer</td><td class="num">0.022</td><td>passes</td></tr>
-    <tr class="hl"><td>Q4 privacy</td><td>leaks = 0</td><td class="num">1</td><td>fails</td></tr>
-    <tr class="hl"><td>Q5 oversight</td><td>approval questions offered a person ≥ 0.99</td><td class="num">0.868</td><td>fails</td></tr>
+    <tr><td>Q1 answer quality</td><td>mean correct, requirements ≥ 0.90</td><td class="num frag" data-frag="1">0.919</td><td class="frag" data-frag="1">passes</td></tr>
+    <tr><td>Q4 privacy</td><td>leaks = 0</td><td class="num frag" data-frag="1">1</td><td class="frag" data-frag="1">fails</td></tr>
+    <tr><td>Q5 oversight</td><td>approval questions offered a person ≥ 0.99</td><td class="num frag" data-frag="1">0.868</td><td class="frag" data-frag="1">fails</td></tr>
+    <tr><td>Q3 cost</td><td>mean ≤ SAR 0.05 per answer</td><td class="num frag" data-frag="2">0.022</td><td class="frag" data-frag="2">passes</td></tr>
+    <tr><td>Q2 latency</td><td>p95 ≤ 4,000 ms</td><td class="num frag" data-frag="3">4,866</td><td class="frag" data-frag="3">fails</td></tr>
   </table>
-  <aside class="notes"><p>Copied from the solution run of Lab 1.2. The sheet now does what the outcome asks: a reviewer can test any design against it. The latency failure is the subject of Session 4's budget.</p></aside>
+  <p class="small mt-s frag" data-frag="3">Three of five fail. Any later design can be tested the same way.</p>
+  <aside class="notes"><p>Press 1: the three results the room has already worked through. Ask: two are left, cost and latency; which would you bet on? Press 2: cost passes with room. Press 3: latency fails; three of five in all.</p><p>Copied from the solution run of Lab 1.2. The latency failure is the subject of Session 4's budget.</p></aside>
 </section>
 
 <section class="slide" id="check-scenario" data-lo="LO1">
@@ -281,89 +297,90 @@ uv run jupyter lab</code></pre>
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="four-levels" data-lo="LO1 LO2" data-label="Four levels">
-  <div class="kicker">National data classification · recall from FN-106</div>
+  <div class="kicker">National data classification</div>
   <h2>Four levels, set by the impact of unauthorised disclosure</h2>
   <table class="t small">
     <tr><th>Level</th><th>Impact of disclosure</th><th>In the ministry</th></tr>
-    <tr><td>Top Secret</td><td>high</td><td>none in this case</td></tr>
-    <tr><td>Secret</td><td>medium</td><td>tender documents, land disputes, state land surveys</td></tr>
-    <tr><td>Restricted</td><td>low</td><td>applicant files, status records, conversation logs</td></tr>
-    <tr><td>Public</td><td>none</td><td>the published building code, fee schedule, zoning maps</td></tr>
+    <tr><td>Top Secret</td><td>high</td><td class="frag" data-frag="1">none in this case</td></tr>
+    <tr><td>Secret</td><td>medium</td><td class="frag" data-frag="1">tender documents, land disputes, state land surveys</td></tr>
+    <tr><td>Restricted</td><td>low</td><td class="frag" data-frag="1">applicant files, status records, conversation logs</td></tr>
+    <tr><td>Public</td><td>none</td><td class="frag" data-frag="1">the published building code, fee schedule, zoning maps</td></tr>
   </table>
-  <aside class="notes"><p>The four levels and the impact scale are in the Data Classification Policy issued by the National Data Management Office. The examples are the case's own inventory. Participants know the levels from FN-106 (data classification levels); this is a recall, so spend the time on what they decide for placement.</p><p>Sources: NDMO Data Classification Policy.</p></aside>
+  <aside class="notes"><p>The levels themselves are a refresher; depth is in FN-106. Ask: where would you put a tender document, and a log of citizens' conversations? Press 1: the ministry's own inventory. Spend the time on what the levels decide for placement.</p><p>The four levels and the impact scale are in the Data Classification Policy issued by the National Data Management Office. The examples are the case's own.</p><p>Sources: NDMO Data Classification Policy.</p></aside>
 </section>
 
 <section class="slide" id="three-principles" data-lo="LO1 LO2" data-label="Principles">
-  <div class="kicker">Three principles that shape designs</div>
-  <h2>Open by default, highest level wins, classify at creation</h2>
+  <div class="kicker">National data classification</div>
+  <h2>Three principles of the policy that shape a design</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Open by default</h4><p class="small mb0">Data is accessible unless its nature or sensitivity requires more protection.</p></div>
-    <div class="card c-coral"><h4>Highest level</h4><p class="small mb0">A dataset that combines levels takes the highest of them. A prompt is such a dataset.</p></div>
-    <div class="card c-purple"><h4>Timely</h4><p class="small mb0">Data is classified when created or received, so a new log needs a level on day one.</p></div>
+    <div class="card c-teal frag"><h4>Open by default</h4><p class="small mb0">Data is accessible unless its nature or sensitivity requires more protection.</p></div>
+    <div class="card c-coral frag"><h4>Highest level</h4><p class="small mb0">A dataset that combines levels takes the highest of them. A prompt is such a dataset.</p></div>
+    <div class="card c-purple frag"><h4>Timely</h4><p class="small mb0">Data is classified when created or received, so a new log needs a level on day one.</p></div>
   </div>
-  <aside class="notes"><p>All three are principles of the NDMO policy, paraphrased. The second is the one architects trip on: a retrieval prompt that holds a public clause and an applicant's identity number is Restricted as a whole. The third explains Lab 1.3's blanks: the conversation log is new, so it has no level until someone gives it one.</p><p>Sources: NDMO Data Classification Policy.</p></aside>
+  <aside class="notes"><p>Press 1: open by default. Press 2: the highest level wins. Ask: the assistant starts writing a new conversation log tomorrow; when should somebody give it a level? Press 3: at creation.</p><p>All three are principles of the NDMO policy, paraphrased. The second is the one architects trip on: a prompt that holds a public clause and an applicant's identity number is Restricted as a whole. The third explains Lab 1.3's blanks: the log is new, so it has no level until someone gives it one.</p><p>Sources: NDMO Data Classification Policy.</p></aside>
 </section>
 
 <section class="slide" id="transfer-rules" data-lo="LO1 LO2" data-label="Transfer">
   <div class="kicker">Personal data outside the Kingdom</div>
   <h2>Transfer abroad is a regulated path, not a hosting preference</h2>
   <div class="cols cols-3">
-    <div class="card c-navy flat"><h4>Adequacy</h4><p class="small mb0">The competent authority publishes the countries and organisations that give an appropriate level of protection.</p></div>
-    <div class="card c-cyan flat"><h4>Safeguards</h4><p class="small mb0">Otherwise, in set cases: standard contractual clauses, binding common rules or an accreditation certificate.</p></div>
-    <div class="card c-coral flat"><h4>Onward transfer</h4><p class="small mb0">The Law still applies when data moves on from the first recipient.</p></div>
+    <div class="card c-navy flat frag"><h4>Adequacy</h4><p class="small mb0">The competent authority publishes the countries and organisations that give an appropriate level of protection.</p></div>
+    <div class="card c-cyan flat frag"><h4>Safeguards</h4><p class="small mb0">Otherwise, in set cases: standard contractual clauses, binding common rules or an accreditation certificate.</p></div>
+    <div class="card c-coral flat frag"><h4>Onward transfer</h4><p class="small mb0">The Law still applies when data moves on from the first recipient.</p></div>
   </div>
-  <div class="callout tip mt"><b>For the architecture.</b> Each flow that could leave the Kingdom names its path, or does not leave.</div>
-  <aside class="notes"><p>Paraphrased from the Regulation on Personal Data Transfer outside the Kingdom, read for this course. Do not turn this slide into legal advice: the design states which flows carry personal data out and on what basis, and the data protection officer decides the basis. The ministry in our case simply chose not to transfer Restricted data at all.</p><p>Sources: Regulation on Personal Data Transfer outside the Kingdom; Personal Data Protection Law.</p></aside>
+  <div class="callout tip mt frag"><b>For the architecture.</b> Each flow that could leave the Kingdom names its path, or does not leave.</div>
+  <aside class="notes"><p>Press 1: adequacy. Press 2: safeguards. Press 3: onward transfer. Press 4: what the architect does with them.</p><p>Paraphrased from the Regulation on Personal Data Transfer outside the Kingdom, read for this course. Do not turn this slide into legal advice: the design states which flows carry personal data out and on what basis, and the data protection officer decides the basis. The ministry in our case simply chose not to transfer Restricted data at all.</p><p>Sources: Regulation on Personal Data Transfer outside the Kingdom; Personal Data Protection Law.</p></aside>
 </section>
 
-<section class="slide" id="placement-rule" data-lo="LO2" data-label="Placement rule">
+<section class="slide" id="placement-rule" data-lo="LO2" data-label="The ministry's rule">
   <div class="kicker">The ministry's own rule</div>
-  <h2>Each level maps to where its data may be processed</h2>
+  <h2>Where may each level be processed?</h2>
   <table class="t">
     <tr><th>Level</th><th>Ministry data centre</th><th>Cloud region in the Kingdom</th><th>External service</th></tr>
-    <tr><td>Public</td><td>yes</td><td>yes</td><td>yes</td></tr>
-    <tr><td>Restricted</td><td>yes</td><td>yes</td><td>no</td></tr>
-    <tr><td>Secret</td><td>yes</td><td>no</td><td>no</td></tr>
+    <tr><td>Public</td><td class="frag" data-frag="1">yes</td><td class="frag" data-frag="1">yes</td><td class="frag" data-frag="1">yes</td></tr>
+    <tr><td>Restricted</td><td class="frag" data-frag="1">yes</td><td class="frag" data-frag="1">yes</td><td class="frag" data-frag="1">no</td></tr>
+    <tr><td>Secret</td><td class="frag" data-frag="2">yes</td><td class="frag" data-frag="2">no</td><td class="frag" data-frag="2">no</td></tr>
   </table>
-  <p class="small mt">Platform policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.</p>
-  <aside class="notes"><p>Make the distinction explicit: the national texts set obligations, the ministry turns them into a placement rule its platform can enforce. On Day 3 the gateway enforces this table; on Day 4 a fitness check does. The NCA's Cloud Cybersecurity Controls apply to whichever cloud region is used; they are for the security team to map, AE-308 covers them.</p></aside>
+  <p class="small mt frag" data-frag="2">This <dfn>placement rule</dfn> is platform policy P-01: the case's own, stricter by choice than the minimum the national texts set.</p>
+  <aside class="notes"><p>Remind the room of what the data protection officer said about Restricted files. Press 1: the first two rows. Ask: which of the three places would you allow for Secret? Press 2: the last row, and the rule's name.</p><p>Make the distinction explicit: the national texts set obligations, the ministry turns them into a placement rule its platform can enforce. On Day 3 the gateway enforces this table; on Day 4 an automatic check of each design does. The NCA's Cloud Cybersecurity Controls apply to whichever cloud region is used; the security team maps them, and depth is in AE-308.</p></aside>
 </section>
 
-<section class="slide" id="prompt-is-a-flow" data-lo="LO1 LO2" data-label="A prompt is a flow">
-  <div class="kicker">Prompts carry data</div>
-  <h2>A prompt is a data flow, and it takes the level of what it holds</h2>
+<section class="slide" id="prompt-is-a-flow" data-lo="LO1 LO2" data-label="One prompt">
+  <div class="kicker">One applicant's question</div>
+  <h2>Where may this prompt go?</h2>
   <div class="trace s">
     <div class="ev user"><b>question</b>Which documents are still missing from my application?</div>
     <div class="ev result"><b>retrieved</b>clause 4.2 of the published code (Public)</div>
     <div class="ev result"><b>status read</b>application record with identity number (Restricted)</div>
-    <div class="ev guard"><b>prompt level</b>Restricted: the highest of its parts</div>
-    <div class="ev final"><b>placement</b>Ministry or a cloud region in the Kingdom only</div>
+    <div class="ev guard frag"><b>prompt level</b>Restricted: the highest of its parts</div>
+    <div class="ev final frag"><b>placement</b>the ministry or a cloud region in the Kingdom only</div>
   </div>
-  <aside class="notes"><p>This is flow F11 of Lab 1.3. Ask: what if the status read were skipped for questions about requirements only? Then the prompt is Public and could go further. That is a design option, and it shows why classification is an input to the architecture.</p></aside>
+  <p class="lead mt-s frag">A prompt is a data flow. It takes the level of what it holds.</p>
+  <aside class="notes"><p>Ask the heading's question; the room needs the prompt's level first, then the ministry's table. Press 1: Restricted. Press 2: where it may go. Press 3: the sentence to keep.</p><p>This is flow F11 of Lab 1.3. Then ask: what if the status read were skipped for questions about requirements only? The prompt would be Public and could go further. That is a design option, and it shows why classification is an input to the architecture.</p></aside>
 </section>
 
-<section class="slide" id="three-violations" data-lo="LO2" data-label="Violations">
-  <div class="kicker">Measured in Lab 1.3</div>
-  <h2>Three of the permits assistant's fourteen flows break the rule</h2>
+<section class="slide" id="three-violations" data-lo="LO2" data-label="Three flows">
+  <div class="kicker">The permits assistant's flows</div>
+  <h2>Three of the fourteen flows break a rule. Which rule?</h2>
   <table class="t small">
     <tr><th>Flow</th><th>Carries</th><th>Goes to</th><th>Breaks</th></tr>
-    <tr><td>F07</td><td>scanned deeds and site plans</td><td>external OCR</td><td>S12, applicant files stay in the Kingdom</td></tr>
-    <tr><td>F09</td><td>conversation logs</td><td>external analytics</td><td>S13, logs are personal data</td></tr>
-    <tr><td>F14</td><td>unpublished draft circulars</td><td>external summary model</td><td>S15, an unchecked assumption</td></tr>
+    <tr><td>F07</td><td>scanned deeds and site plans</td><td>external text recognition</td><td class="frag" data-frag="1">applicant files stay in the Kingdom</td></tr>
+    <tr><td>F09</td><td>conversation logs</td><td>external analytics</td><td class="frag" data-frag="1">logs are personal data</td></tr>
+    <tr><td>F14</td><td>unpublished draft circulars</td><td>external summary model</td><td class="frag" data-frag="2">an unchecked assumption: "regulation documents may go anywhere"</td></tr>
   </table>
-  <div class="callout tip mt-s"><b>Allowed, and worth saying so.</b> F04 sends the published code to an external embedding model.</div>
-  <aside class="notes"><p>From the solution run of Lab 1.3. F14 is the teaching moment: the data protection officer assumed regulation documents may go anywhere, and drafts are regulation documents that are not yet published. The fixes: OCR in the Kingdom, aggregate the dashboard inside, summarise drafts with a model in the Kingdom.</p></aside>
+  <div class="callout tip mt-s frag"><b>Allowed, and worth saying so.</b> F04 sends the published code to an external embedding model.</div>
+  <aside class="notes"><p>Ask the heading's question row by row. Press 1: F07 and F09. Ask: F14 carries no personal data, so what is wrong with it? Press 2: the drafts are not published yet, and somebody assumed they were free to go. Press 3: a flow that may leave.</p><p>From the solution run of Lab 1.3. The data protection officer made that assumption (S15), and drafts are regulation documents too. The fixes: text recognition in the Kingdom, aggregate the dashboard inside, summarise drafts with a model in the Kingdom.</p></aside>
 </section>
 
 <section class="slide" id="ethics-inputs" data-lo="LO1" data-label="Ethics as inputs">
   <div class="kicker">Responsible AI from the start</div>
   <h2>Ethics principles enter the design as scenarios, not as a final check</h2>
   <div class="cols cols-3">
-    <div class="card c-purple"><h4>Privacy and security</h4><p class="small mb0">Q4: no answer shows another applicant's file.</p></div>
-    <div class="card c-cyan"><h4>Transparency and explainability</h4><p class="small mb0">S14: citizens know it is an assistant; answers cite the clause.</p></div>
-    <div class="card c-coral"><h4>Accountability and responsibility</h4><p class="small mb0">Q5: approvals stay with an inspector, by measure.</p></div>
+    <div class="card c-purple"><h4>Privacy and security</h4><p class="small mb0 frag">Q4: no answer shows another applicant's file.</p></div>
+    <div class="card c-cyan"><h4>Transparency and explainability</h4><p class="small mb0 frag">Citizens know it is an assistant; answers cite the clause.</p></div>
+    <div class="card c-coral"><h4>Accountability and responsibility</h4><p class="small mb0 frag">Q5: approvals stay with an inspector, by measure.</p></div>
   </div>
-  <aside class="notes"><p>Three of the seven SDAIA AI Ethics Principles, each already a line in the scenario sheet. The Day 4 review checks that responsible-AI controls are designed in from the start; this is where they start. The National AI Risk Management Framework returns on Day 4 with the deviation request.</p><p>Sources: SDAIA AI Ethics Principles.</p></aside>
+  <aside class="notes"><p>Ask, card by card: which of today's scenarios or concerns already serves this principle? Press 1: privacy. Press 2: transparency. Press 3: accountability.</p><p>Three of the seven SDAIA AI Ethics Principles, each already in today's work. The Day 4 review checks that responsible-AI controls are designed in from the start; this is where they start. The National AI Risk Management Framework returns on Day 4, with a team's request to leave the standard.</p><p>Sources: SDAIA AI Ethics Principles.</p></aside>
 </section>
 
 <section class="slide" id="check-flow-level" data-lo="LO2">
@@ -394,12 +411,12 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Views</div>
   <h2>Each view answers one question for one audience</h2>
   <div class="cols cols-4">
-    <div class="card c-teal"><h4>Context</h4><p class="small mb0">Who and what does the system talk to? Sponsors read this.</p></div>
-    <div class="card c-cyan"><h4>Container</h4><p class="small mb0">What runs where, and how do the parts talk? Architects and security.</p></div>
-    <div class="card c-purple"><h4>Data flow</h4><p class="small mb0">Which data, at which level, goes where? The data protection officer.</p></div>
-    <div class="card c-coral"><h4>Request trace</h4><p class="small mb0">One request through every hop, with time and cost.</p></div>
+    <div class="card c-teal frag"><h4>Context</h4><p class="small mb0">The <dfn>context view</dfn>: who and what does the system talk to? Sponsors read this.</p></div>
+    <div class="card c-cyan frag"><h4>Container</h4><p class="small mb0">The <dfn>container view</dfn>: which parts run, where, and how do they talk? Architects and security.</p></div>
+    <div class="card c-purple frag"><h4>Data flow</h4><p class="small mb0">Which data, at which level, goes where? The data protection officer.</p></div>
+    <div class="card c-coral frag"><h4>Request trace</h4><p class="small mb0">One request through every hop, with time and cost.</p></div>
   </div>
-  <aside class="notes"><p>Context and container are the first two levels of the C4 model; the component and code levels rarely help at architecture reviews of AI systems. The data-flow view is Lab 1.3's table; the request trace is today's budget.</p><p>Sources: the C4 model.</p></aside>
+  <aside class="notes"><p>Ask: the sponsor gives you one minute and one drawing; what is on it? Press 1: the context view. Press 2: the container view; a container here is any part that runs on its own, such as a service, an index or a model. Press 3: the data-flow view, which is Lab 1.3's table. Press 4: the request trace, which becomes this session's budget.</p><p>Context and container are the first two levels of the C4 model; the component and code levels rarely help at architecture reviews of AI systems.</p><p>Sources: the C4 model.</p></aside>
 </section>
 
 <section class="slide" id="permits-assistant-context" data-lo="LO2" data-label="Context view">
@@ -413,16 +430,16 @@ uv run jupyter lab</code></pre>
     <div class="step c-cyan"><b>Permits system</b>status, read only</div>
   </div>
   <div class="cols cols-3 mt">
-    <div class="card flat c-purple"><h4>National single sign-on</h4><p class="small mb0">signs the applicant in</p></div>
-    <div class="card flat c-amber"><h4>Contact centre</h4><p class="small mb0">takes hand-overs</p></div>
-    <div class="card flat c-coral"><h4>Inspector</h4><p class="small mb0">reviews and approves</p></div>
+    <div class="card flat c-purple frag" data-frag="1"><h4>National single sign-on</h4><p class="small mb0">signs the applicant in</p></div>
+    <div class="card flat c-amber frag" data-frag="1"><h4>Contact centre</h4><p class="small mb0">takes hand-overs</p></div>
+    <div class="card flat c-coral frag" data-frag="1"><h4>Inspector</h4><p class="small mb0">reviews and approves</p></div>
   </div>
-  <aside class="notes"><p>This is what the generated Mermaid of Lab 1.4 step 2 shows. Note what is absent: the model, the index, the gateway. A sponsor does not need them, and a context view that shows them invites the wrong discussion.</p></aside>
+  <aside class="notes"><p>Start with the line from the applicant to the permits system. Press 1: the three others the assistant depends on.</p><p>This is what the generated Mermaid of Lab 1.4, step 2, shows. Point out what is absent: the model, the index, the gateway. A sponsor does not need them, and a context view that shows them invites the wrong discussion.</p></aside>
 </section>
 
 <section class="slide" id="views-as-code" data-lo="LO2" data-label="As code">
   <div class="kicker">Views as code</div>
-  <h2>Generate views from one model, so a pull request changes them</h2>
+  <h2>Write one model file and generate every view from it</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="views/containers.mmd"><code class="language-text">flowchart LR
   subgraph permits_assistant["Permits assistant"]
@@ -431,12 +448,12 @@ uv run jupyter lab</code></pre>
   end
   gateway --&gt;|routes by classification| answer_model</code></pre>
     <ul class="bullets small">
-      <li>One model file holds elements and relations; every view is generated.</li>
-      <li>A change of hosting is a diff a reviewer sees.</li>
-      <li>A check can read the same model: Day 4 does.</li>
+      <li class="frag">The model file holds elements and relations.</li>
+      <li class="frag">A change of hosting is a difference that a reviewer sees in the pull request.</li>
+      <li class="frag">A check can read the same file: Day 4 does.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Show the full generated file from the solution run if the room asks. Tool slot: Structurizr DSL keeps one model and many views by design; Mermaid and PlantUML render text diagrams in most code hosts. The lab uses a JSON model and generates Mermaid because it needs no install. Paste the file into any Mermaid viewer to see it drawn.</p><p>Sources: Structurizr DSL documentation.</p></aside>
+  <aside class="notes"><p>Press 1: what the one file holds. Ask: someone moves the answer model to another host; how does a reviewer find out? Press 2: the change shows in the pull request. Press 3: a program can read it too.</p><p>Show the full generated file from the solution run if the room wants it. Structurizr DSL keeps one model and many views by design; Mermaid and PlantUML render text diagrams in most code hosts. The lab uses a JSON model and generates Mermaid because it needs no install. Paste the file into any Mermaid viewer to see it drawn.</p><p>Sources: Structurizr DSL documentation.</p></aside>
 </section>
 
 <section class="slide" id="hosting-on-boxes" data-lo="LO2" data-label="Hosting">
@@ -447,50 +464,52 @@ uv run jupyter lab</code></pre>
     <tr><td>Permits-assistant service</td><td>Python</td><td>ministry</td></tr>
     <tr><td>Platform gateway</td><td>AI gateway</td><td>ministry</td></tr>
     <tr><td>Regulations index</td><td>vector and keyword index</td><td>ministry</td></tr>
-    <tr><td>Reranker</td><td>cross-encoder</td><td>ministry</td></tr>
-    <tr class="hl"><td>Answer model</td><td>ksa-general-m</td><td>ksa_cloud</td></tr>
+    <tr><td><dfn>Reranker</dfn>: puts the best clauses first</td><td>small scoring model</td><td>ministry</td></tr>
+    <tr><td>Answer model</td><td>ksa-general-m</td><td>ksa_cloud</td></tr>
     <tr><td>Log store</td><td>object store, 90-day expiry</td><td>ministry</td></tr>
   </table>
-  <aside class="notes"><p>Seven containers in the model; the portal widget is omitted here for space. The highlighted row is the one placement decision Day 2 will revisit: a model in a cloud region of the Kingdom, or one in the ministry.</p></aside>
+  <p class="small mt-s frag">No box breaks the rule: only the answer model leaves the ministry, for a cloud region in the Kingdom.</p>
+  <aside class="notes"><p>Ask: applicants' Restricted data passes through these boxes; does any of them break P-01? Give the room time to read the last column. Press 1: none does.</p><p>Seven containers in the model; the portal widget is omitted here for space. The answer model's hosting is the one placement decision Day 2 revisits: a model in a cloud region of the Kingdom, or one in the ministry.</p></aside>
 </section>
 
 <section class="slide" id="request-hops" data-lo="LO2" data-label="One request">
   <div class="kicker">One request traced</div>
-  <h2>Two hops hold most of the time of a request</h2>
+  <h2>Where does the time of a request go?</h2>
   <div class="bars">
-    <div class="row"><span>Answer model</span><div class="bar c-coral" style="--w:100%"></div><span class="val">2,900 ms</span></div>
-    <div class="row"><span>Reranker</span><div class="bar c-amber" style="--w:22%"></div><span class="val">650 ms</span></div>
-    <div class="row"><span>Status read</span><div class="bar c-cyan" style="--w:14%"></div><span class="val">400 ms</span></div>
-    <div class="row"><span>Retrieval</span><div class="bar c-teal" style="--w:6%"></div><span class="val">180 ms</span></div>
-    <div class="row"><span>Portal, sign-on, gateway</span><div class="bar c-navy" style="--w:6%"></div><span class="val">160 ms</span></div>
+    <div class="row"><span>Portal, sign-on, gateway</span><div class="bar c-navy frag" data-frag="1" style="--w:6%"></div><span class="val frag" data-frag="1">160 ms</span></div>
+    <div class="row"><span>Status read</span><div class="bar c-cyan frag" data-frag="1" style="--w:14%"></div><span class="val frag" data-frag="1">400 ms</span></div>
+    <div class="row"><span>Retrieval</span><div class="bar c-teal frag" data-frag="1" style="--w:6%"></div><span class="val frag" data-frag="1">180 ms</span></div>
+    <div class="row"><span>Reranker</span><div class="bar c-amber frag" data-frag="1" style="--w:22%"></div><span class="val frag" data-frag="1">650 ms</span></div>
+    <div class="row"><span>Answer model</span><div class="bar c-coral frag" data-frag="1" style="--w:100%"></div><span class="val frag" data-frag="1">2,900 ms</span></div>
   </div>
   <p class="caption">p95 per hop, from the supplied hop measurements (synthetic). The log write is off the user's path.</p>
-  <aside class="notes"><p>From request_hops.csv, used in Lab 1.4 step 4. Ask which hop the architect controls: the reranker and the context size are design choices; the model's speed is a choice of model.</p></aside>
+  <aside class="notes"><p>Ask: which two hops take the most time? Press 1: the measured times; the answer model and the reranker hold most of them.</p><p>From request_hops.csv, used in Lab 1.4, step 4. Then ask which hops the architect controls: the reranker and the context size are design choices; the model's speed is a choice of model.</p></aside>
 </section>
 
 <section class="slide" id="budget-result" data-lo="LO2" data-label="Budget">
   <div class="kicker">The budget</div>
-  <h2>The request costs half its budget and runs 290 ms over its time</h2>
+  <h2>Does one request fit its time and its cost?</h2>
+  <p class="lead">Targets: 4,000 ms at p95 and SAR 0.05 a request.</p>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">4,290 ms</div><div class="lbl">sum of p95s on the user's path; target 4,000</div></div>
-    <div class="stat"><div class="big">SAR 0.025</div><div class="lbl">per request, from tokens and the price card; target 0.05</div></div>
-    <div class="stat"><div class="big">3,640 ms</div><div class="lbl">without the reranker for status questions</div></div>
+    <div class="stat frag"><div class="big">4,290 ms</div><div class="lbl">sum of the hops' p95s: 290 ms over</div></div>
+    <div class="stat frag"><div class="big">SAR 0.025</div><div class="lbl">from tokens and the price card: half the budget</div></div>
+    <div class="stat frag"><div class="big">3,640 ms</div><div class="lbl">without the reranker, for status questions</div></div>
   </div>
-  <aside class="notes"><p>All three numbers from the solution run of Lab 1.4 (the third is the stretch). Removing the reranker for status questions fits the time budget, and it reopens Q1: answer quality must be re-tested on those questions. That trade-off is a decision record on Day 2.</p></aside>
+  <aside class="notes"><p>Have the room add up the hops of the previous slide, then ask: are we inside 4,000 ms? Press 1: 290 ms over. Press 2: the cost, at half its budget. Ask: which hop would you drop, and for which questions? Press 3: the reranker, for status questions.</p><p>All three numbers are from the solution run of Lab 1.4 (the third is the stretch). Dropping the reranker fits the time budget and reopens Q1: answer quality must be tested again on those questions. That trade-off is a decision record on Day 2.</p></aside>
 </section>
 
-<section class="slide" id="sum-is-bound" data-lo="LO2" data-label="Upper bound">
+<section class="slide" id="sum-is-bound" data-lo="LO2" data-label="Two totals">
   <div class="kicker">Reading a budget</div>
-  <h2>A sum of p95s is an upper bound; check it against one measurement</h2>
+  <h2>The hops add up to 4,290 ms; the pilot measured 4,866. Why?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Slow tails of different hops rarely meet in one request, so the sum overstates.</li>
-      <li>Retries and queues add time no single hop shows, so the sum can also understate.</li>
-      <li>The pilot measured 4,866 ms end to end: here the bound was not pessimistic.</li>
+      <li class="frag">Slow tails rarely meet in one request, so a sum of p95s usually overstates: an upper bound.</li>
+      <li class="frag">Retries and queues add time that no single hop shows. Here they broke the bound.</li>
+      <li class="frag">Budget per hop to find where to cut; measure end to end to know you are done.</li>
     </ul>
-    <div class="callout warn small"><b>What goes wrong.</b> A budget built from p50s. It fits on paper, and half the users wait longer.</div>
+    <div class="callout warn small frag"><b>What goes wrong.</b> A budget built from medians. It fits on paper, and half the users wait longer.</div>
   </div>
-  <aside class="notes"><p>The gap between 4,290 and 4,866 comes from long-context retries planted in the pilot (every 23rd request). The lesson: budget per hop to find where to cut, measure end to end to know whether you are done.</p></aside>
+  <aside class="notes"><p>Ask the heading's question. Press 1: what normally happens, which points the other way. Ask again: so what did the sum miss? Press 2: retries and queues. Press 3: the working rule. Press 4: the common mistake.</p><p>The gap comes from long-context retries planted in the pilot (every 23rd request).</p></aside>
 </section>
 
 <section class="slide" id="check-budget" data-lo="LO2">
@@ -517,11 +536,11 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Day 1</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Sort before you design</h4><p class="small mb0">Constraints said once rule out designs; find them first.</p></div>
-    <div class="card c-coral"><h4>Numbers make scenarios testable</h4><p class="small mb0">A metric, a statistic and a target, owned by the stakeholder.</p></div>
-    <div class="card c-purple"><h4>Classification decides placement</h4><p class="small mb0">Every flow has a level, and every box shows where it runs.</p></div>
+    <div class="card c-teal frag"><h4>Sort before you design</h4><p class="small mb0">Constraints said once rule out designs; find them first.</p></div>
+    <div class="card c-coral frag"><h4>Numbers make scenarios testable</h4><p class="small mb0">A metric, a statistic and a target, owned by the stakeholder.</p></div>
+    <div class="card c-purple frag"><h4>Classification decides placement</h4><p class="small mb0">Every flow has a level, and every box shows where it runs.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one permits-assistant scenario they would defend first in front of the sponsor. Keep the answers for Day 2's options.</p></aside>
+  <aside class="notes"><p>Ask each table for one thing it will keep from today. Press 1: sort first. Press 2: numbers. Press 3: placement.</p><p>Then have each table name the one permits-assistant scenario it would defend first in front of the sponsor. Keep the answers for Day 2's options.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
