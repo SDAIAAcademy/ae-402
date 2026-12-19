@@ -34,7 +34,21 @@
     "placement rule",
     "context view",
     "container view",
-    "reranker"
+    "reranker",
+    "agent|agentic",
+    "fine-tuning|fine-tuned",
+    "event-driven",
+    "idempotent",
+    "baseline|non-generative baseline",
+    "open-weight model",
+    "total cost of ownership",
+    "sensitivity analysis",
+    "crossover",
+    "lock-in",
+    "facade",
+    "decision record",
+    "review trigger|trigger",
+    "lint"
   ],
   "audience": "Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.",
   "prerequisites": [
