@@ -153,7 +153,7 @@ Each line is a capability; the examples are interchangeable.
 - [OpenTofu: Command: plan](https://opentofu.org/docs/cli/commands/plan/)
 <!-- /academy:sources -->
 
-## National references as the catalog names them
+## National references
 
 - Personal Data Protection Law and its implementing regulations: https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf and https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf
 - Regulation on Personal Data Transfer outside the Kingdom: https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf

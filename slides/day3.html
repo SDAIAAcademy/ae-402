@@ -416,12 +416,12 @@ review: 2027-03-31</code></pre>
 
 <section class="slide" id="dedicated-when" data-lo="LO4" data-label="Dedicated">
   <div class="kicker">The third model</div>
-  <h2>When is a deployment of its own worth it?</h2>
+  <h2>A deployment of its own needs a reason</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Take it when</h4><p class="small mb0">the team's level forbids sharing, its steady load fills a copy, or its objective is stricter.</p></div>
     <div class="card c-coral frag"><h4>Its price</h4><p class="small mb0">idle copies, its own upgrades, and a second copy for availability.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: three reasons. Ask: the contracts team says yes; what will it pay for that it does not pay for today? Press 2: the price.</p><p>The contracts team's Secret documents are the case's example. Whether the price is worth it is the options paper's question of Day 2; depth on the costs of self-hosting is in AE-312.</p></aside>
+  <aside class="notes"><p>Ask for one good reason. Press 1: three of them. Ask: the contracts team says yes; what will it pay for that it does not pay for today? Press 2: the price.</p><p>The contracts team's Secret documents are the case's example. Whether the price is worth it is the options paper's question of Day 2; depth on the costs of self-hosting is in AE-312.</p></aside>
 </section>
 
 <section class="slide" id="check-tenancy" data-lo="LO4">
@@ -450,7 +450,7 @@ review: 2027-03-31</code></pre>
 
 <section class="slide" id="failure-domains" data-lo="LO4" data-label="Failure domains">
   <div class="kicker">Resilience as a quality attribute</div>
-  <h2>What can fail together?</h2>
+  <h2>Copies help when they fail apart</h2>
   <table class="t small">
     <tr><th><dfn>Failure domain</dfn>: all that fails together</th><th>Takes down</th></tr>
     <tr><td>A zone of the cloud region</td><td class="frag" data-frag="1">hosts, power and network of one zone</td></tr>
@@ -485,7 +485,7 @@ model  = parallel(zone a, b, c, about 99.91% each)</code></pre>
 
 <section class="slide" id="nines-as-minutes" data-lo="LO4" data-label="R1 in minutes">
   <div class="kicker">R1 against the request path</div>
-  <h2>Is one copy of the model enough for R1?</h2>
+  <h2>One copy of the model, against R1</h2>
   <div class="callout recap"><b>Recap.</b> An availability target is a budget of minutes: 99.95% of a year leaves about 263 minutes down.</div>
   <div class="cols cols-2 mid mt-s">
     <div class="stack">
@@ -499,7 +499,7 @@ path 0.9995 × 0.999 = 99.85% ≈ 788 min</code></pre>
       <li class="frag" data-frag="2">Only copies in other failure domains close the gap.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The recap line is all the room needs; depth on objectives and error budgets is in AE-403. Ask the heading's question; the room can multiply. Press 1: no, by a factor of three on the path. Press 2: what closes the gap; R1 removes topologies before price compares them.</p><p>0.05% of 525,600 is 262.8 minutes. Unless one copy beats 99.95% by itself, a second copy is needed, and it must not fail with the first. Here the minutes have one job: deciding which topology can meet R1 at all, which the year of outages on the next slide tests.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs; depth on objectives and error budgets is in AE-403. Ask: is one copy enough? The room can multiply. Press 1: no, by a factor of three on the path. Press 2: what closes the gap; R1 removes topologies before price compares them.</p><p>0.05% of 525,600 is 262.8 minutes. Unless one copy beats 99.95% by itself, a second copy is needed, and it must not fail with the first. Here the minutes have one job: deciding which topology can meet R1 at all, which the year of outages on the next slide tests.</p></aside>
 </section>
 
 <section class="slide" id="year-of-outages" data-lo="LO4" data-label="A year">
@@ -533,7 +533,7 @@ path 0.9995 × 0.999 = 99.85% ≈ 788 min</code></pre>
 
 <section class="slide" id="standby-temperature" data-lo="LO4" data-label="Standby">
   <div class="kicker">What the second site holds</div>
-  <h2>How warm should the standby be?</h2>
+  <h2>A warmer standby costs more</h2>
   <table class="t small">
     <tr><th>Second site</th><th>Holds</th><th>Typical failover</th><th>Cost</th></tr>
     <tr><td>Cold</td><td>space, power and network</td><td class="frag" data-frag="1">days</td><td class="frag" data-frag="1">lowest</td></tr>
