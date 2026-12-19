@@ -65,7 +65,20 @@
     "failover|failovers",
     "recovery point objective|RPO",
     "recovery time objective|RTO",
-    "witness"
+    "witness",
+    "golden path|golden paths",
+    "gate|gates",
+    "fitness function|fitness functions",
+    "policy as code",
+    "infrastructure as code",
+    "drift|drifts",
+    "ATAM",
+    "utility tree",
+    "sensitivity point|sensitivity points",
+    "trade-off point|trade-off points",
+    "non-risk|non-risks",
+    "deviation|deviations",
+    "residual risk"
   ],
   "audience": "Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.",
   "prerequisites": [

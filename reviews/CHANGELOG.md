@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+- Pace: each teaching day is between 1,900 and 2,600 words on its slides (2,542, 2,510, 2,598 and 2,593). Days 3 and 4 were 3,038 and 2,949; wording was tightened and explanations moved to the notes. No slide, figure, checkpoint answer, lab or question was removed.
+- Terms: `course.json` lists 61 terms, each defined once on a slide before its first use.
+- Added: `course-map` and `course-assumes` (day 1), the plan of the course and the ideas it assumes, in one line each. Later assumed ideas have a recap line where they are used.
+- Steps: content slides reveal their points in up to five steps, and the notes say what each step shows. Headings that gave an answer away are now questions or neutral statements.
+- Correction: the notes of `standby-temperature` (day 3) said the regulations index could be rebuilt on failover; its recovery time objective is 30 minutes and a rebuild takes 6 hours, so it needs the nightly copy at the second site, as `rto-rpo` says.
+- Scenario R1 (availability when a site or region fails) is now stated on `failure-domains` (day 3) before it is used.
+- Closing slide: AE-403 is a prerequisite, so it is no longer listed as a next course. Pre-work no longer points to a day of another course.
+
 ## 2027.3.1 (2026-12-15)
 
 - Recall instead of re-teaching. Day 3, session 4: `nines-as-minutes` no longer teaches availability as minutes (the table of nines is removed). It recalls AE-403 (objectives and error budgets) in one line and keeps this course's decision: R1 leaves about 263 minutes a year, a single model copy at 99.9% spends twice that, parts in series spend it together, and only copies in other failure domains close the gap, so R1 removes topologies before price compares them. No figure, checkpoint, lab or question changed.

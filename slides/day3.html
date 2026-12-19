@@ -366,11 +366,11 @@ review: 2027-03-31</code></pre>
   <h2>Each incident needs its own control</h2>
   <table class="t">
     <tr><th>Control</th><th>Contains</th><th>Does nothing for</th></tr>
-    <tr><td>A cap on each team's share of capacity</td><td>noisy neighbour</td><td class="frag" data-frag="1">spend</td></tr>
-    <tr><td>A budget per key</td><td>runaway agent</td><td class="frag" data-frag="1">capacity</td></tr>
-    <tr><td>A key per team, revoked on a spike</td><td>leaked key</td><td class="frag" data-frag="1">a slow, legitimate overload</td></tr>
+    <tr><td>A cap on each team's share of capacity</td><td class="frag" data-frag="1">noisy neighbour</td><td class="frag" data-frag="2">spend</td></tr>
+    <tr><td>A budget per key</td><td class="frag" data-frag="1">runaway agent</td><td class="frag" data-frag="2">capacity</td></tr>
+    <tr><td>A key per team, revoked on a spike</td><td class="frag" data-frag="1">leaked key</td><td class="frag" data-frag="2">a slow, legitimate overload</td></tr>
   </table>
-  <aside class="notes"><p>Ask: suppose you could afford only one of these controls; what would still go wrong? Press 1: what each one does not touch.</p><p>The tenancy model is the set of controls. Depth on budgets and limits is in AE-312. The stretch finds the largest safe cap: 0.5 of capacity holds for this hour's noisy neighbour. A smaller cap is safer and slows the culprit's legitimate batch more; that trade-off belongs in a decision record.</p></aside>
+  <aside class="notes"><p>Press 1: each control contains one of the three incidents. Ask: and what does each one leave untouched? Press 2: why one control is not enough.</p><p>The tenancy model is the set of controls. Depth on budgets and limits is in AE-312. The stretch finds the largest safe cap: 0.5 of capacity holds for this hour's noisy neighbour. A smaller cap is safer and slows the culprit's legitimate batch more; that trade-off belongs in a decision record.</p></aside>
 </section>
 
 <section class="slide" id="cap-worked" data-lo="LO4" data-label="A cap, worked">
@@ -411,7 +411,7 @@ review: 2027-03-31</code></pre>
     <div class="arrow frag" data-frag="4">→</div>
     <div class="step c-coral frag" data-frag="4"><b>Revoke</b>on a spike, or when the owner leaves</div>
   </div>
-  <aside class="notes"><p>Press 1: issue. Press 2: scope. Press 3: rotate. Press 4: revoke; a spike is a rate above five times normal. Then ask: the legacy key in this morning's logs still calls a model and has no owner; which step did it miss? (The first.)</p><p>The rotation period and overlap are the case's choices. The overlap lets a team move to the new key without an outage, which is what makes rotation routine and revocation no crisis.</p></aside>
+  <aside class="notes"><p>Ask: the legacy key in this morning's logs still calls a model, and nobody can be asked about it; what went wrong, and when? Press 1: at the start, when it was issued without an owner. Press 2: scope. Press 3: rotate. Press 4: revoke; a spike is a rate above five times normal.</p><p>The rotation period and overlap are the case's choices. The overlap lets a team move to the new key without an outage, which is what makes rotation routine and revocation no crisis.</p></aside>
 </section>
 
 <section class="slide" id="dedicated-when" data-lo="LO4" data-label="Dedicated">
@@ -552,7 +552,7 @@ path 0.9995 × 0.999 = 99.85% ≈ 788 min</code></pre>
     <div class="card c-coral frag"><h4>Two sites</h4><p class="small mb0">Each sees the other gone. If both take over, two decision logs disagree.</p></div>
     <div class="card c-teal frag"><h4>Two sites and a <dfn>witness</dfn></h4><p class="small mb0">A vote in a third place. The site that reaches it has two votes of three and serves; the other stops.</p></div>
   </div>
-  <aside class="notes"><p>Ask: you are the main site, and the other one has gone silent; is it dead, or is the link cut? Press 1: from inside you cannot tell, and both may take over. Press 2: the third vote. The witness holds no data, so P-01 lets it sit in a cloud zone in the Kingdom.</p><p>This is quorum: a majority of an odd number of voters. It matters most for the decision log, which may lose nothing; a store that splits in two is worse than one that is down for 20 minutes.</p></aside>
+  <aside class="notes"><p>Ask: you are the main site, and all you can see is that the other one has gone silent; do you take over? Press 1: from inside you cannot tell a dead site from a cut link, and both may take over. Press 2: the third vote. The witness holds no data, so P-01 lets it sit in a cloud zone in the Kingdom.</p><p>This is quorum: a majority of an odd number of voters. It matters most for the decision log, which may lose nothing; a store that splits in two is worse than one that is down for 20 minutes.</p></aside>
 </section>
 
 <section class="slide" id="placement-rules-the-standby" data-lo="LO4" data-label="Two left">

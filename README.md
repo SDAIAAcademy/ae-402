@@ -78,9 +78,8 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 - **Guided pre-work (about two hours):** open `labs/D1_1_drivers.ipynb` in Google Colab, or run `uv sync` in
   `labs/`, and run its first two cells (no key is needed); read the case brief in `labs/data/case/brief.md` and
-  the three interview notes in `labs/data/case/interviews/`; refresh the four national data classification levels
-  and the gateway budgets and kill switches of AE-305 Day 4. Bring one decision from your own work that nobody
-  wrote down.
+  the three interview notes in `labs/data/case/interviews/`; look up the four national data classification levels.
+  Bring one decision from your own work that nobody wrote down.
 - **Supervised entry and exit checks, without AI (20%):** write a scenario, find the missing consequence in a
   decision record, place a classified data flow.
 - **Capstone rubric (60%) and panel defence (20%).** Passing needs 70% overall and at least 60% on both the
