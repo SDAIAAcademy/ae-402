@@ -45,7 +45,7 @@
     <tr><td>Trace format, audit fields</td><td class="frag" data-frag="2">a shared library, versioned</td><td class="frag" data-frag="2">one fix reaches every service at its next release</td></tr>
     <tr><td>Classification check</td><td class="frag" data-frag="3">the gateway, and the template too</td><td class="frag" data-frag="3">it must hold for a service that left the path</td></tr>
   </table>
-  <aside class="notes"><p>A template is copied into the team's repository and then belongs to the team; a library is a dependency the platform releases; the gateway is a service the platform runs. Ask the heading's question for each row. Press 1: what teams will change. Press 2: what must change everywhere. Press 3: what nobody may leave behind.</p><p>The evaluation gate goes in the template, because each team owns its evaluation set; Session 2 checks that the gate is there.</p></aside>
+  <aside class="notes"><p>A template is copied into the team's repository and then belongs to the team; a library is a dependency the platform releases; the gateway is a service the platform runs. Ask the heading's question for the first two rows. Press 1: what teams will change. Press 2: what must change everywhere. Yesterday the gateway got the classification check. Ask: now the template checks it too, so why keep it at the gateway? Press 3: a service may leave the path.</p><p>The evaluation gate goes in the template, because each team owns its evaluation set; Session 2 checks that the gate is there.</p></aside>
 </section>
 
 <section class="slide" id="hard-coded" data-lo="LO5" data-label="Hard-coded">
@@ -57,14 +57,14 @@
     <tr><td><code>TEAM = "T01"</code></td><td>team</td><td class="frag" data-frag="1">required</td></tr>
     <tr><td><code>LEVEL = "Restricted"</code></td><td>classification</td><td class="frag" data-frag="1">three choices</td></tr>
     <tr><td><code>MODEL = "ksa-general-m"</code></td><td>model_alias</td><td class="frag" data-frag="2">must be allowed for the level</td></tr>
-    <tr><td><code>python eval.py</code>, by hand</td><td>eval_gate, eval_min_score</td><td class="frag" data-frag="2">on, and 0.80 or more</td></tr>
+    <tr><td><code>python eval.py</code>, by hand</td><td>eval_gate, eval_min_score</td><td class="frag" data-frag="2">on by default, and 0.80 or more</td></tr>
   </table>
-  <aside class="notes"><p>Ask: which answers should the template refuse to accept? Press 1: the simple ones. Press 2: the model and the evaluation.</p><p>TOP_K, the number of passages retrieved, stays fixed: it is a tuning choice the platform owns. Ask what else they would not let a team change. Usual answers: the tracing format and the audit fields.</p></aside>
+  <aside class="notes"><p>Ask: which answers should the template refuse to accept? Press 1: the simple ones. Press 2: the model and the evaluation. The gate is on by default; a later slide shows what happens when a team switches it off.</p><p>TOP_K, the number of passages retrieved, stays fixed: it is a tuning choice the platform owns. The tracing format and the audit fields stay fixed too: they come from the library of the last slide.</p></aside>
 </section>
 
 <section class="slide" id="validator" data-lo="LO5" data-label="The model question">
   <div class="kicker">The template's model question</div>
-  <h2>A Restricted team picks an external model. When does it find out?</h2>
+  <h2>A Restricted team picks an external model</h2>
   <pre class="code s" data-file="copier.yml"><code class="language-yaml">model_alias:
   type: str
   choices: [ext-frontier-l, ksa-general-m, own-open-s]
@@ -75,25 +75,26 @@
     {{ classification }} data may not go to {{ model_alias }}{% endif %}</code></pre>
   <div class="trace s mt frag">
     <div class="ev guard"><b>refused</b>Validation error for question 'model_alias': Restricted data may not go to ext-frontier-l (external)</div>
+    <div class="ev final"><b>when</b>before any code exists</div>
   </div>
-  <aside class="notes"><p>copier.yml holds the questions of Copier, the tool that generates a service from a template. Ask the heading's question. Press 1: at generation, before a line of the service exists.</p><p>From the solution run. The gateway would refuse the same request at run time (Lab 3.2). Two lines of defence, the earlier one cheaper.</p></aside>
+  <aside class="notes"><p>copier.yml holds the questions of Copier, the tool that generates a service from a template. The validator at the bottom refuses a model that the level does not allow. Ask: the gateway would refuse this team's calls anyway; what does the team gain when the template refuses as well? Press 1: the message, and when it comes: nothing has been built on the wrong model yet.</p><p>From the solution run. The gateway would refuse the same request at run time (Lab 3.2), after the service is written. Two lines of defence: the earlier one is cheaper, and the later one also covers services that left the path.</p></aside>
 </section>
 
 <section class="slide" id="three-gates" data-lo="LO5" data-label="Three gates">
   <div class="kicker">The inspections assistant, generated</div>
   <h2>Its pipeline passes three gates nobody on its team wrote</h2>
   <div class="trace s">
-    <div class="ev result frag"><b>evaluation</b>pass · the right passage found for 10 of 10 questions: 1.00 against 0.85</div>
-    <div class="ev result frag"><b>classification</b>pass · Restricted data to ksa-general-m (ksa_cloud)</div>
-    <div class="ev result frag"><b>tracing</b>pass · 2 spans, no question text</div>
-    <div class="ev final"><b>pipeline</b>exit code 0</div>
+    <div class="ev result frag" data-frag="1"><b>evaluation</b>pass · the right passage found for 10 of 10 questions: 1.00 against 0.85</div>
+    <div class="ev result frag" data-frag="2"><b>classification</b>pass · Restricted data to ksa-general-m (ksa_cloud)</div>
+    <div class="ev result frag" data-frag="3"><b>tracing</b>pass · 2 steps recorded, no question text</div>
+    <div class="ev final frag" data-frag="3"><b>pipeline</b>exit code 0</div>
   </div>
-  <aside class="notes"><p>Press 1: the evaluation. Press 2: the placement. Press 3: the trace, which carries the service, the team, the level and a hash of the question. Ask: may the team now tell its sponsor that the assistant is good?</p><p>Measured in Lab 4.1. The team supplied its documents and its evaluation set, nothing else. A retrieval hit rate of 1.00 on ten synthetic questions says the plumbing works, not that the inspections assistant is good: the evaluation set is the team's to grow.</p></aside>
+  <aside class="notes"><p>Press 1: the evaluation. Press 2: the placement. Press 3: the trace, which carries the service, the team, the level and a hash of the question, and the result of the whole pipeline. Ask: may the team now tell its sponsor that the assistant is good?</p><p>Measured in Lab 4.1. The team supplied its documents and its evaluation set, nothing else. A retrieval hit rate of 1.00 on ten synthetic questions says the plumbing works, not that the inspections assistant is good: the evaluation set is the team's to grow.</p></aside>
 </section>
 
 <section class="slide" id="gate-off" data-lo="LO5" data-label="Not ready">
   <div class="kicker">A team that is not ready</div>
-  <h2>A team has no evaluation set yet. May it switch the gate off?</h2>
+  <h2>A team with no evaluation set may switch the gate off. On what terms?</h2>
   <div class="cols cols-2">
     <div class="trace s frag" data-frag="1">
       <div class="ev guard"><b>evaluation</b>off · switched off by the team: no evaluation set yet; due 2026-12-15</div>
@@ -105,7 +106,7 @@
       <li class="frag" data-frag="3">A register lists every gate that is off, its team and its date.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Take votes. Press 1: yes, and the pipeline passes and says so. Press 2: but never without a reason. Press 3: and never out of sight.</p><p>The waste team in Lab 4.1. A gate that can be switched off silently is a suggestion; one that needs a reason and appears in a register is a standard with a visible exit. Session 4 is the same idea for a bigger exception.</p></aside>
+  <aside class="notes"><p>Say that the team may, and that the platform wants to see it: that is a goal of this session. Ask: what should the team have to write down? Press 1: a reason and a date; the pipeline passes and says both. Press 2: no reason, no switch. Press 3: where the platform sees it.</p><p>The waste team in Lab 4.1. A gate that can be switched off silently is a suggestion; one that needs a reason and appears in a register is a standard with a visible exit. Session 4 is the same idea for a bigger exception.</p></aside>
 </section>
 
 <section class="slide" id="template-update" data-lo="LO5" data-label="After the copy">
@@ -190,7 +191,7 @@
     <tr><td>An evaluation that can block</td><td class="frag" data-frag="1">at each commit</td><td class="frag" data-frag="1">the pipeline definition</td></tr>
     <tr><td>p95 within the latency scenario</td><td class="frag" data-frag="2">all the time</td><td class="frag" data-frag="2">production traces</td></tr>
   </table>
-  <aside class="notes"><p>Ask: when can each of these be checked, and from what? Press 1: the first two read a file. Press 2: the third watches the running system, over the whole request path.</p><p>Building Evolutionary Architectures (Ford, Parsons, Kua and Sadalage) sorts fitness functions as atomic or holistic (one characteristic, or several together), triggered or continual, static or dynamic. The lab writes the first two kinds; the third is where a review's latency scenario keeps being checked after go-live. Source: N. Ford, R. Parsons, P. Kua and P. Sadalage, Building Evolutionary Architectures, 2nd edition.</p></aside>
+  <aside class="notes"><p>Press 1: the first two read a file at each commit, as on the last slide. Ask: can a file tell you whether the third holds? What would you read, and when? Press 2: no; it watches the running system, over the whole request path.</p><p>Building Evolutionary Architectures (Ford, Parsons, Kua and Sadalage) sorts fitness functions as atomic or holistic (one characteristic, or several together), triggered or continual, static or dynamic. The lab writes the first two kinds; the third is where a review's latency scenario keeps being checked after go-live. Source: N. Ford, R. Parsons, P. Kua and P. Sadalage, Building Evolutionary Architectures, 2nd edition.</p></aside>
 </section>
 
 <section class="slide" id="design-data" data-lo="LO5" data-label="Design as data">
@@ -220,7 +221,7 @@
     <tr><td>staff_assistant</td><td>an employee's leave record to an external model</td><td class="frag" data-frag="1">pass</td><td class="frag" data-frag="2">fail</td></tr>
     <tr><td>inspections</td><td>Restricted photos, with an external fallback</td><td class="frag" data-frag="1">pass</td><td class="frag" data-frag="2">fail</td></tr>
   </table>
-  <aside class="notes"><p>Ask for pass or fail, design by design. Press 1: the evaluation check, which asks whether an evaluation can stop a deployment. Press 2: the placement check.</p><p>Measured in Lab 4.2. Each failure message names the service, the flow or stage, and what to change: a team reads the message, not the check's code.</p></aside>
+  <aside class="notes"><p>The last slide settled the placement of inspections. Ask for pass or fail on the others, design by design. Press 1: the evaluation check, which asks whether an evaluation can stop a deployment. Press 2: the placement check.</p><p>Measured in Lab 4.2. Each failure message names the service, the flow or stage, and what to change: a team reads the message, not the check's code.</p></aside>
 </section>
 
 <section class="slide" id="follow-fallback" data-lo="LO5" data-label="Fallbacks">
@@ -477,7 +478,7 @@
     <div class="stat frag"><div class="big">5,445</div><div class="lbl">Restricted photos a month abroad if approved as asked</div></div>
     <div class="stat frag"><div class="big">about 90</div><div class="lbl">a month abroad if a detector on the tablet holds back the rest</div></div>
   </div>
-  <aside class="notes"><p>The inspections team lead asks to use the external vision model for twelve months. Press 1: the cost of no. Press 2: the cost of yes. Ask: is there an answer between the two? Press 3: send only the photos the detector passes.</p><p>Measured in Lab 4.4, from 400 labelled synthetic photos: 30% show faces, plates or documents; the on-device detector let 2 of the 121 Restricted ones through. Two misses is a thin estimate, so the conditions ask for a measurement on 1,000 photos within 30 days.</p></aside>
+  <aside class="notes"><p>The inspections team lead asks to use the external vision model for twelve months. Press 1: the cost of no. Press 2: the cost of yes. Ask: only some photos are Restricted; how could the team send the others and keep those in the Kingdom? Press 3: a detector on the tablet decides, and misses a few.</p><p>Measured in Lab 4.4, from 400 labelled synthetic photos: 30% show faces, plates or documents; the on-device detector let 2 of the 121 Restricted ones through. Two misses is a thin estimate, so the conditions ask for a measurement on 1,000 photos within 30 days.</p></aside>
 </section>
 
 <section class="slide" id="residual-range" data-lo="LO6" data-label="A thin sample">
@@ -489,7 +490,7 @@
     <tr><td>2 of 121 Restricted photos</td><td class="num">1.7%</td><td class="num frag" data-frag="1">0.5% to 5.8%</td><td class="num frag" data-frag="1">about 25 to 320</td></tr>
     <tr><td>17 of 1,000, if the rate holds</td><td class="num">1.7%</td><td class="num frag" data-frag="2">1.1% to 2.7%</td><td class="num frag" data-frag="2">about 60 to 150</td></tr>
   </table>
-  <p class="small mt-s frag" data-frag="3">The data owner accepts the range.</p>
+  <p class="small mt-s frag" data-frag="3">The data owner has to accept the range, not the 90.</p>
   <aside class="notes"><p>Ask for a lowest and a highest guess. Press 1: 25 to 320. Press 2: what a sample of 1,000 would give; the condition exists to narrow the range. Press 3: what the signature covers.</p><p>Wilson score intervals on the miss rate, multiplied by the 5,445 Restricted photos a month. Depth on how such intervals are built is in DS-403; here one is read. The upper end of today's range is above the 3% reopen trigger, which is why the measurement is a condition and not a nice-to-have.</p></aside>
 </section>
 
@@ -502,8 +503,8 @@
     <tr><td>Approve as asked</td><td class="frag" data-frag="1">drafts for every photo</td><td class="frag" data-frag="1">5,445 Restricted photos a month abroad, for twelve months</td></tr>
     <tr><td>Approve with conditions, until 31 March 2027</td><td class="frag" data-frag="2">drafts for about 65% of photos</td><td class="frag" data-frag="2">about 90 a month abroad</td></tr>
   </table>
-  <p class="small mt-s frag">The board approves with conditions, if the data owner accepts the 90.</p>
-  <aside class="notes"><p>Take votes. Press 1: the two simple answers; the refusal's cost runs until February 2027 at least. Press 2: the third. Let the room change its vote. Press 3: the solution's decision; a refusal with its cost written down is also a sound answer.</p><p>The expiry is a month after ksa-vision-x's Arabic evidence is expected. Reopen triggers: that evidence at or above the catalogue threshold, a measured miss rate above 3%, or any flagged photo in the external model's log. Whether 90 a month is acceptable is the data protection officer's call, not the architect's.</p></aside>
+  <p class="small mt-s frag">The board approves with conditions, if the data owner accepts the range.</p>
+  <aside class="notes"><p>The costs are those of the last two slides. Press 1: the two simple answers; the refusal's cost runs until February 2027 at least. Press 2: the third. Take votes, then ask: what evidence would change your vote? Press 3: the solution's decision; a refusal with its cost written down is also a sound answer.</p><p>The expiry is a month after ksa-vision-x's Arabic evidence is expected. Reopen triggers: that evidence at or above the catalogue threshold, a measured miss rate above 3%, or any flagged photo in the external model's log. Whether a figure between 25 and 320 a month is acceptable is the data protection officer's call, not the architect's.</p></aside>
 </section>
 
 <section class="slide" id="verifiable-conditions" data-lo="LO6" data-label="Conditions">

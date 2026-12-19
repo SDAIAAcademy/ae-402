@@ -179,9 +179,9 @@ print("saved", doc.relative_to(A.LABS).as_posix())
 
 # %% [markdown]
 # 🔍 **Look at** which hops dominate: the answer model and the reranker hold 3,550 of the 4,290 ms. The sum of
-# p95s is an upper bound (the slow tails rarely meet in one request), but it is the budget a reviewer can
-# defend. Measure the end-to-end p95 too before you cut anything: the pilot measured 4,866 ms, so here the
-# bound is not pessimistic.
+# p95s usually overstates (the slow tails rarely meet in one request), but it is an estimate, not a guarantee.
+# Measure the end-to-end p95 too before you cut anything: the pilot measured 4,866 ms, because retries and
+# queues add time that no single hop shows.
 
 # %% [markdown]
 # ## ✱ Stretch · Cut the request to fit 4,000 ms
@@ -214,8 +214,8 @@ except NotImplementedError:
 # 1. It answers "who and what does the system talk to?"; its inside is the container view's question.
 # 2. A reviewer checks placement against the classified flows by reading one picture, and a change of hosting
 #    shows in the diff of the view.
-# 3. Not exactly: tails rarely coincide, so the sum is an upper bound. It is a safe budget, and an end-to-end
-#    measurement then says how much slack the bound hides.
+# 3. Not exactly: tails rarely coincide, so the sum usually overstates. It is an estimate to budget with, not a
+#    guarantee; an end-to-end measurement says how far off it is, in either direction.
 # </details>
 #
 # **Carry forward.** `artifacts/D1_4/architecture.md` is the shape of the architecture document of the capstone.

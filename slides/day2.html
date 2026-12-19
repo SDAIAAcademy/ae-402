@@ -83,8 +83,8 @@
     <div class="card c-cyan frag"><h4>Batch</h4><p class="small mb0">Thirty district summaries a night: run them together at off-peak capacity and retry failures. Nobody sees a latency.</p></div>
     <div class="card c-amber frag"><h4>Event-driven</h4><p class="small mb0">A status change publishes an event; a notifier reacts. 40,000 notices a month, and no applicant has to ask.</p></div>
   </div>
-  <p class="small mt frag">Every notice sent is a status call not made: the sponsor's goal of fewer calls is met by an event, not by a chat.</p>
-  <aside class="notes"><p>Press 1: batch. Ask: applicants call 9,000 times a month to hear their status; how could the ministry make most of those calls unnecessary? Press 2: tell them when the status changes. Press 3: what that means for the sponsor's goal (S02).</p></aside>
+  <p class="small mt frag">A notice can replace a status call: the sponsor's goal of fewer calls is met by an event, not by a chat.</p>
+  <aside class="notes"><p>Press 1: batch, the backlog summaries of the table of six needs. Press 2: event-driven, its status-change notices. Press 3: what they mean for the sponsor, who wants the 9,000 status calls a month halved (S02). Then ask: 40,000 notices against 9,000 calls; how would you find out how many calls the notices save?</p><p>Not by counting notices: most of them reach people who would not have called. Count the status calls on the contact line before and after, month by month.</p></aside>
 </section>
 
 <section class="slide" id="integration" data-lo="LO3" data-label="Integration">
@@ -111,8 +111,8 @@
   <aside class="notes"><p>Ask: the small model will be faster; by how much? Press 1: time and money. Ask: and what do you give up in accuracy for that? Press 2: nothing; it is more accurate. Press 3: in Arabic as well.</p><p>Classifier numbers are from the solution run of Lab 2.1; the generative run is a synthetic recording, labelled so in the lab. Do not let the room conclude "generative is bad": it is the wrong tool for a fixed label with many labelled examples. The money is the smallest of the three differences.</p></aside>
 </section>
 
-<section class="slide" id="always-a-baseline" data-lo="LO3" data-label="An option to beat">
-  <div class="kicker">An option to beat</div>
+<section class="slide" id="always-a-baseline" data-lo="LO3" data-label="One more option">
+  <div class="kicker">In every options paper</div>
   <h2>Cost one option without a generative model, every time</h2>
   <ul class="bullets">
     <li class="frag">This <dfn data-term="baseline|non-generative baseline">baseline</dfn> shows what the generative model must beat, in quality and in cost.</li>
@@ -219,7 +219,7 @@
       <li class="frag">At today's price there is none below three million a month. So watch volume first, then price.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Press 1: the answer of a running-cost comparison. Ask: what has that comparison left out? Press 2: the same question on the full cost. Press 3: the name, and how close the forecast comes. Press 4: at today's price, and what to watch.</p><p>From the stretch of Lab 2.2; depth on the first comparison is in AE-312. The gap between the two numbers is the architect's part: O2 costs a bigger build, half a person more every year and a server bought in steps. Decision record 1 reopens at 600,000 requests a month or an input price above SAR 12 per million, before the crossover is reached.</p></aside>
+  <aside class="notes"><p>Press 1: the answer of a running-cost comparison. Ask: it counts one line of the six; with all six, does the number go up or down, and how far? Press 2: up, to more than three times as many. Press 3: the name, and how close the forecast comes. Press 4: at today's price, and what to watch.</p><p>From the stretch of Lab 2.2; depth on the first comparison is in AE-312. The gap between the two numbers is the architect's part: O2 costs a bigger build, half a person more every year and a server bought in steps. Decision record 1 reopens at 600,000 requests a month or an input price above SAR 12 per million, before the crossover is reached.</p><p>If someone asks whether O2 stays cheaper after 810,000: not at once. Servers come in steps, so 810,000 is the first crossing. On the lab's grid of 10,000, O2 is cheaper from 810,000 to 900,000, O1 again from 910,000 to 1,040,000 and O2 from 1,050,000.</p></aside>
 </section>
 
 <section class="slide" id="ranges-not-points" data-lo="LO3" data-label="Ranges">
@@ -291,7 +291,7 @@
     </div>
   </div>
   <p class="caption">Right: O1's four factors. Person-months at SAR 35,000 plus fees, from the case's exit factors.</p>
-  <aside class="notes"><p>Ask: which of O1's four factors costs the most? Press 1: the store that holds the index and gives nothing back.</p><p>From Lab 2.3. The factors are 6 person-months plus a 40,000 re-embedding fee; 0.5 plus 150,000; 2; 1.5. Two of the four can be bought down in the contract, which is step 4 of the lab.</p></aside>
+  <aside class="notes"><p>Say that the store with no export is the largest of O1's four factors, as the last slide suggests, then ask: how much of the 540,000 is it? Press 1: 250,000, nearly half.</p><p>From Lab 2.3. The factors are 6 person-months plus a 40,000 re-embedding fee; 0.5 plus 150,000; 2; 1.5. Two of the four can be bought down in the contract, which is step 4 of the lab.</p></aside>
 </section>
 
 <section class="slide" id="weights-pitfalls" data-lo="LO3" data-label="Weights">
@@ -345,9 +345,9 @@
   <ul class="bullets small mt">
     <li class="frag"><b>Route by capability:</b> status questions, then fees, then documents, each on its own evidence.</li>
     <li class="frag"><b>Keep the way back:</b> one route flipped in the facade, with no deployment.</li>
-    <li class="frag"><b>Retire in steps:</b> a legacy part goes after four weeks without traffic.</li>
+    <li class="frag"><b>Retire in steps:</b> a legacy part goes after four weeks without traffic, and once its rollback window has closed.</li>
   </ul>
-  <aside class="notes"><p>The recap line is all the room needs; depth on building a facade is in AE-204. Walk the flow from left to right. Press 1: what moves first. Ask: one week, the new answers of one capability turn out worse; how long does it take you to go back? Press 2: one route. Press 3: when the old part may go, and only once its rollback window has closed.</p><p>The alternative is a cut-over weekend: every capability moves at once and the only way back is the whole old system. The facade is transitional architecture, built to be removed. It is also where the old and new paths are compared: the legacy path keeps a graded sample even when it carries no traffic.</p><p>The same move fits the reports team, which can hand routing from its rule list to the classifier of Lab 2.1 one report category at a time behind its intake endpoint.</p><p>Sources: Strangler Fig (Martin Fowler).</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs; depth on building a facade is in AE-204. Walk the flow from left to right. Press 1: what moves first. Ask: one week, the new answers of one capability turn out worse; how long does it take you to go back? Press 2: one route. Press 3: when the old part may go; both conditions must hold.</p><p>The alternative is a cut-over weekend: every capability moves at once and the only way back is the whole old system. The facade is transitional architecture, built to be removed. It is also where the old and new paths are compared: the legacy path keeps a graded sample even when it carries no traffic.</p><p>The same move fits the reports team, which can hand routing from its rule list to the classifier of Lab 2.1 one report category at a time behind its intake endpoint.</p><p>Sources: Strangler Fig (Martin Fowler).</p></aside>
 </section>
 
 <section class="slide" id="facade-week5" data-lo="LO3" data-label="Facade log">

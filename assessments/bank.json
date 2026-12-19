@@ -247,9 +247,9 @@
       "correct": [
         1
       ],
-      "explanation": "The sum of p95s bounds the hops; retries and queueing between hops add time the per-hop numbers miss.",
+      "explanation": "The sum of p95s is an estimate built from the hops; retries and queueing between hops add time the per-hop numbers miss.",
       "misconceptions": [
-        "Trusts the bound over the measurement",
+        "Trusts the estimate over the measurement",
         "",
         "Adds a hop users never wait for",
         "A sum of medians understates the tail even more"

@@ -369,7 +369,7 @@ uv run jupyter lab</code></pre>
     <tr><td>F14</td><td>unpublished draft circulars</td><td>external summary model</td><td class="frag" data-frag="2">an unchecked assumption: "regulation documents may go anywhere"</td></tr>
   </table>
   <div class="callout tip mt-s frag"><b>Allowed, and worth saying so.</b> F04 sends the published code to an external embedding model.</div>
-  <aside class="notes"><p>Ask the heading's question row by row. Press 1: F07 and F09. Ask: F14 carries no personal data, so what is wrong with it? Press 2: the drafts are not published yet, and somebody assumed they were free to go. Press 3: a flow that may leave.</p><p>From the solution run of Lab 1.3. The data protection officer made that assumption (S15), and drafts are regulation documents too. The fixes: text recognition in the Kingdom, aggregate the dashboard inside, summarise drafts with a model in the Kingdom.</p></aside>
+  <aside class="notes"><p>The first two rows recall the officer's remark of Session 1: have the room name the rule quickly. Press 1: F07 and F09. Then the new one, and ask: F14 carries no personal data, so what is wrong with it? Press 2: the drafts are not published yet, and somebody assumed they were free to go. Press 3: a flow that may leave.</p><p>From the solution run of Lab 1.3. The data protection officer made that assumption (S15), and drafts are regulation documents too. The fixes: text recognition in the Kingdom, aggregate the dashboard inside, summarise drafts with a model in the Kingdom.</p></aside>
 </section>
 
 <section class="slide" id="ethics-inputs" data-lo="LO1" data-label="Ethics as inputs">
@@ -503,13 +503,13 @@ uv run jupyter lab</code></pre>
   <h2>The hops add up to 4,290 ms; the pilot measured 4,866. Why?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li class="frag">Slow tails rarely meet in one request, so a sum of p95s usually overstates: an upper bound.</li>
-      <li class="frag">Retries and queues add time that no single hop shows. Here they broke the bound.</li>
+      <li class="frag">Slow tails rarely meet in one request, so the sum usually overstates. It is an estimate, not a guarantee.</li>
+      <li class="frag">Retries and queues add time that no single hop shows. Here they pushed the total above the sum.</li>
       <li class="frag">Budget per hop to find where to cut; measure end to end to know you are done.</li>
     </ul>
     <div class="callout warn small frag"><b>What goes wrong.</b> A budget built from medians. It fits on paper, and half the users wait longer.</div>
   </div>
-  <aside class="notes"><p>Ask the heading's question. Press 1: what normally happens, which points the other way. Ask again: so what did the sum miss? Press 2: retries and queues. Press 3: the working rule. Press 4: the common mistake.</p><p>The gap comes from long-context retries planted in the pilot (every 23rd request).</p></aside>
+  <aside class="notes"><p>Ask the heading's question. Press 1: what normally happens, which points the other way. Ask again: so what did the sum miss? Press 2: retries and queues. Press 3: the working rule. Press 4: the common mistake.</p><p>The gap comes from long-context retries planted in the pilot (every 23rd request). Do not call the sum a bound: even without retries it can be too low. Two independent hops that each take 1,000 ms in 4% of requests, and almost nothing otherwise, both have a p95 near 0; together they have a p95 of about 1,000 ms.</p></aside>
 </section>
 
 <section class="slide" id="check-budget" data-lo="LO2">
