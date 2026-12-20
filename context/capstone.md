@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -99,13 +99,13 @@ Clone your repository into a new folder and run its pipeline. If the checks or t
 - **The best refusal.** Whose gateway or check refused the most with the least code?
 - **The cheapest option that won.** Where did the non-generative option hold its own?
 
-#### [capstone#what-next] The follow-up task, and the AE Expert badge
+#### [capstone#what-next] The follow-up task, and where to go next
 
 *After the course*
 
 - **Follow-up task.** Within a month, write three decision records for a system from your own work, each with good and bad consequences and a review trigger.
-- **Keep the repository.** It is the evidence the AE Expert badge looks at.
-- **Next in the track:** AE-401 Inference Performance and Cost Engineering, and AE-403 Reliability Engineering for AI Services.
+- **Keep the repository.** It shows how you decide, with dates.
+- **Next in the track:** AE-401 Inference Performance and Cost Engineering.
 
 #### [capstone#thanks] Thank you
 

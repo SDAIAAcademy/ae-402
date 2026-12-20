@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 2*
 
-**Question:** Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?
+**Question:** Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Volume moves the three-year cost by half, token price by 3%. What should its trigger watch first?
 
 - A. The provider's token price
 - B. Monthly requests, against a threshold below the crossover
@@ -59,100 +59,96 @@ Course map: Day 3 of 4, session 1 of 4
 
 *The platform as a product*
 
-- **Users.** Nine product teams with different data levels and needs.
-- **A roadmap from demand.** What most teams use and ask for, phased.
-- **Measured by use.** Adoption and the teams' satisfaction, not features shipped.
+- **Users.** Nine teams with different data levels and needs.
+- **A roadmap from demand.** What most teams use and ask for, in phases.
+- **Measured by use.** Adoption and satisfaction, not features shipped.
 
-> **What goes wrong.** A platform built as a project: a list of features, delivered, and avoided by the teams it was for.
-
-#### [day3#thinnest-platform] Build the thinnest platform that speeds the teams up, and change how you work with a team as a capability matures
+#### [day3#thinnest-platform] Build the thinnest platform that speeds the teams up
 
 *How much platform*
 
-- **Collaboration.** The platform and one team discover a new capability together, for a few weeks.
-- **As a service.** The settled capability is offered to every team, documented, with a contract.
-- **Facilitating.** The platform helps a team adopt it, then steps back.
+The thinnest viable platform is the smallest set of capabilities that does this. Three ways to work with a team:
 
-#### [day3#platform-today] The platform served nine teams on six models in six months
+- **Collaboration.** The platform and one team work out something new.
+- **As a service.** Settled, documented, offered to every team.
+- **Facilitating.** Help a team adopt it, then step back.
 
-*Six months of logs*
+#### [day3#platform-today] Six months of logs from the pilot platform
 
-- **3,312** daily usage rows, May to October 2026
-- **8 of 9** teams use or ask for chat
+*May to October 2026*
+
+- **3,312** daily usage rows from nine teams
+- **6** models called
 - **1** key with no owner, still calling a model
 
-#### [day3#demand-matrix] Two capabilities serve most teams; four serve one team each
+#### [day3#demand-matrix] What would you build first?
 
-*Measured in Lab 3.1*
+*Nine teams, seven capabilities*
+
+A demand matrix counts the teams that use a capability or ask for it.
 
 | Item | Value |
 | --- | --- |
-| Chat | 8 teams |
-| Embeddings | 5 |
-| Batch | 3 |
+| Embeddings | 5 teams |
 | Classification, vision, speech, agent tools | 1 each |
+| Chat | 8 |
+| Batch | 3 |
 
-Teams that use a capability or ask for it in the survey, out of nine.
-
-#### [day3#asked-and-used] Where the survey and the logs disagree, ask before you build
+#### [day3#asked-and-used] The survey and the logs do not always agree
 
 *Reading the matrix*
 
 |  | Used in the logs | Not used |
 | --- | --- | --- |
-| Asked for | build or keep | ask why: the waste team asks for chat and uses only batch |
+| Asked for | build or keep | ask why before you build |
 | Not asked for | keep, and learn what it does for them | leave out |
 
-Logs show what teams do with today's platform; a survey shows what they think they need. Neither alone is demand.
-
-#### [day3#phasing] Build shared what most teams need; pave a road for the rest
+#### [day3#phasing] Share what most teams need, and only that
 
 *Phasing*
 
-| Phase | Capabilities | Rule |
+| Phase | Rule | Capabilities |
 | --- | --- | --- |
-| Phase 1 | chat, embeddings | five or more teams |
-| Phase 2 | batch | two to four teams |
-| Team-owned | classification, vision, speech, agent tools | one team: a template, not a service |
+| Phase 1 | five or more teams | chat, embeddings |
+| Phase 2 | two to four teams | batch |
+| Team-owned | one team: a paved road, a template for a service it owns | classification, vision, speech, agent tools |
 
-#### [day3#capability-contract] A shared capability comes with an owner, an objective, a version and a way out
+#### [day3#capability-contract] What does "shared" commit the platform to?
 
-*What "shared" commits the platform to*
+*Chat, phase 1*
 
-| Field | Chat, phase 1 |
+| **Owner** | the platform team |
 | --- | --- |
-| Owner | the platform team |
-| Objective | 99.95% of minutes; the gateway adds under 50 ms at p95 |
-| Interface | one API, versioned; an old version kept six months |
-| Support | a channel, and an on-call rota in working hours |
-| Retirement | announced six months ahead, with a migration path |
+| **Objective** | up 99.95% of minutes; the gateway adds under 50 ms at p95 |
+| **Interface** | one API, versioned; an old version kept six months |
+| **Support** | on call in working hours |
+| **Retirement** | announced six months ahead |
 
 #### [day3#logs-breach] For two months, a Restricted team called the external model
 
 *What the logs show*
 
-**47,556** requests from the reports team (Restricted) to the external model, May and June
+**47,556** requests from the reports team, whose reports carry phone numbers and locations
 
-- Citizen reports carry phone numbers and locations.
-- The gateway kept no prompt text, by design: what was sent cannot be read back.
-- The prompt template of those months can be, and the team can say what it held.
+- The gateway kept no prompt text, by design.
+- The prompt template of those months still exists.
 
-#### [day3#platform-measures] Measure the platform by what teams do with it, not by what it ships
+#### [day3#platform-measures] Measure the platform by what teams do with it
 
 *Is the platform working?*
 
-| Measure | From | Says |
-| --- | --- | --- |
-| Teams calling models only through the gateway | gateway logs against cloud bills | whether teams route around it |
-| Days from a team's request to its first production call | tickets and logs | whether it speeds teams up |
-| Keys with no owner | the key register | whether it is governed |
-| Teams' satisfaction, twice a year | a short survey | whether they would choose it |
+| Measure | Says |
+| --- | --- |
+| Teams calling models only through the gateway | whether teams route around it |
+| Days from request to first production call | whether it speeds teams up |
+| Keys with no owner | whether it is governed |
+| Teams' satisfaction, twice a year | whether they would choose it |
 
 #### [day3#check-phase] Should the platform build a shared vision service now?
 
 *Checkpoint*
 
-**Question:** Only the inspections team uses vision, and its candidate model has no Arabic evaluation. The team asks the platform to offer vision to everyone. What does the platform do first?
+**Question:** Only the inspections team uses vision, and its candidate model has no Arabic evaluation. The team asks the platform to offer vision to everyone.
 
 - A. Build a shared vision service for all nine teams
 - B. Refuse, since vision is not in phase 1
@@ -187,28 +183,30 @@ Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#admission] A model enters the catalogue on evidence, not on a leaderboard
 
-*Model admission*
+*The model catalogue*
+
+Admission decides whether teams may use a model, and for which data.
 
 1. **Licence** government production use allowed
 2. **Evaluation** the ministry's Arabic and English sets
 3. **Data terms** retention, no training on prompts
 4. **Owner** and a review date
 
-#### [day3#admitted] Four of six candidates are admitted; the best scorer is not
+#### [day3#admitted] Which would you admit, and for which data?
 
-*Measured in Lab 3.2*
+*Six candidates*
 
-| Candidate | Arabic / English | Hosting | Verdict |
-| --- | --- | --- | --- |
-| ext-frontier-l | 0.91 / 0.93 | external | admitted, Public data only |
-| ksa-general-m | 0.86 / 0.88 | cloud in the Kingdom | admitted, up to Restricted |
-| own-open-s, own-embed-m | 0.79 / 0.82, 0.88 / 0.90 | Ministry | admitted, up to Secret |
-| ext-mini-r | 0.84 / 0.89 | external | rejected: research-only licence |
-| ksa-vision-x | none / 0.81 | cloud in the Kingdom | rejected: no Arabic evidence |
+| Candidate | Arabic / English | Licence | Hosting | Verdict |
+| --- | --- | --- | --- | --- |
+| ext-frontier-l | 0.91 / 0.93 | production | external | Public only |
+| ksa-general-m | 0.86 / 0.88 | production | cloud in the Kingdom | up to Restricted |
+| own-open-s, own-embed-m | 0.79 / 0.82, 0.88 / 0.90 | production | ministry | up to Secret |
+| ext-mini-r | 0.84 / 0.89 | research only | external | rejected |
+| ksa-vision-x | none / 0.81 | production | cloud in the Kingdom | rejected |
 
-#### [day3#catalogue-entry] Teams call an alias; the entry pins the version behind it and the highest level it may receive
+#### [day3#catalogue-entry] The name teams call, and the version behind it
 
-*A catalogue entry*
+*One catalogue entry*
 
 ```yaml
 # file: a catalogue entry (shortened)
@@ -223,29 +221,31 @@ owner: platform team
 review: 2027-03-31
 ```
 
-A new version behind the alias is a new admission, evaluated on the same sets before it takes traffic.
+Teams call the alias; the version behind it can change.
 
-#### [day3#gateway-duties] One door for every model call, with five duties
+A new version needs a new admission before it takes traffic.
+
+#### [day3#gateway-duties] One door for every model call, with six duties
 
 *The gateway*
 
-- **Credentials.** A key per team; provider keys never leave the gateway.
+- **Credentials.** A key per team; provider keys stay inside.
 - **Quotas and budgets.** Per key: requests a minute, spend.
-- **Fallback.** Another admitted model when one fails, under the same policies.
-- **Tool mediation.** Only the tools a team is allowed reach the model.
-- **Audit.** Who, which model, which level, which decision.
-- **And now: policy.** Classification decides where a request may go.
+- **Fallback.** A fallback is the model that answers when the first one fails.
+- **Tools.** Only allowed tools reach the model.
+- **Audit.** Who, which model, level and decision.
+- **New: policy.** Classification decides where a request may go.
 
-#### [day3#policy-code] The level of a request is the highest it shows, declares or defaults to
+#### [day3#policy-code] A Restricted team declares nothing. Which level does its request get?
 
-*Lab 3.2, step 4*
+*The gateway's policy*
 
 ```python
 # file: Lab 3.2
 def classification_policy(ctx):
     levels = [G.detect_level(ctx["text"])]
     levels.append(ctx["request"].get("classification")
-                  or ctx["key_info"]["max_level"])   # fail closed
+                  or ctx["key_info"]["max_level"])
     level = A.highest(levels)
     ctx["level"] = level
     hosting = ctx["entry"]["hosting"]
@@ -253,46 +253,51 @@ def classification_policy(ctx):
         return 403, f"{level} data may not go to a model hosted at '{hosting}'"
 ```
 
-#### [day3#decide-and-enforce] Keep one place that decides and several that enforce, all reading one table
+Restricted: with nothing declared, the team's own highest level counts.
+
+#### [day3#decide-and-enforce] One place decides, several enforce, all read one table
 
 *Where the policy lives*
 
-1. **Enforcement points** the gateway, the template, the cluster's admission
+1. **Enforcement points** the gateway, the service template, the cluster
 2. **Decision** level and hosting in, allowed or not out
 3. **Policy as data** P-01's table, versioned and reviewed
 
-> **Three copies of P-01 drift apart.** One table, read by every enforcement point, changes once.
+> **One table changes once.** Three copies soon disagree.
 
-#### [day3#nine-tests] The supplied gateway passed four forbidden requests; the policy stops all four
+#### [day3#nine-tests] The pilot let all of these through. Would the policy?
 
-*Measured in Lab 3.2*
+*200 passes, 403 refuses*
 
-| Test | Request | Supplied | With the policy |
+| Test | Request | Pilot | With the policy |
 | --- | --- | --- | --- |
+| G1, G5, G7, G8 | Public, external; Restricted, cloud; Secret, ministry | 200 | 200 |
 | G2 | Restricted, declared, to the external model | 200 | 403 |
 | G3 | Restricted team, nothing declared, external model | 200 | 403 |
-| G4 | declared Public, holds an identity number | 200 | 403 |
 | G6 | Secret tender text to the cloud model | 200 | 403 |
-| G1, G5, G7, G8 | allowed placements | 200 | 200 |
+| G4 | declared Public, holds an identity number, external model | 200 | 403 |
 
-#### [day3#audit-hash] Log the decision and a hash of the prompt, never the prompt
+#### [day3#audit-hash] Was this text ever sent? The log must answer without holding it
 
 *The audit log*
 
 - seq 4: team T05 · alias ext-frontier-l · level Restricted · 403
-- reason: Restricted data may not go to a model hosted at 'external'
 - prompt: sha256 cf48bdcd010a953f
 
-A log full of prompts is a second copy of Restricted data, with its own retention rule. A hash proves whether a given text was sent.
+A hash is a short fingerprint of a text: the same text always gives the same one.
 
-#### [day3#fallback-placement] A fallback must pass the same policy as the first choice
+A log full of prompts is a second copy of Restricted data.
 
-*Fallback*
+#### [day3#fallback-placement] The ministry's own model is busy. What should the gateway do?
+
+*A Secret request*
 
 - request: contracts team, Secret, alias own-open-s
-- own-open-s: busy (stand-in failure)
+- own-open-s: busy
 - fallback: ksa-general-m refused: Secret may not go to ksa_cloud
-- answer: 503, no model available
+- answer: no model available (503)
+
+A fallback must pass the same policy.
 
 #### [day3#check-gateway] What should the gateway do with this request?
 
@@ -331,9 +336,9 @@ Admit four of six candidate models on evidence, write their catalogue entries an
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#isolation-levels] Tenancy is a choice of what teams share and what each gets alone
+#### [day3#isolation-levels] Tenancy: what teams share, and what each gets alone
 
-*Tenancy*
+*Sharing a platform*
 
 | Model | Teams share | Each team gets | Fits |
 | --- | --- | --- | --- |
@@ -341,40 +346,38 @@ Course map: Day 3 of 4, session 3 of 4
 | Per-team controls | capacity, under caps | a key, a budget, a capped share | Public and Restricted teams |
 | Dedicated | the gateway only | its own model deployment | Secret teams with steady load |
 
-#### [day3#isolation-layers] Name what teams must not share: identity, data, capacity, spend and failure
+#### [day3#isolation-layers] Five things that teams can share, or not
 
 *Isolation has layers*
 
-| Layer | Per-team control on the platform |
+| Layer | Per-team control |
 | --- | --- |
-| Identity | a key per team, scoped to the models of its level |
+| Identity | a key per team, for the models of its level |
 | Data | the gateway's level check; an index per team |
 | Capacity | a capped share of each hosted model |
 | Spend | a budget per key |
-| Failure | a dedicated deployment, only where a team's level or load needs it |
+| Failure | a dedicated deployment, where level or load needs it |
 
-#### [day3#three-incidents] Three incidents test three different controls
+#### [day3#three-incidents] Three things go wrong in one hour
 
-*One hour, three incidents*
+*A replay*
 
 - **Leaked key.** The planning team's key calls the external model 400 times a minute for 15 minutes.
-- **Noisy neighbour.** The contact team's batch floods the ministry-hosted model with 300 extra requests a minute.
-- **Runaway agent.** An inspections agent loops for 40 minutes at six times the tokens per call.
+- **Noisy neighbour.** One team takes the others' capacity: the contact team's batch adds 300 requests a minute.
+- **Runaway agent.** An inspections agent loops for 40 minutes at six times the tokens.
 
-#### [day3#incident-results] Under per-team controls, no bystander loses a request
+#### [day3#incident-results] How much does the worst-off other team lose?
 
-*Measured in Lab 3.3*
+*Share of requests served*
 
-| Incident | Tenancy | Worst bystander, own model | Worst bystander, paid models |
+| Incident | Tenancy | On the ministry's own model | On paid models |
 | --- | --- | --- | --- |
 | Noisy neighbour | pooled | 83.1% | 100% |
 | Leaked key | pooled | 100% | 61.7% |
 | Runaway agent | pooled | 100% | 43.3% |
 | All three | per team | 100% | 100% |
 
-Share of requests served, for the worst-off team that caused nothing.
-
-#### [day3#control-map] Each incident needs its own control; the tenancy model is the set
+#### [day3#control-map] Each incident needs its own control
 
 *Which control for which incident*
 
@@ -384,17 +387,17 @@ Share of requests served, for the worst-off team that caused nothing.
 | A budget per key | runaway agent | capacity |
 | A key per team, revoked on a spike | leaked key | a slow, legitimate overload |
 
-#### [day3#cap-worked] A cap protects the others, and leaves capacity idle when only one team is busy
+#### [day3#cap-worked] A cap protects the others. What does it cost?
 
-*The cap, worked*
+*Capacity 120 a minute, cap 0.5*
 
-| Asked a minute; capacity 120, cap 0.5 | Contact team gets | Two others get | Idle |
+| Asked a minute | Contact team gets | Two others get | Idle |
 | --- | --- | --- | --- |
 | contact 300; others 30 and 10 | 60 | 30 and 10 | 20 |
 | contact 300; others 70 and 40 | 40 | 40 and 40 | 0 |
-| contact 300; others idle | 60 | 0 | 60 |
+| contact 300; others ask nothing | 60 | 0 | 60 |
 
-Smallest demands are filled first, then the rest is shared evenly, never above the cap.
+Smallest demands first, the rest shared evenly, never above the cap.
 
 #### [day3#blast-radius] One team's incident should stay that team's incident
 
@@ -402,33 +405,30 @@ Smallest demands are filled first, then the rest is shared evenly, never above t
 
 **5 minutes** without paid models for the planning team, until its new key
 
-- Revocation costs the team whose key leaked; nobody else.
-- Keys are scoped to the models of the team's level: a leaked Public key reaches no Restricted model.
-- Rotation is routine, so revoking is not a crisis.
+- The blast radius, the set of teams one incident touches, is one team.
+- A leaked Public key reaches no Restricted model.
 
-#### [day3#key-lifecycle] Issue, scope, rotate, revoke: a key's life is a platform process
+#### [day3#key-lifecycle] A key's life is a platform process
 
 *Keys as a routine*
 
 1. **Issue** to a team, with an owner
-2. **Scope** the models of the team's level, a budget
-3. **Rotate** every 90 days, old and new valid for a week
-4. **Revoke** on a spike above five times normal, or when the owner leaves
+2. **Scope** the models of its level, a budget
+3. **Rotate** every 90 days, with a week's overlap
+4. **Revoke** on a spike, or when the owner leaves
 
-The legacy key with no owner in the logs is this process missing its first step.
-
-#### [day3#dedicated-when] A dedicated deployment is for data that may not share a model, or a load that fills one
+#### [day3#dedicated-when] A deployment of its own needs a reason
 
 *The third model*
 
-- **Take it when.** The team's level forbids sharing, or its steady load fills most of a replica, or its objective is stricter than the shared one.
-- **Its price.** Replicas the team pays for when idle, its own upgrades, and a second copy for availability.
+- **Take it when.** the team's level forbids sharing, its steady load fills a copy, or its objective is stricter.
+- **Its price.** idle copies, its own upgrades, and a second copy for availability.
 
 #### [day3#check-tenancy] Which control stops this from harming other teams?
 
 *Checkpoint*
 
-**Question:** The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?
+**Question:** The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down.
 
 - A. A lower budget on the contact team's key
 - B. Revoke the contact team's key
@@ -461,22 +461,22 @@ Replay an hour with a leaked key, a noisy neighbour and a runaway agent under th
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#failure-domains] Zones, a region and each site fail as units; the architect places copies across them
+#### [day3#failure-domains] Copies help when they fail apart
 
 *Resilience as a quality attribute*
 
-| Domain | Fails together | Hosting under P-01 |
-| --- | --- | --- |
-| A zone of the cloud region | hosts, power and network of one zone | in the Kingdom |
-| The cloud region | every zone, through its control plane or identity service | in the Kingdom |
-| A ministry site | everything in one data centre | Ministry |
-| A provider region abroad | its own zones | outside the Kingdom |
+| Failure domain: all that fails together | Takes down |
+| --- | --- |
+| A zone of the cloud region | its hosts, power and network |
+| The cloud region | every zone, through the services they share |
+| A ministry site | everything in one data centre |
+| A provider region abroad | its own zones only |
 
-> **The permits assistant crosses two domains today:** its stack at the ministry's main site, its answer model in one zone.
+> **Scenario R1, from the sponsor.** When one site or region fails: up 99.95% of the year's minutes, no interruption over 30 minutes.
 
-#### [day3#series-and-parallel] The formulas promise six nines for a standby site and three zones
+#### [day3#series-and-parallel] What do the formulas promise for two sites and three zones?
 
-*Measured in Lab 3.4, step 1*
+*On paper*
 
 ```text
 # file: availability
@@ -485,97 +485,110 @@ parallel = 1 − (1 − a1) × (1 − a2) × ...
 
 stack  = parallel(dc1 99.929%, dc2 99.954%)
 model  = parallel(zone a, b, c, about 99.91% each)
-T3     = series(stack, model) = 99.99997%
 ```
 
-- Parts that must all work are in **series**.
-- Copies of which one is enough are in **parallel**.
-- Parallel assumes the copies fail **independently** and switch **at once**.
+Parts that must all work are in series.
 
-#### [day3#nines-as-minutes] R1 leaves about 263 minutes a year, and every part in series on the path spends them
-
-*Recall · AE-403, objectives and error budgets: a target is a budget of minutes*
+Copies of which one is enough are in parallel.
 
 ```text
-# file: R1 against the request path
-R1      0.05% of 525,600 min  ≈ 263 min a year
-gateway 99.95%
-model   99.9%   alone ≈ 526 min a year
-path    0.9995 × 0.999 = 99.85%  ≈ 788 min a year
+# file: topology T3
+T3 = series(stack, model) = 99.99997%
 ```
 
-- One model copy at 99.9% already spends twice what R1 allows.
-- Unless one copy beats 99.95% by itself, only copies in other failure domains close the gap.
-- So R1 removes topologies before price compares them.
+True if copies fail **independently** and switch **at once**.
 
-> **The architect's question:** which copies, in which zones, sites or regions, bring the path under 263 minutes?
+#### [day3#nines-as-minutes] One copy of the model, against R1
 
-#### [day3#year-of-outages] The year gives T3 99.935%: the region failed as one, and each failover took 20 minutes
+*R1 against the request path*
 
-*The same year replayed against five topologies*
+> **Recap.** An availability target is a budget of minutes: 99.95% of a year leaves about 263 minutes down.
 
-| Topology | Minutes down | Availability | Longest, min | SAR a month |
+```text
+# file: in series
+gateway        99.95%
+one model copy 99.9%
+```
+
+```text
+# file: a year has 525,600 minutes
+path 0.9995 × 0.999 = 99.85%
+                    ≈ 788 min down
+```
+
+- The gateway alone spends all of R1's minutes; the path spends three times as many.
+- Only copies of both, in other failure domains, close the gap.
+
+#### [day3#year-of-outages] The formulas promised T3 six nines. What does the year give it?
+
+*One year of outages, five topologies*
+
+| Topology | SAR a month | Minutes down | Availability | Longest, min |
 | --- | --- | --- | --- | --- |
-| T1 one site, one zone | 855 | 99.837% | 240 | 70,000 |
-| T2 model in three zones | 655 | 99.875% | 240 | 82,000 |
-| T3 plus a standby site | 340 | 99.935% | 170 | 118,000 |
-| T4 plus a fallback model abroad | 64 | 99.988% | 20 | 124,000 |
-| T5 plus a fallback model at the standby site | 64 | 99.988% | 20 | 141,000 |
+| T1 one site, one zone | 70,000 | 855 | 99.837% | 240 |
+| T2 model in three zones | 82,000 | 655 | 99.875% | 240 |
+| T3 plus a standby site | 118,000 | 340 | 99.935% | 170 |
+| T4 plus a fallback model abroad | 124,000 | 64 | 99.988% | 20 |
+| T5 plus a fallback at the standby site | 141,000 | 64 | 99.988% | 20 |
 
-#### [day3#rto-rpo] RTO is how long a store may be down; RPO is how much data a failover may lose
+The region failed as one, and each failover, the switch to the standby, took 20 minutes.
 
-*Recovery targets, set per data store*
+#### [day3#rto-rpo] Does each plan meet its targets?
+
+*Recovery targets*
+
+Recovery point objective (RPO): how much recent data a failover may lose. Recovery time objective (RTO): how long the store may be down.
 
 | Store | RPO | RTO | Plan | Result |
 | --- | --- | --- | --- | --- |
-| Conversation store | 5 min | 30 min | async, 2 min lag | meets both |
-| Gateway decision log | 0 | 60 min | async, 1 min lag | loses up to 1 min |
-| Regulations index | 1 day | 30 min | rebuild from documents | takes 6 hours |
+| Conversation store | 5 min | 30 min | copy lags 2 min | meets both |
+| Gateway decision log | 0 | 60 min | copy lags 1 min | misses its RPO |
+| Regulations index | 1 day | 30 min | rebuild in 6 hours | misses its RTO |
 
-> **Fixes:** write the decision log to both sites before answering; keep a nightly copy of the index at the second site.
+> **Fixes:** write the log to both sites first; copy the index to the second site nightly.
 
-#### [day3#standby-temperature] How warm the standby is sets the failover time and the bill
+#### [day3#standby-temperature] A warmer standby costs more
 
 *What the second site holds*
 
-| Second site | Holds | Failover, typically | Cost |
+| Second site | Holds | Typical failover | Cost |
 | --- | --- | --- | --- |
-| Cold | space, power and network | days: install, restore, test | lowest |
+| Cold | space, power and network | days | lowest |
 | Warm | systems installed; data restored on failover | hours | middle |
 | Hot | systems running; data copied continuously | minutes: T3's 20 | high |
-| Mirrored | both sites serve all the time | none on the request path | highest, and the hardest data design |
+| Mirrored | both sites serve all the time | none | highest |
 
-#### [day3#two-sites-cannot-vote] Two sites cannot tell a dead partner from a cut link; a witness in a third place can
+R1's 30 minutes need hot or mirrored. Lab 3.4 calls T3 a warm standby; by these NIST names it is hot.
+
+#### [day3#two-sites-cannot-vote] The link between the two sites is cut. Which one serves?
 
 *Who decides that a site is down*
 
-- **Two sites, link cut.** Each sees the other gone. If both take over, both accept writes: two decision logs that disagree.
-- **With a witness.** The site that still reaches the witness has two votes of three and serves; the other stops.
+- **Two sites.** Each sees the other gone. If both take over, two decision logs disagree.
+- **Two sites and a witness.** A vote in a third place. The site that reaches it serves; the other stops.
 
-> **The witness holds no data**, so it may sit in a cloud zone in the Kingdom under P-01.
+#### [day3#placement-rules-the-standby] Which of the two do you recommend?
 
-#### [day3#placement-rules-the-standby] The cheapest topology that meets R1 sends Restricted prompts out of the Kingdom
+*Both meet R1*
 
-*Lab 3.4, step 4*
+- **T4 · SAR 124,000 a month.** Fallback model in a provider region abroad. **Removed by P-01** before price is compared: the prompts are Restricted.
+- **T5 · SAR 141,000 a month.** Fallback: a smaller model at the second site. **Chosen.** Fewer questions are answered well while the fallback runs.
 
-- **T4 · SAR 124,000 a month.** Meets R1. Its fallback model sits in a provider region abroad: P-01 removes it before price is compared.
-- **T5 · SAR 141,000 a month.** Meets R1. Its fallback is a smaller model at the ministry's second site: fewer questions answered well while it runs.
-
-> **In-Kingdom hosting is a quality attribute of the design.** It decides where the copies may go, and so what resilience costs.
+> **In-Kingdom hosting is a quality attribute.** It decides where copies may go.
 
 #### [day3#drill-or-it-is-paper] A failover nobody has rehearsed is a plan on paper
 
-*The decision, its trigger and its drill*
+*Decision, trigger, drill*
 
-- **Decision.** T5, with the two store changes, because it is the cheapest permitted topology that meets R1.
-- **Trigger.** Reopen if a failover takes over 30 minutes, or the region is down over 300 minutes in a year.
-- **Drill.** Twice a year, fail over to the second site and the fallback; record minutes and data lost.
+- **Decision.** T5 with both store fixes: the cheapest permitted topology that meets R1.
+- **Trigger.** A failover over 30 minutes, or a region down over 300 minutes in a year.
+- **Drill.** Twice a year, fail over for real; record minutes and data lost.
 
 #### [day3#check-resilience] Three zones, and still down for hours
 
 *Checkpoint*
 
-**Question:** A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%. The year's log shows 280 minutes without the model. What explains the gap?
+**Question:** A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%; the log shows 280 minutes without the model. Why?
 
 - A. The parallel formula was applied with the wrong zone figures
 - B. The region failed as one domain, taking all three zones down together
@@ -602,13 +615,13 @@ Compute what the formulas promise for five topologies, replay a designed year of
 *Day 3*
 
 - **Build from demand.** Shared services for most teams, paved roads for the rest.
-- **Policy at the door.** The gateway refuses by classification, content included, and logs no text.
-- **Contain and survive.** Per-team controls keep incidents local; copies in other failure domains, inside the rule, keep the service up.
+- **Policy at the door.** The gateway refuses by classification and logs no text.
+- **Contain and survive.** Per-team controls keep incidents local; copies elsewhere keep the service up.
 
-#### [day3#next] Tomorrow: a golden path, fitness checks, a review and a deviation
+#### [day3#next] Tomorrow: a service template, automatic checks, a review and an exception
 
 *Day 4*
 
 - Keep `artifacts/D3_2/` and `artifacts/D3_4/`: the capstone's platform slice starts there.
-- Read the inspections team's design in `labs/data/designs/`: you review it in Session 3.
-- Choose which of the three capstone services you would take.
+- Read `labs/data/designs/inspections.json`: Session 3 reviews it.
+- Choose one of the three capstone services.

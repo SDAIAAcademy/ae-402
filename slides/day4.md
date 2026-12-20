@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 3*
 
-**Question:** The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
+**Question:** Each team now has its own key. The planning team's leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
 
 - A. Revoking that team's key when its rate spikes, under per-team budgets
 - B. A cap on each team's share of the ministry-hosted model
@@ -57,15 +57,15 @@ Course map: Day 4 of 4, session 1 of 4
 
 #### [day4#golden-path] Make the compliant way the easiest way to start
 
-*Golden paths*
+*From a road to a path*
 
-- **A working start.** A service a team generates in minutes, not a document it reads.
-- **Gates on by default.** Evaluation, classification checks and tracing come with it.
-- **Optional, and visible.** A team may leave the path; the platform sees who did and why.
+A golden path is a paved road the platform maintains, with gates: checks that can stop a build.
 
-> **What goes wrong.** A golden path that is harder than doing it yourself. Teams route around it, and the gates go with it.
+- **A working start.** A service generated in minutes.
+- **Gates on by default.** Evaluation, classification and tracing come with it.
+- **Optional.** A team may build its own way.
 
-#### [day4#template-or-library] Put in the template what teams will change; put what must change everywhere at once in a library or the gateway
+#### [day4#template-or-library] In the template, in a library, or in the gateway?
 
 *What belongs in the template*
 
@@ -73,11 +73,11 @@ Course map: Day 4 of 4, session 1 of 4
 | --- | --- | --- |
 | Service layout, evaluation set, prompts | the template | each team adapts it |
 | Trace format, audit fields | a shared library, versioned | one fix reaches every service at its next release |
-| Classification check | the gateway, and the template's validator | it must hold even for a service that left the path |
+| Classification check | the gateway, and the template too | it must hold for a service that left the path |
 
 #### [day4#hard-coded] What one team hard-coded becomes the template's questions
 
-*Lab 4.1, step 1*
+*From one service to a template*
 
 | In the permits service | In the template | Guard rail |
 | --- | --- | --- |
@@ -85,11 +85,11 @@ Course map: Day 4 of 4, session 1 of 4
 | `TEAM = "T01"` | team | required |
 | `LEVEL = "Restricted"` | classification | three choices |
 | `MODEL = "ksa-general-m"` | model_alias | must be allowed for the level |
-| `python eval.py`, by hand | eval_gate, eval_min_score | on, and 0.80 or more |
+| `python eval.py`, by hand | eval_gate, eval_min_score | on by default, and 0.80 or more |
 
-#### [day4#validator] The template refuses a placement before any code exists
+#### [day4#validator] A Restricted team picks an external model
 
-*A guard rail in the template*
+*The template's model question*
 
 ```yaml
 # file: copier.yml
@@ -104,61 +104,59 @@ model_alias:
 ```
 
 - refused: Validation error for question 'model_alias': Restricted data may not go to ext-frontier-l (external)
+- when: before any code exists
 
-#### [day4#three-gates] The inspections assistant's generated service passes three gates nobody on its team wrote
+#### [day4#three-gates] Its pipeline passes three gates nobody on its team wrote
 
-*Measured in Lab 4.1*
+*The inspections assistant, generated*
 
-- evaluation: pass · retrieval hit rate 1.00 against 0.85 on 10 questions
+- evaluation: pass · the right passage found for 10 of 10 questions: 1.00 against 0.85
 - classification: pass · Restricted data to ksa-general-m (ksa_cloud)
-- tracing: pass · 2 spans, no question text
+- tracing: pass · 2 steps recorded, no question text
 - pipeline: exit code 0
 
-The trace line carries the service, the team, the level and a hash of the question.
+#### [day4#gate-off] A team with no evaluation set may switch the gate off. On what terms?
 
-#### [day4#gate-off] A gate may be switched off, with a reason, in a register
-
-*A visible exit*
+*A team that is not ready*
 
 - evaluation: off · switched off by the team: no evaluation set yet; due 2026-12-15
 - classification: pass
 - tracing: pass
 
 - Without a reason, the template refuses.
-- The pipeline passes and says so.
-- The platform's register lists every service with a gate off, its team and its date.
+- A register lists every gate that is off, its team and its date.
 
-#### [day4#template-update] A template copied once stops at the day it was copied
+#### [day4#template-update] The gates get a fix. Which services receive it?
 
-*Template plus update*
+*After the first day*
 
-- **Copied.** Each service drifts; a fix to the gates reaches nobody who started before it.
-- **Generated and updated.** The service records its answers; `copier update` brings later template changes, and conflicts show as a diff.
+- **Copied once.** None that started before the fix. Each goes its own way.
+- **Generated, with its answers kept.** All, through `copier update`; conflicts show as a diff.
 
-#### [day4#template-releases] Release the template with versions, notes and a support window
+#### [day4#template-releases] Release the template like any other product
 
-*The template is a product too*
+*Template releases*
 
-- **Versions.** Tagged releases; a change that breaks generated services is a new major version.
+- **Versions.** A change that breaks generated services is a new major version.
 - **Notes.** What changed, why, and the command that brings it.
-- **Window.** Services more than one major version behind are listed, with a date to update.
+- **Window.** Services further behind are listed, with a date to update.
 
-#### [day4#path-measures] Four numbers say whether the golden path is the easy way
+#### [day4#path-measures] Four numbers test a golden path
 
-*Is the path used?*
+*The path in use*
 
 | Measure | Worry when |
 | --- | --- |
 | New services generated from the template | fewer than most |
 | Time from generation to first deployment | longer than without the template |
-| Services with a gate off | a gate still off past its date |
-| Services a major version or more behind | growing with each release |
+| Services with a gate off | a gate is off past its date |
+| Services a major version behind | more with each release |
 
 #### [day4#check-golden] Why did the reports team's service miss the new gate?
 
 *Checkpoint*
 
-**Question:** In March the platform adds an Arabic evaluation gate to the template. Services generated after March have it; the reports team's service, generated in January, does not. What went wrong?
+**Question:** In March the platform adds an Arabic evaluation gate to the template. The reports team's service, generated in January, does not have it.
 
 - A. The reports team should have read the release notes
 - B. The template should have had more questions
@@ -193,24 +191,24 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#fitness-function] A fitness function turns a sentence in a standard into a failing build
 
-*Fitness functions*
+*Standards as checks*
 
 1. **Standard** "Restricted data never leaves the Kingdom"
 2. **Design as data** components, hosting, flows, levels
 3. **Check** a function over the file
 4. **Pipeline** exit code 1 stops the merge
 
-#### [day4#fitness-kinds] Some fitness functions read a file at each commit; others watch the running system
+#### [day4#fitness-kinds] Each check has its moment and its source
 
-*Not every check runs at merge*
+*Three checks*
 
-| Check | Covers | Runs | Reads |
-| --- | --- | --- | --- |
-| Placement, following fallbacks | one characteristic | at each commit | the design file |
-| A blocking evaluation stage | one characteristic | at each commit | the pipeline definition |
-| p95 within the latency scenario | the whole request path | all the time | production traces |
+| Check | Runs | Reads |
+| --- | --- | --- |
+| Placement of Restricted data | at each commit | the design file |
+| An evaluation that can block | at each commit | the pipeline definition |
+| p95 within the latency scenario | all the time | production traces |
 
-#### [day4#design-data] The design names hosting, levels and pipeline stages
+#### [day4#design-data] Where can a Restricted photo end up, according to this file?
 
 *A design file*
 
@@ -227,73 +225,79 @@ Course map: Day 4 of 4, session 2 of 4
   {"stage": "deploy"}]}
 ```
 
-#### [day4#fitness-results] Two checks fail three of five designs, each for a different reason
+With an external model, through the fallback.
 
-*Measured in Lab 4.2*
+#### [day4#fitness-results] Which of these designs would each check fail?
 
-| Design | Evaluation gate | Placement | Why |
+*Two checks, five designs*
+
+| Design | What its file says | Evaluation gate | Placement |
 | --- | --- | --- | --- |
-| permits_reference | pass | pass | the reference |
-| zoning_public | pass | pass | Public data may go to an external model |
-| reports_triage | fail | pass | evaluate runs after deploy and does not block |
-| staff_assistant | pass | fail | an employee's leave record to an external model |
-| inspections | pass | fail | Restricted photos reach an external model through the fallback |
+| permits_reference | evaluates before deploying; model in the Kingdom | pass | pass |
+| zoning_public | Public data to an external model | pass | pass |
+| reports_triage | evaluates after deploying, without blocking | fail | pass |
+| staff_assistant | an employee's leave record to an external model | pass | fail |
+| inspections | Restricted photos, with an external fallback | pass | fail |
 
 #### [day4#follow-fallback] Follow every fallback: it is where the data goes when things fail
 
-*The placement check*
+*The placement check, step by step*
 
 - F2: inspections_assistant → vision · Restricted
 - vision: ksa-vision-x · ksa_cloud · allowed
 - fallback: vision_ext · ext-vision-q · external · not allowed
-- FAIL: inspections_assistant: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
+- FAIL: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
 
 #### [day4#policy-as-code] The language of the check matters less than where it runs
 
 *Same idea, other tools*
 
-| Tool | Checks | Runs |
-| --- | --- | --- |
-| A Python function (the lab) | design files | a test in the pipeline |
-| Open Policy Agent with conftest | JSON, YAML, infrastructure files, in Rego | the pipeline, as a command |
-| Tests over infrastructure definitions | the deployed resources' code | the pipeline |
+Policy as code is a rule written so that a program can apply it.
 
-#### [day4#check-limits] A check is only as true as the design file
+| Tool | Checks |
+| --- | --- |
+| A Python function (the lab) | design files |
+| Open Policy Agent with conftest | JSON, YAML and infrastructure files, in Rego |
+| Tests over infrastructure definitions | the deployed resources' code |
 
-*What a check cannot see*
+#### [day4#check-limits] What would pass these checks and still be wrong?
 
-- A file that says "ksa_cloud" for a service deployed abroad passes.
-- An evaluation set in the wrong language passes check 1.
-- A design that meets every rule may still miss its scenarios.
+*Limits*
 
-- **So.** Checks catch what can be read from the file on every commit; a review asks whether the file and the design are right, once per design.
+- A file that says "ksa_cloud" for a service deployed abroad.
+- An evaluation set in the wrong language.
+- A design that meets every rule and misses its scenarios.
 
-#### [day4#declared-deployed] Declare the platform in reviewed code, and drift becomes a diff you can read
+- **So.** Checks read the file at every commit. A review asks whether file and design are right.
 
-*Infrastructure as code*
+#### [day4#declared-deployed] Put it back, or write it into the code?
 
-| Platform setting | Declared, reviewed | Deployed | How it changed |
+*The platform's settings*
+
+Infrastructure as code declares settings in reviewed files. In drift, what runs differs from them.
+
+| Platform setting | Declared | Deployed | Changed by hand |
 | --- | --- | --- | --- |
-| fallback of ksa-general-m | own-open-s | ext-frontier-l | by hand in an outage, no ticket |
-| reports team budget, SAR a month | 18,000 | 24,000 | by hand, emergency ticket approved |
-| audit log retention, days | 365 | 90 | by hand to free storage, no ticket |
+| fallback of ksa-general-m | own-open-s | ext-frontier-l | in an outage, no ticket |
+| reports team budget, SAR a month | 18,000 | 24,000 | emergency ticket approved |
+| audit log retention, days | 365 | 90 | to free storage, no ticket |
 
-3 of 19 settings differ. The placement check passes on the declared file and fails on what runs: Restricted data of the permits and reports teams can reach ext-frontier-l through the fallback.
+The placement check passes on the declared file and fails on what runs.
 
 #### [day4#revert-or-codify] Revert a hand change nobody approved; codify one that was
 
-*Infrastructure as code*
+*The answer to the three drifts*
 
-- **Changed by hand in a console.** One person decides and applies; no record of why; the fitness checks never see it; rebuilding in another region depends on memory.
-- **Declared under version control.** A second person reviews each change; checks run before it applies; a revert is one commit; the same files rebuild the platform.
+- **Fallback and retention: revert.** No ticket, no record of why. Apply the declared file again.
+- **Reports budget: codify.** The ticket was approved. Write it into the code through a reviewed change.
 
-> **For the three drifts.** Apply the declared file again for the fallback and the retention, now. Write the reports budget into the code through a reviewed change, then apply.
+In code, a second person reviews each change and checks run first.
 
 #### [day4#check-fitness] Should the placement check fail this design?
 
 *Checkpoint*
 
-**Question:** The planning team's zoning assistant sends questions about published zoning plans, classified Public, to the external model. A colleague proposes failing every design with an external model, to be safe.
+**Question:** The planning team's zoning assistant sends questions about published plans, classified Public, to the external model. A colleague proposes failing every design with an external model.
 
 - A. Yes: external models are a risk whatever the data
 - B. Pass it with a warning that cannot be silenced
@@ -330,97 +334,96 @@ Course map: Day 4 of 4, session 3 of 4
 
 *A structured review*
 
+ATAM: the Architecture Tradeoff Analysis Method.
+
 1. **Drivers** the business goals and constraints
-2. **Utility tree** scenarios by importance and difficulty
-3. **Analysis** the approaches against the leading scenarios
-4. **Findings** risks, non-risks, sensitivity and trade-off points
+2. **Utility tree** scenarios ranked by importance and difficulty
+3. **Analysis** the design against the leading scenarios
+4. **Findings** what holds and what may not
 5. **Risk themes** tied to the drivers
 
-#### [day4#atam-steps] ATAM has nine steps; the lab runs the utility tree, the analysis and the report
+#### [day4#atam-steps] ATAM has nine steps; the lab runs its core
 
-*The method in full, and the part the lab runs*
+*The method in full*
 
-| Step | What happens | In Lab 4.3 |
+| Step | What happens | In the lab |
 | --- | --- | --- |
-| 1–3 | present the method, the business drivers, the architecture | read the design file |
+| 1–3 | present the method, the drivers, the architecture | read the design file |
 | 4 | identify the architectural approaches | given |
 | 5–6 | build the utility tree; analyse the approaches against it | yes |
 | 7–8 | stakeholders add and rank scenarios; analyse again | not run |
 | 9 | present the results | the report |
 
-#### [day4#utility-tree] Three scenarios lead: Arabic quality, privacy and security
+#### [day4#utility-tree] Which scenarios should lead the review?
 
-*The inspections assistant's utility tree*
+*The inspections assistant*
 
-| Scenario | Attribute | Importance | Difficulty |
-| --- | --- | --- | --- |
-| Q1 · Arabic shop signs read correctly in 90% of the ministry's set | answer quality | H | H |
-| P1 · no photo with faces or plates processed outside the Kingdom | privacy | H | M |
-| S1 · a leaked key contained to one client within 30 minutes | security | H | M |
-| O1 · every filed report approved by its inspector | oversight | H | L |
-| L1 · a draft on the tablet within 5 s at p95 on 4G | latency | M | H |
+| Scenario | Importance | Difficulty |
+| --- | --- | --- |
+| Q1 · Arabic shop signs read correctly in 90% of the ministry's set | High | High |
+| P1 · no photo with faces or plates processed outside the Kingdom | High | Medium |
+| S1 · a leaked key contained to one client within 30 minutes | High | Medium |
+| O1 · every filed report approved by its inspector | High | Low |
+| L1 · a draft on the tablet within 5 s at p95 on 4G | Medium | High |
 
-Five of eight scenarios; cost, availability and operability follow.
+#### [day4#reading-the-tree] Analyse first what is both important and hard
 
-#### [day4#reading-the-tree] Analyse first what is both important and hard; a tree of all highs decides nothing
-
-*Reading importance and difficulty*
+*Importance against difficulty*
 
 | Importance | Hard | Medium | Easy |
 | --- | --- | --- | --- |
 | High | **Q1: first** | P1, S1: next | O1: confirm quickly |
 | Medium | L1: if time allows |  |  |
 
-Each cell gets a share of the review's time; the empty ones tell the sponsor what was not looked at.
+Tell the sponsor what was not looked at.
 
-#### [day4#five-tags] Five tags, each telling the team something different to do
+#### [day4#five-tags] Each finding asks the team for something different
 
-*What a finding is*
+*Five observations about one design*
 
-| Tag | Means | Inspections-assistant example |
+| Observation | Tag | Meaning |
 | --- | --- | --- |
-| Non-compliance | breaks a written standard | R02 · photos fall back to an external model |
-| Risk | may keep a scenario from being met | R03 · evaluation in English only |
-| Sensitivity point | one parameter a scenario depends on | R04 · the vision call takes 3,800 of 5,000 ms |
-| Trade-off point | one decision, two attributes in opposite directions | R05 · compressing photos: faster, cheaper, worse at small Arabic text |
-| Non-risk | a decision that meets a scenario | R06 · the inspector approves every report |
+| R02 · photos fall back to an external model | Non-compliance | breaks a written standard |
+| R03 · evaluation in English only | Risk | a scenario may not be met |
+| R04 · the vision call takes 3,800 of 5,000 ms | Sensitivity point | a scenario rests on one parameter |
+| R05 · compressed photos: faster, cheaper, worse at small text | Trade-off point | helps one attribute, hurts another |
+| R06 · the inspector approves every report | Non-risk | a decision that meets a scenario |
 
-#### [day4#writing-a-finding] A finding names its scenario, its evidence, its consequence and who acts
+#### [day4#writing-a-finding] A finding names its scenario, evidence, consequence and owner
 
 *One finding, written so a team can act*
 
-| Field | R04 |
+| Field | R04, a sensitivity point |
 | --- | --- |
-| Tag | sensitivity point |
-| Scenario | L1: a draft on the tablet within 5 s at p95 on 4G |
+| Scenario | L1: a draft within 5 s at p95 on 4G |
 | Evidence | the vision call takes 3,800 of the 5,000 ms |
 | Consequence | any slowdown of the vision call breaks L1 first |
 | Action, owner | measure the call over 4G before go-live; the inspections team |
 
-#### [day4#r01-r03] A checklist finds the broken rule; a reviewer finds the empty gate
+#### [day4#r01-r03] A checklist finds broken rules; a reviewer finds empty gates
 
 *Two findings about Arabic*
 
-- **R01 · non-compliance.** The vision model was not admitted: no Arabic evaluation evidence. Any checklist catches it.
-- **R03 · risk.** An evaluation gate exists and blocks. It runs on English, and the signs are Arabic. Only someone who read Q1 sees it.
+- **R01 · non-compliance.** The vision model was not admitted: no Arabic evidence.
+- **R03 · risk.** A gate exists and blocks. It runs on English; the signs are Arabic. Only someone who read Q1 sees it.
 
-#### [day4#findings-become-checks] A finding a check could have caught becomes a check, so no reviewer has to find it twice
+#### [day4#findings-become-checks] No reviewer should have to find the same thing twice
 
 *After the review*
 
 | Finding | Check for every design |
 | --- | --- |
 | R03 · evaluation in English only | the blocking stage includes an Arabic set |
-| R10 · one key for two clients | each client in the design has its own key |
+| R10 · one key for two clients | each client has its own key |
 | R08 · no owner for prompt templates | every prompt template names an owner |
 
-What stays for reviewers is judgement: whether the scenarios are the right ones.
+Judgement stays with reviewers.
 
-#### [day4#verdict] Not approved, with the four themes that would change the verdict
+#### [day4#verdict] "Not approved." What does the team need to read next?
 
-*Measured in Lab 4.3*
+*The board's report*
 
-**2 · 3 · 2 · 2 · 3** non-compliance, risks, sensitivity points, trade-off points, non-risks
+**12 findings** 2 non-compliance, 3 risks, 2 sensitivity points, 2 trade-off points, 3 non-risks
 
 - **Q1** Arabic quality unproven: R01, R03
 - **P1** photos can leave the Kingdom: R02
@@ -464,76 +467,79 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#deviation] A deviation is a decision record with an expiry
+#### [day4#deviation] A deviation is a decision record with three more fields
 
-*Deviations*
+*An exception to a standard*
 
 - **Conditions.** Each with a number a reviewer can check.
-- **Residual risk.** In numbers, and who accepts it.
+- **Residual risk.** What is left once the conditions hold, in numbers, and who accepts it.
 - **Expiry.** A date, and the events that reopen it sooner.
 
-> **What goes wrong.** A deviation without an expiry becomes the new standard by default, with nobody having decided that.
+#### [day4#request-numbers] The request names no cost. What does each answer cost?
 
-#### [day4#request-numbers] The request has a cost either way, and the request names neither
-
-*Measured in Lab 4.4*
+*Inspection photos to a model abroad*
 
 - **SAR 96,000** a month of inspector time if refused: 800 hours
 - **5,445** Restricted photos a month abroad if approved as asked
-- **about 90** a month still abroad if only photos the detector passes are sent
+- **about 90** a month abroad if a detector on the tablet holds back the rest
 
-#### [day4#residual-range] Two misses in 121 photos means about 90 a month, and plausibly anywhere from 25 to 320
+#### [day4#residual-range] How sure is "about 90 photos a month"?
 
-*Residual risk with its uncertainty*
+*Two misses in 121 photos*
+
+A 95% range holds the values that the sample leaves plausible.
 
 | Sample | Miss rate | 95% range | Photos abroad a month |
 | --- | --- | --- | --- |
 | 2 of 121 Restricted photos | 1.7% | 0.5% to 5.8% | about 25 to 320 |
 | 17 of 1,000, if the rate holds | 1.7% | 1.1% to 2.7% | about 60 to 150 |
 
-The data owner accepts the range, not the point. The 1,000-photo condition exists to narrow it.
+The data owner has to accept the range, not the 90.
 
-#### [day4#three-options] Approve with conditions, until the evidence in the Kingdom arrives
+#### [day4#three-options] Which answer would you give the inspections team?
 
 *Three answers*
 
 | Answer | Gives | Costs |
 | --- | --- | --- |
-| Refuse | the rule kept whole | SAR 96,000 a month of inspector time, until February 2027 at least |
+| Refuse | the rule kept whole | SAR 96,000 a month |
 | Approve as asked | drafts for every photo | 5,445 Restricted photos a month abroad, for twelve months |
-| Approve with conditions, until 31 March 2027 | drafts for about 65% of photos | about 90 a month through detector misses, accepted by the data owner |
+| Approve with conditions, until 31 March 2027 | drafts for about 65% of photos | about 90 a month abroad |
 
-#### [day4#verifiable-conditions] A condition counts only if someone can check it, by a date, against a number
+The board approves with conditions, if the data owner accepts the range.
+
+#### [day4#verifiable-conditions] In March, how would anyone know that each condition was met?
 
 *Writing the conditions*
 
 | As first written | As approved |
 | --- | --- |
-| The detector runs on every photo | The gateway refuses a photo without a detector verdict; the weekly report counts refusals |
-| Misses are monitored | A miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
-| Data is handled carefully abroad | The provider's terms: no retention, no training on prompts, checked before the first call |
+| The detector runs on every photo | The gateway refuses a photo without a detector verdict |
+| Misses are monitored | Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
+| Data is handled carefully abroad | Provider's terms: no retention, no training on prompts, checked before use |
 
-#### [day4#sponsor-page] The decision first, the trade-off in numbers, and a date it ends
+#### [day4#sponsor-page] The decision first, the trade-off in numbers, and an end date
 
 *One page for a sponsor*
 
 - The recommendation in the first sentence.
-- What it gives and what it risks, in hours, riyals and photos.
-- What she is asked to accept, by name.
-- When and how it ends.
+- What it gives and risks, in hours, riyals and photos.
+- What she is asked to accept, by name, and when it ends.
 
-- **Left out on purpose.** Gateway, fallback, p95, fitness check. The lab's self-check fails the page if any of them appear, or if it runs past 250 words.
+- **Left out on purpose.** Gateway, fallback, p95, fitness check.
 
-#### [day4#deviation-policy] A deviation the gateway enforces ends on its date
+#### [day4#deviation-policy] Which of these four calls should the gateway let through?
 
-*The stretch of Lab 4.4*
+*The deviation, written as a policy*
 
-- 200: inspections key, photo the detector passed, December 2026
-- 403: inspections key, flagged photo
-- 403: another team's key, photo the detector passed
-- 403: inspections key, photo the detector passed, 1 April 2027: expired
+| Key | Photo | Date | Gateway |
+| --- | --- | --- | --- |
+| inspections | passed by the detector | December 2026 | 200 |
+| inspections | flagged | December 2026 | 403 |
+| another team | passed by the detector | December 2026 | 403 |
+| inspections | passed by the detector | 1 April 2027 | 403, expired |
 
-#### [day4#deviation-register] Keep every deviation in one register, and read the register as feedback on the standards
+#### [day4#deviation-register] Keep every deviation in one register
 
 *Deviations as a set*
 
@@ -541,16 +547,16 @@ The data owner accepts the range, not the point. The 1,000-photo condition exist
 | --- | --- | --- | --- | --- |
 | DR-2026-07 | P-01, photos | inspections | 2027-03-31 | conditions being met |
 
-- Reviewed monthly: anything past its date is closed or decided again.
-- Several deviations from one standard say the standard, or the platform, needs to change.
+- Reviewed monthly: past its date, close it or decide again.
+- Several deviations from one standard: the standard may need to change.
 
 #### [day4#capstone-choice] Choose one of three services; all run on the platform
 
 *Your capstone*
 
-- **Citizen reports.** 95,000 reports a month, routing and replies. Restricted: phones, locations, photos.
-- **Call summaries.** 40,000 calls a month. Restricted: voices, names, identity numbers read aloud.
-- **Staff policies.** 6,000 questions a month. Public policies, Restricted employee records.
+- **Citizen reports.** 95,000 reports a month, routing and replies.
+- **Call summaries.** 40,000 calls a month.
+- **Staff policies.** 6,000 questions a month.
 
 #### [day4#check-deviation] What is missing from this approval?
 
@@ -581,14 +587,14 @@ Measure the inspections team's request to send photos to an external vision mode
 
 *Day 4*
 
-- **Paths, not documents.** A template with its gates on is a standard teams actually follow.
-- **Checks and reviews.** Checks catch what the file shows, every commit; a review asks whether the design is right.
-- **Bounded exceptions.** A deviation has conditions, a residual someone accepts and a date it ends.
+- **Paths, not documents.** A template with gates is a standard teams follow.
+- **Checks and reviews.** Checks read the file at every commit; a review asks whether the design is right.
+- **Bounded exceptions.** Conditions, a residual risk someone accepts, and a date it ends.
 
 #### [day4#next] Next: build your service's architecture and defend it before the panel
 
 *Capstone day*
 
-- Start a public repository from `labs/capstone/README.md`; commit early, the history counts.
-- Bring a peer's design to review: the review is 15% of the rubric.
-- Prepare for the panel to change one classification level or the volume forecast.
+- Start a public repository from `labs/capstone/README.md`; commit early.
+- Bring a peer's design to review: 15% of the rubric.
+- Expect the panel to change one classification level or the forecast.

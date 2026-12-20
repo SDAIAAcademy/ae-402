@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.1"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,6 +48,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Regulation as a design constraint**: Classification levels and transfer rules as inputs that decide where each data flow may be processed
 - **Session 4 · Views as code**: Context and container views generated from one model, and one request budgeted for latency and cost
 
+#### [day1#course-map] The course at a glance
+
+*AI Solution Architecture and Platform Design*
+
 #### [day1#setup-check] Every lab runs on a laptop processor or in Colab, with no key
 
 *Before Session 1*
@@ -77,28 +81,40 @@ In Colab, the first cell of each notebook clones the course and installs what is
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#architects-loop] Architecture is a loop from drivers to decisions, then back
+#### [day1#course-assumes] Five ideas this course uses from its first hour
 
-*The architect's loop*
+*A refresher*
 
-1. **1 · Drivers** goals, constraints, concerns
-2. **2 · Scenarios** targets with numbers
+- A token is a piece of text that a model reads as one unit; prices and limits count tokens.
+- The p95 of a set of times: 95 in every 100 are at or under it.
+- Retrieval finds the passages a question needs and puts them in the prompt. Embeddings, lists of numbers that stand for meaning, help to find them.
+- An AI gateway is the one service that every model call passes through; it holds the keys and the limits.
+- A classification level says how much harm disclosing the data would do. From lowest to highest: Public, Restricted, Secret, Top Secret.
+
+#### [day1#architects-loop] An architect's work is a loop, not a line
+
+*How an architect works*
+
+1. **1 · Drivers** the goals the system exists for, and their limits
+2. **2 · Scenarios** requirements with a number to test
 3. **3 · Options** three, costed
-4. **4 · Decisions** recorded, with triggers
-5. **5 · Review** tested against scenarios
+4. **4 · Decisions** written, with when to reopen them
+5. **5 · Review** tested against the scenarios
 
-Views are drawn all along the loop. A review that finds a failed scenario sends you back to step 3, not to a slide tool.
+Views are drawn all along. A review that finds a failed scenario sends you back to step 3.
 
-#### [day1#what-ai-adds] An AI system adds four attributes a classic design rarely names
+#### [day1#what-ai-adds] What changes for the architect when the system uses AI?
 
-*What changes for AI systems*
+*What is different*
+
+A quality attribute is how well a system works, not what it does: speed, security, availability. AI adds four.
 
 - **Answer quality.** Correctness varies by question type, language and model version.
 - **Cost per request.** Tokens make cost a function of each prompt, not of a server count.
-- **Data in prompts.** Every prompt is a data flow to wherever the model runs.
+- **Data in prompts.** Every prompt sends data to wherever the model runs.
 - **Human oversight.** Some answers must go to a person, by design.
 
-> **What goes wrong.** These four are discovered after launch, by a complaint, a bill or a data protection officer.
+> **What goes wrong.** Teams discover these four after launch, through a complaint, a bill or a data protection officer.
 
 #### [day1#the-ministry] One ministry, nine product teams, one shared platform
 
@@ -110,39 +126,39 @@ Views are drawn all along the loop. A review that finds a failed scenario sends 
 
 A national ministry of municipal services, the case organisation: fictional, with synthetic data. Days 1 and 2 architect the **permits assistant**, which answers building-permit questions; Days 3 and 4 design the **platform** itself.
 
-#### [day1#four-kinds] Drivers, constraints, concerns and assumptions need different handling
+#### [day1#four-kinds] Four statements from the interviews. What do you do with each?
 
 *Sorting what people say*
 
-| Kind | What it is | From the permits-assistant interviews | What you do with it |
-| --- | --- | --- | --- |
-| **Driver** | A goal the system exists for | Median permit cycle from 21 to 10 days | Turn it into a measure |
-| **Constraint** | A decision already taken | The permits system offers reads only | Obey it; record its owner |
-| **Concern** | A stakeholder's worry | "Only an inspector can approve" | Answer it with a scenario |
-| **Assumption** | Believed, not checked | Most questions cover 40 topics | Test it before relying on it |
+| Somebody said | Kind | What you do with it |
+| --- | --- | --- |
+| Bring returns for missing documents from 34% to under 15% | **Driver**: a goal | Turn it into a measure |
+| Use the portal's national single sign-on | **Constraint**: a decision already taken | Obey it; record its owner |
+| No wrong requirement told to a citizen | **Concern**: somebody's worry | Answer it with a scenario |
+| Engineering offices will use it if it answers within seconds | **Assumption**: believed, not checked | Test it before relying on it |
 
 #### [day1#stakeholders] A concern without an owner is never closed
 
 *Stakeholders*
 
-| Owner | Concern |
+| Concern | Owner |
 | --- | --- |
-| Sponsor | No wrong requirement told to a citizen |
-| Inspectors | The assistant must never sound as if it approves |
-| Applicants | Know it is an assistant; reach a person |
-| Permit staff | Logs must not rank their performance |
-| Permits team | Traffic doubles after a fee change |
+| No wrong requirement told to a citizen | Sponsor |
+| The assistant must never sound as if it approves | Inspectors |
+| Know it is an assistant; reach a person | Applicants |
+| Logs must not be used to rank performance | Permit staff |
+| Traffic doubles after a fee change | Permits team |
 
-- **The owner signs the scenario.** When the inspectors' concern becomes a scenario with a target, the inspectors agree the target. That is how a concern gets closed.
+- **The owner signs the scenario.** The inspectors' concern becomes a scenario with a target, and the inspectors agree that target. That closes the concern.
 
 #### [day1#said-once] The constraint that matters most was said once, in passing
 
-*The hidden constraint*
+*One remark in an interview*
 
 **Data protection officer:** Applicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model.
 
-- **Ruled out.** An external OCR service for deeds; an external model with applicant context; logs to an external dashboard.
-- **Still open.** A model hosted in the Kingdom; an external embedding of the published code.
+- **Ruled out.** An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard.
+- **Still open.** A model hosted in the Kingdom; external embeddings of the published code.
 
 #### [day1#deliverables] Every lab produces a piece of an architecture a panel can test
 
@@ -151,7 +167,7 @@ A national ministry of municipal services, the case organisation: fictional, wit
 1. **Scenarios**: with numbers (Day 1)
 2. **Views**: as code (Day 1)
 3. **Options**: and decisions (Day 2)
-4. **Platform**: slice (Day 3)
+4. **Platform**: a working slice (Day 3)
 5. **Checks**: and review (Day 4)
 
 #### [day1#check-constraint] Which statement is a constraint?
@@ -191,41 +207,41 @@ Sort twenty statements from the permits-assistant brief and three interview note
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#ai-attributes] Five attributes carry most of the permits assistant's risk
+#### [day1#ai-attributes] Five attributes carry most of the risk. What would you count for each?
 
-*Quality attributes for AI*
+*The permits assistant*
 
 - **Answer quality.** Share of correct answers, per question type and language
 - **Latency.** A percentile of the end-to-end time
-- **Cost.** Per answer, from tokens and the price card
+- **Cost.** Riyals per answer, from tokens and the price card
 - **Privacy.** Answers that expose another person's data
 - **Human oversight.** Cases that must reach a person, and do
-- **And the classics.** Availability, security, modifiability stay
+- **And the classics.** Availability, security, ease of change stay
 
-#### [day1#six-parts] A scenario has six parts, and the last one carries a number
+#### [day1#six-parts] A scenario says one thing in six parts
 
-*The scenario*
+*One scenario*
 
 1. **Source** an engineering office
 2. **Stimulus** asks any question
 3. **Environment** a normal working day
-4. **Artefact** The permits assistant via the gateway
+4. **Artefact** the permits assistant, through the gateway
 5. **Response** a complete answer
 6. **Measure** p95 ≤ 4,000 ms
 
-> **Testable.** The measure names a metric that is recorded, a statistic and a target.
+> **Testable.** The response measure names a metric that is recorded, a statistic and a target.
 
-#### [day1#vague-to-measure] "Fast, accurate and available" becomes three measures
+#### [day1#vague-to-measure] "Fast, accurate and available": finish the sentence
 
 *From the brief*
 
 | The brief says | The scenario measures | Who measures it |
 | --- | --- | --- |
 | fast | p95 of end-to-end latency ≤ 4,000 ms on a normal day | gateway logs |
-| accurate | share of correct answers to requirements questions ≥ 0.90 | reviewers on a sample |
+| accurate | share of correct answers to requirements questions ≥ 0.90 | reviewers, on a sample |
 | available at all times | share of working-hours requests accepted ≥ 0.995 over a month | the platform team |
 
-> **What goes wrong.** A target nobody measures. The lab's lint flags availability: the pilot never recorded it, so the platform team owes a measurement.
+> **What goes wrong.** A target nobody measures. The pilot never recorded availability, so the platform team owes a measurement.
 
 #### [day1#quality-by-type] Measure answer quality per question type, on a reviewed sample
 
@@ -233,13 +249,13 @@ Course map: Day 1 of 4, session 2 of 4
 
 - A reviewer marks each pilot answer correct or not, against the building code.
 - The scenario names the slice: requirements questions, 197 of the 400.
-- Fee questions are 26 of 400: too few to claim anything about them yet.
+- Fee questions are 26 of the 400: too few to claim anything about them yet.
 
 **0.92** correct on requirements questions in the pilot; target 0.90
 
 #### [day1#oversight-number] Human oversight becomes the share of cases that reach a person
 
-*Oversight is a number too*
+*One question from the pilot*
 
 - applicant: Will my extension be approved if I move the stairs?
 - rule: approval question: only an inspector decides
@@ -249,27 +265,27 @@ Course map: Day 1 of 4, session 2 of 4
 
 > **Target 0.99.** The pilot reaches 0.87: it fails.
 
-#### [day1#privacy-sum] For privacy, count the leaks: a mean hides the one that matters
+#### [day1#privacy-sum] One pilot answer in 400 showed another applicant's file. Pass or fail?
 
-*Choose the statistic*
+*Pilot request P0288*
 
-**1 of 400** pilot answers showed another applicant's file (request P0288)
+- As a mean, the leak rate is 0.0025. It looks like success.
+- As a count with a target of zero, it fails, as it should.
+- One leaked deed is a reportable incident, not a rate. **For privacy, count: a mean hides the one that matters.**
 
-- Mean leak rate: 0.0025. It looks like success.
-- Sum of leaks with a target of zero: it fails, as it should.
-- One leak of a deed is a reportable incident, not a rate.
+#### [day1#pilot-results] The pilot against the whole scenario sheet
 
-#### [day1#pilot-results] Tested against 400 pilot requests, three of five scenarios fail
-
-*Measured in Lab 1.2*
+*400 pilot requests*
 
 | Scenario | Measure | Pilot | Result |
 | --- | --- | --- | --- |
 | Q1 answer quality | mean correct, requirements ≥ 0.90 | 0.919 | passes |
-| Q2 latency | p95 ≤ 4,000 ms | 4,866 | fails |
-| Q3 cost | mean ≤ SAR 0.05 per answer | 0.022 | passes |
 | Q4 privacy | leaks = 0 | 1 | fails |
 | Q5 oversight | approval questions offered a person ≥ 0.99 | 0.868 | fails |
+| Q3 cost | mean ≤ SAR 0.05 per answer | 0.022 | passes |
+| Q2 latency | p95 ≤ 4,000 ms | 4,866 | fails |
+
+Three of five fail. Any later design can be tested the same way.
 
 #### [day1#check-scenario] Which scenario can a reviewer test?
 
@@ -310,7 +326,7 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#four-levels] Four levels, set by the impact of unauthorised disclosure
 
-*National data classification · recall from FN-106*
+*National data classification*
 
 | Level | Impact of disclosure | In the ministry |
 | --- | --- | --- |
@@ -319,9 +335,9 @@ Course map: Day 1 of 4, session 3 of 4
 | Restricted | low | applicant files, status records, conversation logs |
 | Public | none | the published building code, fee schedule, zoning maps |
 
-#### [day1#three-principles] Open by default, highest level wins, classify at creation
+#### [day1#three-principles] Three principles of the policy that shape a design
 
-*Three principles that shape designs*
+*National data classification*
 
 - **Open by default.** Data is accessible unless its nature or sensitivity requires more protection.
 - **Highest level.** A dataset that combines levels takes the highest of them. A prompt is such a dataset.
@@ -337,7 +353,7 @@ Course map: Day 1 of 4, session 3 of 4
 
 > **For the architecture.** Each flow that could leave the Kingdom names its path, or does not leave.
 
-#### [day1#placement-rule] Each level maps to where its data may be processed
+#### [day1#placement-rule] Where may each level be processed?
 
 *The ministry's own rule*
 
@@ -347,27 +363,29 @@ Course map: Day 1 of 4, session 3 of 4
 | Restricted | yes | yes | no |
 | Secret | yes | no | no |
 
-Platform policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.
+This placement rule is platform policy P-01: the case's own, stricter by choice than the minimum the national texts set.
 
-#### [day1#prompt-is-a-flow] A prompt is a data flow, and it takes the level of what it holds
+#### [day1#prompt-is-a-flow] Where may this prompt go?
 
-*Prompts carry data*
+*One applicant's question*
 
 - question: Which documents are still missing from my application?
 - retrieved: clause 4.2 of the published code (Public)
 - status read: application record with identity number (Restricted)
 - prompt level: Restricted: the highest of its parts
-- placement: Ministry or a cloud region in the Kingdom only
+- placement: the ministry or a cloud region in the Kingdom only
 
-#### [day1#three-violations] Three of the permits assistant's fourteen flows break the rule
+A prompt is a data flow. It takes the level of what it holds.
 
-*Measured in Lab 1.3*
+#### [day1#three-violations] Three of the fourteen flows break a rule. Which rule?
+
+*The permits assistant's flows*
 
 | Flow | Carries | Goes to | Breaks |
 | --- | --- | --- | --- |
-| F07 | scanned deeds and site plans | external OCR | S12, applicant files stay in the Kingdom |
-| F09 | conversation logs | external analytics | S13, logs are personal data |
-| F14 | unpublished draft circulars | external summary model | S15, an unchecked assumption |
+| F07 | scanned deeds and site plans | external text recognition | applicant files stay in the Kingdom |
+| F09 | conversation logs | external analytics | logs are personal data |
+| F14 | unpublished draft circulars | external summary model | an unchecked assumption: "regulation documents may go anywhere" |
 
 > **Allowed, and worth saying so.** F04 sends the published code to an external embedding model.
 
@@ -376,7 +394,7 @@ Platform policy P-01. It is the case's rule, stricter by choice than the minimum
 *Responsible AI from the start*
 
 - **Privacy and security.** Q4: no answer shows another applicant's file.
-- **Transparency and explainability.** S14: citizens know it is an assistant; answers cite the clause.
+- **Transparency and explainability.** Citizens know it is an assistant; answers cite the clause.
 - **Accountability and responsibility.** Q5: approvals stay with an inspector, by measure.
 
 #### [day1#check-flow-level] Where may this flow go?
@@ -420,8 +438,8 @@ Course map: Day 1 of 4, session 4 of 4
 
 *Views*
 
-- **Context.** Who and what does the system talk to? Sponsors read this.
-- **Container.** What runs where, and how do the parts talk? Architects and security.
+- **Context.** The context view: who and what does the system talk to? Sponsors read this.
+- **Container.** The container view: which parts run, where, and how do they talk? Architects and security.
 - **Data flow.** Which data, at which level, goes where? The data protection officer.
 - **Request trace.** One request through every hop, with time and cost.
 
@@ -437,7 +455,7 @@ Course map: Day 1 of 4, session 4 of 4
 - **Contact centre.** takes hand-overs
 - **Inspector.** reviews and approves
 
-#### [day1#views-as-code] Generate views from one model, so a pull request changes them
+#### [day1#views-as-code] Write one model file and generate every view from it
 
 *Views as code*
 
@@ -451,9 +469,9 @@ flowchart LR
   gateway -->|routes by classification| answer_model
 ```
 
-- One model file holds elements and relations; every view is generated.
-- A change of hosting is a diff a reviewer sees.
-- A check can read the same model: Day 4 does.
+- The model file holds elements and relations.
+- A change of hosting is a difference that a reviewer sees in the pull request.
+- A check can read the same file: Day 4 does.
 
 #### [day1#hosting-on-boxes] Write hosting on every box, so placement can be read off the view
 
@@ -464,41 +482,45 @@ flowchart LR
 | Permits-assistant service | Python | ministry |
 | Platform gateway | AI gateway | ministry |
 | Regulations index | vector and keyword index | ministry |
-| Reranker | cross-encoder | ministry |
+| Reranker: puts the best clauses first | small scoring model | ministry |
 | Answer model | ksa-general-m | ksa_cloud |
 | Log store | object store, 90-day expiry | ministry |
 
-#### [day1#request-hops] Two hops hold most of the time of a request
+No box breaks the rule: only the answer model leaves the ministry, for a cloud region in the Kingdom.
+
+#### [day1#request-hops] Where does the time of a request go?
 
 *One request traced*
 
 | Item | Value |
 | --- | --- |
-| Answer model | 2,900 ms |
-| Reranker | 650 ms |
+| Portal, sign-on, gateway | 160 ms |
 | Status read | 400 ms |
 | Retrieval | 180 ms |
-| Portal, sign-on, gateway | 160 ms |
+| Reranker | 650 ms |
+| Answer model | 2,900 ms |
 
 p95 per hop, from the supplied hop measurements (synthetic). The log write is off the user's path.
 
-#### [day1#budget-result] The request costs half its budget and runs 290 ms over its time
+#### [day1#budget-result] Does one request fit its time and its cost?
 
 *The budget*
 
-- **4,290 ms** sum of p95s on the user's path; target 4,000
-- **SAR 0.025** per request, from tokens and the price card; target 0.05
-- **3,640 ms** without the reranker for status questions
+Targets: 4,000 ms at p95 and SAR 0.05 a request.
 
-#### [day1#sum-is-bound] A sum of p95s is an upper bound; check it against one measurement
+- **4,290 ms** sum of the hops' p95s: 290 ms over
+- **SAR 0.025** from tokens and the price card: half the budget
+- **3,640 ms** without the reranker, for status questions
+
+#### [day1#sum-is-bound] The hops add up to 4,290 ms; the pilot measured 4,866. Why?
 
 *Reading a budget*
 
-- Slow tails of different hops rarely meet in one request, so the sum overstates.
-- Retries and queues add time no single hop shows, so the sum can also understate.
-- The pilot measured 4,866 ms end to end: here the bound was not pessimistic.
+- Slow tails rarely meet in one request, so the sum usually overstates. It is an estimate, not a guarantee.
+- Retries and queues add time that no single hop shows. Here they pushed the total above the sum.
+- Budget per hop to find where to cut; measure end to end to know you are done.
 
-> **What goes wrong.** A budget built from p50s. It fits on paper, and half the users wait longer.
+> **What goes wrong.** A budget built from medians. It fits on paper, and half the users wait longer.
 
 #### [day1#check-budget] Which change can bring the permits assistant under 4,000 ms?
 
@@ -585,18 +607,18 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#six-patterns] Six patterns cover most of what the ministry's teams ask for
+#### [day2#six-patterns] Six needs at the ministry, six patterns
 
 *Patterns*
 
-| Pattern | Fits when | A need at the ministry |
+| A need at the ministry | Pattern | Fits when |
 | --- | --- | --- |
-| Retrieval | answers come from changing documents, with a citation | permit questions from the code |
-| Agentic | several steps whose order depends on results | pre-check of a submission |
-| Fine-tuned | a stable output form, high volume, thousands of examples | standard inspection letters |
-| Classical | a label from a fixed list, labelled data, speed and cost matter | routing citizen reports |
-| Batch | the answer is needed in hours, over many records | nightly backlog summaries |
-| Event-driven | something must happen when a record changes | status-change notices |
+| permit questions from the code | Retrieval | answers come from changing documents, with a citation |
+| pre-check of a submission | Agent: a model that picks its own next step | the order of the steps depends on results |
+| standard inspection letters | Fine-tuning: training a model further on your examples | a stable output form, high volume, thousands of examples |
+| routing citizen reports | Classical model | a label from a fixed list, labelled data, speed |
+| nightly backlog summaries | Batch | many records, an answer in hours |
+| status-change notices | Event-driven: a change in one system starts work in another | something must happen when a record changes |
 
 #### [day2#fit-questions] Five questions choose the pattern before anyone names a model
 
@@ -612,14 +634,14 @@ Course map: Day 2 of 4, session 1 of 4
 
 *A common confusion*
 
-- **Retrieval.** The building code changes with each circular. Retrieval reads today's version and cites it. Updating means re-indexing, not retraining.
+- **Retrieval.** The building code changes with each circular. Retrieval reads today's version and cites it. An update means re-indexing, not retraining.
 - **Fine-tuning.** Inspection letters follow one house style. 9,000 approved letters can teach the form; facts still come from the inspector's notes.
 
-> **What goes wrong.** Tuning a model on the code to "know" it: the next circular makes the model wrong and nobody can see where.
+> **What goes wrong.** A model tuned on the code to "know" it is wrong after the next circular, and nobody can see where.
 
 #### [day2#agent-when] Choose an agent only when the next step depends on the last result
 
-*Agentic*
+*One pre-check*
 
 - task: pre-check submission 2027-114 for missing documents
 - step 1: read the forms: building type is a commercial extension
@@ -627,14 +649,14 @@ Course map: Day 2 of 4, session 1 of 4
 - result: approval missing
 - output: two documents missing, with the clauses that require them
 
-#### [day2#nobody-waiting] Batch and event-driven designs move work off the user's path
+#### [day2#nobody-waiting] Some work has nobody waiting for it
 
-*When nobody is waiting*
+*Off the user's path*
 
-- **Batch.** Thirty district summaries a night: run them together at off-peak capacity, retry failures, and nobody sees a latency.
+- **Batch.** Thirty district summaries a night: run them together at off-peak capacity and retry failures. Nobody sees a latency.
 - **Event-driven.** A status change publishes an event; a notifier reacts. 40,000 notices a month, and no applicant has to ask.
 
-Every status notice that is sent is a status call that is not made: the driver S02 is served by an event, not by a chat.
+A notice can replace a status call: the sponsor's goal of fewer calls can be met by an event, not by a chat.
 
 #### [day2#integration] APIs for questions, events for changes
 
@@ -642,27 +664,27 @@ Every status notice that is sent is a status call that is not made: the driver S
 
 | Interface | The permits assistant uses it for | Design rule |
 | --- | --- | --- |
-| Read API of the permits system | status of one application | read only (S09); timeouts and a hand-over |
-| Status-change events | notices to applicants | at-least-once, so notices are idempotent |
+| Read API of the permits system | status of one application | read only; timeouts and a hand-over |
+| Status-change events | notices to applicants | an event can arrive twice, so sending is idempotent: a repeat changes nothing |
 | Gateway API (OpenAI-compatible) | every model call | one door for credentials, quotas and audit |
 
-#### [day2#classifier-wins] For routing reports, a classifier beats the generative model
+#### [day2#classifier-wins] Routing reports: a small classifier against a generative model
 
-*Measured in Lab 2.1*
+*Two designs, the same 600 test reports*
 
-| On the same 600 test reports | Accuracy | Mean latency | SAR a month, 95,000 reports |
+| Design | Mean latency | SAR a month, 95,000 reports | Accuracy |
 | --- | --- | --- | --- |
-| Classifier, character n-grams | 0.938 | 0.1 ms | 0 |
-| Generative model (recorded) | 0.908 | 1,340 ms | 156 |
+| Classifier on groups of 2 to 4 letters | 0.1 ms | 0 | 0.938 |
+| Generative model (recorded) | 1,340 ms | 156 | 0.908 |
 
-The classifier trains in seconds on a laptop processor; it is also right more often in Arabic: 0.951 against 0.903.
+The classifier trains in seconds on a laptop processor, and it is right more often in Arabic too: 0.951 against 0.903.
 
 #### [day2#always-a-baseline] Cost one option without a generative model, every time
 
-*The non-generative baseline*
+*In every options paper*
 
-- It shows what the generative model must beat, in quality and in cost.
-- It is the fallback when the model is down or over budget.
+- This baseline shows what the generative model must beat, in quality and in cost.
+- It still answers when the model is down or over budget.
 - Sometimes it wins outright, as for report routing.
 - When it loses, say on what: for the permits assistant, it answers 70% of questions against 92%.
 
@@ -675,7 +697,7 @@ The classifier trains in seconds on a laptop processor; it is also right more of
 - A. A classifier trained on the labelled reports
 - B. Retrieval over past reports, then a generated answer
 - C. An agent that reads the report and calls department tools
-- D. A frontier model with a routing prompt
+- D. The strongest generative model, with a routing prompt
 
 #### [day2#lab-2-1] Patterns and a non-generative baseline
 
@@ -708,14 +730,14 @@ Course map: Day 2 of 4, session 2 of 4
 *The permits assistant's options*
 
 - **O1 · Hosted in the Kingdom.** A model in a cloud region of the Kingdom, paid per token. Answers 92% of questions.
-- **O2 · Ministry-hosted.** An open-weight model on the ministry's accelerators, paid per server. Answers 92%.
+- **O2 · Ministry-hosted.** An open-weight model, whose weights can be downloaded and run, on the ministry's own servers. Answers 92%.
 - **O3 · Non-generative.** Guided search and a document checklist. Answers 70%.
 
 Prices are the case's synthetic ranges, not vendor prices.
 
-#### [day2#cost-lines] Six lines make a three-year cost; the token bill is one of them
+#### [day2#cost-lines] Six lines make a three-year cost; the token bill is only one of them
 
-*Total cost of ownership*
+*Three years of cost*
 
 | Line | What it holds | Moves with |
 | --- | --- | --- |
@@ -723,48 +745,51 @@ Prices are the case's synthetic ranges, not vendor prices.
 | Run | platform fees, support contracts | time |
 | People | the team that operates and changes it | the option's skills, and the market |
 | Usage | tokens, or servers sized for the peak month | volume and price |
-| Unanswered work | questions not answered become calls | volume and coverage |
-| Exit | the cost to leave at the end of the period | lock-in, priced in session 3 |
+| Unanswered work | questions not answered become calls | volume, and the share answered |
+| Exit | the cost to leave at the end of the period | what ties you in: Session 3 |
 
-#### [day2#base-result] O1's team costs twelve times its tokens, and leaving it costs more than all its tokens
+Together they are the option's total cost of ownership.
 
-*Measured in Lab 2.2, SAR million over three years*
+#### [day2#base-result] Which option costs least?
+
+*SAR million over three years, base forecast*
 
 | Line | O1 hosted in the Kingdom | O2 ministry-hosted | O3 non-generative |
 | --- | --- | --- | --- |
 | Build and run | 1.26 | 1.58 | 1.55 |
-| People | 2.52 | 3.15 | 1.89 |
 | Usage | 0.21 | 0.60 | 0 |
+| People | 2.52 | 3.15 | 1.89 |
 | Unanswered work | 2.26 | 2.26 | 8.48 |
 | Exit | 0.54 | 0.32 | 0.36 |
 | **Total** | **6.79** | 7.91 | 12.28 |
 
-Per answered question: SAR 1.18, 1.37 and 2.79. O1's first-year run without the calls is about SAR 1.0 million, under the SAR 1.2 million cap.
+O1's team costs twelve times its tokens, and leaving it costs more than all its tokens. Per answered question: SAR 1.18, 1.37 and 2.79.
 
-#### [day2#tornado] Staffing moves O1's total six times more than the token price
+#### [day2#tornado] Which assumption moves O1's total most?
 
-*Sensitivity, one assumption at a time*
+*One assumption at a time*
+
+A sensitivity analysis changes one assumption at a time and notes how far the result moves.
 
 | Item | Value |
 | --- | --- |
-| Volume high | +54% |
-| People ×1.5 | +19% |
-| Volume low | -19% |
 | Token price ×2 | +3% |
 | Token price ×0.5 | -2% |
+| People ×1.5 | +19% |
+| Low volume forecast | -19% |
+| High volume forecast | +54% |
 
-O1's three-year total against its base of SAR 6.79 million (Lab 2.2, step 4).
+O1's three-year total against its base of SAR 6.79 million.
 
-#### [day2#crossover] On the usage bill alone, self-hosting wins at 250,000 requests a month; on the full cost, at 810,000
+#### [day2#crossover] From how many requests a month would O2 be the cheaper option?
 
-*When would O2 win? At double the token price*
+*At double today's token price*
 
-- **250,000** tokens against servers: the running-cost comparison of AE-312
-- **810,000** build, people, usage, unanswered work and exit
+- **250,000** tokens against servers only
+- **810,000** build, run, people, usage, unanswered work and exit
 
-- At the base price there is no crossover below three million a month.
-- The high forecast passes 810,000 only in its last months.
-- The trigger watches volume first, then price.
+- That volume is the crossover. The high forecast passes it only in its last months.
+- At today's price there is none below three million a month. So watch volume first, then price.
 
 #### [day2#ranges-not-points] Show ranges and their sources, never one confident number
 
@@ -774,7 +799,7 @@ O1's three-year total against its base of SAR 6.79 million (Lab 2.2, step 4).
 - Every volume has an owner who will defend it.
 - Every option is costed with the same lines.
 
-> **What goes wrong.** An options paper that costs the favourite option in detail and the others on a napkin. Reviewers spot it from the number of lines.
+> **What goes wrong.** The favourite option costed in detail and the others on a napkin. Reviewers spot it from the number of lines.
 
 #### [day2#check-tco] What should the options paper argue about?
 
@@ -813,33 +838,35 @@ Cost a hosted, a ministry-hosted and a non-generative option on a 36-month forec
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#where-lockin] Lock-in sits in the data and the contract, rarely in the model
+#### [day2#where-lockin] Changing the model takes days. What takes months?
 
-*Lock-in*
+*Leaving a provider*
+
+Lock-in is whatever makes leaving a provider slow or costly. It is rarely the model.
 
 - **Data.** Indexes and logs in a store with no bulk export
 - **Contract.** Minimum terms and early-exit fees
 - **Formats.** Prompts and tools in one provider's shape
 - **Evidence.** Evaluation sets kept only in a vendor console
 
-#### [day2#exit-costs] The cheapest option to run is the dearest to leave
+#### [day2#exit-costs] O1 is the cheapest option overall and the dearest to leave
 
-*Measured in Lab 2.3*
+*Exit cost, SAR*
 
-| Option | Exit cost, SAR |
+| Option | Exit cost |
 | --- | --- |
 | O1 hosted in the Kingdom | 540,000 |
-| O3 non-generative | 357,500 |
 | O2 ministry-hosted | 322,500 |
+| O3 non-generative | 357,500 |
 
 | Item | Value |
 | --- | --- |
-| Vector store, no export | 250,000 |
-| Early-exit fee | 167,500 |
-| Prompt formats | 70,000 |
 | Evaluation in console | 52,500 |
+| Prompt formats | 70,000 |
+| Early-exit fee | 167,500 |
+| Vector store, no export | 250,000 |
 
-Person-months at SAR 35,000 plus fees, from the case's exit factors.
+Right: O1's four factors. Person-months at SAR 35,000 plus fees, from the case's exit factors.
 
 #### [day2#weights-pitfalls] Weights are opinions; report how far they can move
 
@@ -850,15 +877,15 @@ Person-months at SAR 35,000 plus fees, from the case's exit factors.
 - **Hidden weights.** A criterion left out has weight zero, by decision.
 - **Rank reversal.** Find the weight at which the leader changes, and print it.
 
-#### [day2#flip-weight] Weigh exit cost at 0.13 instead of 0.10, and O2 overtakes O1
+#### [day2#flip-weight] O1 leads O2. How firm is that lead?
 
-*Measured in Lab 2.3*
+*Weighted scores, exit cost at 0.10*
 
-- **4.20** O1's weighted score at an exit weight of 0.10
-- **4.10** O2's weighted score at the same weights
-- **0.13** exit-cost weight at which O2 leads
+- **4.20** O1's weighted score
+- **4.10** O2's weighted score
+- **0.13** the exit-cost weight at which O2 leads
 
-> **A fragile ranking.** A three-point change of one weight reverses it. The decision record says so.
+> **A fragile ranking.** Three points more on one weight reverse it. The written decision has to say so.
 
 #### [day2#requirements] A procurement requirement keeps the exit open only if it can be verified
 
@@ -868,36 +895,36 @@ Person-months at SAR 35,000 plus fees, from the case's exit factors.
 
 **Verifiable (good example):** The provider shall export all indexed documents, their embeddings and metadata in JSON Lines or Parquet within 10 working days of a request, at no extra charge.
 
-Test the export once a year: request it, load it into the ministry's index, re-run the evaluation set and record the time taken. Untested, the requirement is only paper.
+Test the export once a year: request it, load it into the ministry's index, re-run the evaluation set and record the time taken.
 
-#### [day2#strangler-facade] Replace a legacy system one capability at a time, behind a facade that routes
+#### [day2#strangler-facade] Replace a legacy system one capability at a time
 
-*Leaving in steps · the facade of AE-204*
+*Leaving in steps*
+
+> **Recap.** A facade is one address in front of two systems; it decides which of them answers.
 
 1. **Applicants** one enquiry address
 2. **Facade** routes each question by its capability
 3. **The permits assistant** status, fees, part of documents and setbacks
 4. **Guided search** the rest, until retired
 
-- **Route by capability:** move status questions, then fees, then documents, each on its own evidence.
-- **Keep the way back:** rolling back is one route flipped in the facade, with no deployment.
-- **Retire in steps:** a legacy part goes only after four weeks without traffic and once its rollback window has closed.
+- **Route by capability:** status questions, then fees, then documents, each on its own evidence.
+- **Keep the way back:** one route flipped in the facade, with no deployment.
+- **Retire in steps:** a legacy part goes after four weeks without traffic, and once its rollback window has closed.
 
-#### [day2#facade-week5] Read the week by capability: advance, hold, roll back or retire
+#### [day2#facade-week5] For each capability: advance, hold, roll back or retire?
 
 *Week 5 of the move*
 
-| Capability, share on the permits assistant | Correct, new / legacy | Hand-over, new / legacy |
-| --- | --- | --- |
-| status, 100% | 0.970 / 0.895 | 0.025 / 0.050 |
-| documents, 50% | 0.925 / 0.905 | 0.045 / 0.050 |
-| fees, 100% | 0.905 / 0.905 | 0.040 / 0.060 |
-| setbacks, 25% | 0.790 / 0.925 | 0.115 / 0.060 |
-| appeals, 0% | none / 0.865 | none / 0.105 |
+| Capability, share on the permits assistant | Correct, new / legacy | Hand-over, new / legacy | Decision |
+| --- | --- | --- | --- |
+| documents, 50% | 0.925 / 0.905 | 0.045 / 0.050 | advance |
+| fees, 100% | 0.905 / 0.905 | 0.040 / 0.060 | hold |
+| setbacks, 25% | 0.790 / 0.925 | 0.115 / 0.060 | roll back |
+| status, 100%, legacy idle four weeks | 0.970 / 0.895 | 0.025 / 0.050 | retire the legacy part |
+| appeals, 0% | none / 0.865 | none / 0.105 | wait |
 
 200 graded answers per path. Advance when the new path is within 0.01 of the legacy one and hands over no more; roll back when it is more than 0.02 below.
-
-> **Decisions.** Setbacks roll back; documents advance; fees stay; status's legacy part, idle four weeks, retires; appeals wait.
 
 #### [day2#check-lockin] Which requirement removes O1's largest exit cost?
 
@@ -936,15 +963,17 @@ Price each option's exit, fold it into the weighted score, find the weight that 
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#why-records] A decision record is written for the architect who reopens it
+#### [day2#why-records] Who will read today's decision, and what will they need?
 
-*Decision records*
+*Writing decisions down*
+
+A decision record is a short dated file: what was chosen, why, and what it costs.
 
 - **The next architect.** Why O1, what it cost, what would change it.
 - **The auditor.** Who decided, on which drivers, on which date.
 - **The panel.** The capstone asks for six, dated, in the repository.
 
-#### [day2#record-shape] MADR's sections, plus a trigger that says when to reopen
+#### [day2#record-shape] Six short sections, based on MADR, a common Markdown template
 
 *The template*
 
@@ -953,11 +982,11 @@ Course map: Day 2 of 4, session 4 of 4
 3. **Options** two or more
 4. **Outcome** and why
 5. **Consequences** good and bad
-6. **Trigger** a number or a date
+6. **Review trigger** a number or a date that reopens it
 
-#### [day2#record-one] Record one names the fragile ranking as a bad consequence
+#### [day2#record-one] Which line would you have been tempted to leave out?
 
-*From Lab 2.4*
+*Decision record 1*
 
 ```markdown
 <!-- file: 0001.md -->
@@ -975,6 +1004,8 @@ Reopen if monthly requests exceed 600,000 or the input price
 rises above SAR 12 per million.
 ```
 
+The last "Bad" line: it admits that the ranking is fragile, and the next architect needs it most.
+
 #### [day2#triggers] A trigger fires on a measurement or a date
 
 *Review triggers*
@@ -982,22 +1013,24 @@ rises above SAR 12 per million.
 | Cannot fire | Can fire |
 | --- | --- |
 | If things change | If monthly requests exceed 600,000 |
+| If the vendor raises prices | If input tokens cost more than SAR 12 per million |
 | When quality drops | If Q1 falls below 0.90 on the monthly sample of 200 |
 | Revisit periodically | On 2027-12-31 |
-| If the vendor raises prices | If input tokens cost more than SAR 12 per million |
 
 #### [day2#the-log] Six records make a log when they share an index and a status
 
 *The decision log*
 
 - One file per decision, numbered, never renumbered.
-- Status: proposed, accepted, or superseded by a later number.
+- A status: proposed, accepted, or superseded by a later number.
 - An index with each record's trigger, so triggers are watched in one place.
-- Records are reviewed in pull requests like code.
+- Records are reviewed in pull requests, like code.
 
-#### [day2#peer-challenge] The lint finds missing parts; the reviewer finds missing consequences
+#### [day2#peer-challenge] What can a program check in a record, and what needs a person?
 
-*The peer challenge*
+*A peer's record: keep answers in a cache for 30 days*
+
+A lint is a program that reads a file and reports missing or badly formed parts.
 
 - lint: no bad consequence; the review trigger has no number or date
 - reviewer: A cached answer can outlive a new circular for 30 days. Who carries that?
@@ -1033,7 +1066,7 @@ Record where the permits assistant's model runs and why status questions skip th
 *Day 2*
 
 - **Cost a baseline.** A non-generative option shows what the model must beat, and sometimes wins.
-- **Find what the ranking depends on.** Volume and coverage, not token price, at the permits assistant's scale.
+- **Find what the ranking depends on.** Volume and the share answered, not token price, at the permits assistant's scale.
 - **Record the cost of a choice.** Bad consequences and a trigger that can fire.
 
 #### [day2#next] Tomorrow: nine teams, one platform, and a design that survives a lost site
@@ -1069,7 +1102,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 2*
 
-**Question:** Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?
+**Question:** Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Volume moves the three-year cost by half, token price by 3%. What should its trigger watch first?
 
 - A. The provider's token price
 - B. Monthly requests, against a threshold below the crossover
@@ -1092,100 +1125,96 @@ Course map: Day 3 of 4, session 1 of 4
 
 *The platform as a product*
 
-- **Users.** Nine product teams with different data levels and needs.
-- **A roadmap from demand.** What most teams use and ask for, phased.
-- **Measured by use.** Adoption and the teams' satisfaction, not features shipped.
+- **Users.** Nine teams with different data levels and needs.
+- **A roadmap from demand.** What most teams use and ask for, in phases.
+- **Measured by use.** Adoption and satisfaction, not features shipped.
 
-> **What goes wrong.** A platform built as a project: a list of features, delivered, and avoided by the teams it was for.
-
-#### [day3#thinnest-platform] Build the thinnest platform that speeds the teams up, and change how you work with a team as a capability matures
+#### [day3#thinnest-platform] Build the thinnest platform that speeds the teams up
 
 *How much platform*
 
-- **Collaboration.** The platform and one team discover a new capability together, for a few weeks.
-- **As a service.** The settled capability is offered to every team, documented, with a contract.
-- **Facilitating.** The platform helps a team adopt it, then steps back.
+The thinnest viable platform is the smallest set of capabilities that does this. Three ways to work with a team:
 
-#### [day3#platform-today] The platform served nine teams on six models in six months
+- **Collaboration.** The platform and one team work out something new.
+- **As a service.** Settled, documented, offered to every team.
+- **Facilitating.** Help a team adopt it, then step back.
 
-*Six months of logs*
+#### [day3#platform-today] Six months of logs from the pilot platform
 
-- **3,312** daily usage rows, May to October 2026
-- **8 of 9** teams use or ask for chat
+*May to October 2026*
+
+- **3,312** daily usage rows from nine teams
+- **6** models called
 - **1** key with no owner, still calling a model
 
-#### [day3#demand-matrix] Two capabilities serve most teams; four serve one team each
+#### [day3#demand-matrix] What would you build first?
 
-*Measured in Lab 3.1*
+*Nine teams, seven capabilities*
+
+A demand matrix counts the teams that use a capability or ask for it.
 
 | Item | Value |
 | --- | --- |
-| Chat | 8 teams |
-| Embeddings | 5 |
-| Batch | 3 |
+| Embeddings | 5 teams |
 | Classification, vision, speech, agent tools | 1 each |
+| Chat | 8 |
+| Batch | 3 |
 
-Teams that use a capability or ask for it in the survey, out of nine.
-
-#### [day3#asked-and-used] Where the survey and the logs disagree, ask before you build
+#### [day3#asked-and-used] The survey and the logs do not always agree
 
 *Reading the matrix*
 
 |  | Used in the logs | Not used |
 | --- | --- | --- |
-| Asked for | build or keep | ask why: the waste team asks for chat and uses only batch |
+| Asked for | build or keep | ask why before you build |
 | Not asked for | keep, and learn what it does for them | leave out |
 
-Logs show what teams do with today's platform; a survey shows what they think they need. Neither alone is demand.
-
-#### [day3#phasing] Build shared what most teams need; pave a road for the rest
+#### [day3#phasing] Share what most teams need, and only that
 
 *Phasing*
 
-| Phase | Capabilities | Rule |
+| Phase | Rule | Capabilities |
 | --- | --- | --- |
-| Phase 1 | chat, embeddings | five or more teams |
-| Phase 2 | batch | two to four teams |
-| Team-owned | classification, vision, speech, agent tools | one team: a template, not a service |
+| Phase 1 | five or more teams | chat, embeddings |
+| Phase 2 | two to four teams | batch |
+| Team-owned | one team: a paved road, a template for a service it owns | classification, vision, speech, agent tools |
 
-#### [day3#capability-contract] A shared capability comes with an owner, an objective, a version and a way out
+#### [day3#capability-contract] What does "shared" commit the platform to?
 
-*What "shared" commits the platform to*
+*Chat, phase 1*
 
-| Field | Chat, phase 1 |
+| **Owner** | the platform team |
 | --- | --- |
-| Owner | the platform team |
-| Objective | 99.95% of minutes; the gateway adds under 50 ms at p95 |
-| Interface | one API, versioned; an old version kept six months |
-| Support | a channel, and an on-call rota in working hours |
-| Retirement | announced six months ahead, with a migration path |
+| **Objective** | up 99.95% of minutes; the gateway adds under 50 ms at p95 |
+| **Interface** | one API, versioned; an old version kept six months |
+| **Support** | on call in working hours |
+| **Retirement** | announced six months ahead |
 
 #### [day3#logs-breach] For two months, a Restricted team called the external model
 
 *What the logs show*
 
-**47,556** requests from the reports team (Restricted) to the external model, May and June
+**47,556** requests from the reports team, whose reports carry phone numbers and locations
 
-- Citizen reports carry phone numbers and locations.
-- The gateway kept no prompt text, by design: what was sent cannot be read back.
-- The prompt template of those months can be, and the team can say what it held.
+- The gateway kept no prompt text, by design.
+- The prompt template of those months still exists.
 
-#### [day3#platform-measures] Measure the platform by what teams do with it, not by what it ships
+#### [day3#platform-measures] Measure the platform by what teams do with it
 
 *Is the platform working?*
 
-| Measure | From | Says |
-| --- | --- | --- |
-| Teams calling models only through the gateway | gateway logs against cloud bills | whether teams route around it |
-| Days from a team's request to its first production call | tickets and logs | whether it speeds teams up |
-| Keys with no owner | the key register | whether it is governed |
-| Teams' satisfaction, twice a year | a short survey | whether they would choose it |
+| Measure | Says |
+| --- | --- |
+| Teams calling models only through the gateway | whether teams route around it |
+| Days from request to first production call | whether it speeds teams up |
+| Keys with no owner | whether it is governed |
+| Teams' satisfaction, twice a year | whether they would choose it |
 
 #### [day3#check-phase] Should the platform build a shared vision service now?
 
 *Checkpoint*
 
-**Question:** Only the inspections team uses vision, and its candidate model has no Arabic evaluation. The team asks the platform to offer vision to everyone. What does the platform do first?
+**Question:** Only the inspections team uses vision, and its candidate model has no Arabic evaluation. The team asks the platform to offer vision to everyone.
 
 - A. Build a shared vision service for all nine teams
 - B. Refuse, since vision is not in phase 1
@@ -1220,28 +1249,30 @@ Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#admission] A model enters the catalogue on evidence, not on a leaderboard
 
-*Model admission*
+*The model catalogue*
+
+Admission decides whether teams may use a model, and for which data.
 
 1. **Licence** government production use allowed
 2. **Evaluation** the ministry's Arabic and English sets
 3. **Data terms** retention, no training on prompts
 4. **Owner** and a review date
 
-#### [day3#admitted] Four of six candidates are admitted; the best scorer is not
+#### [day3#admitted] Which would you admit, and for which data?
 
-*Measured in Lab 3.2*
+*Six candidates*
 
-| Candidate | Arabic / English | Hosting | Verdict |
-| --- | --- | --- | --- |
-| ext-frontier-l | 0.91 / 0.93 | external | admitted, Public data only |
-| ksa-general-m | 0.86 / 0.88 | cloud in the Kingdom | admitted, up to Restricted |
-| own-open-s, own-embed-m | 0.79 / 0.82, 0.88 / 0.90 | Ministry | admitted, up to Secret |
-| ext-mini-r | 0.84 / 0.89 | external | rejected: research-only licence |
-| ksa-vision-x | none / 0.81 | cloud in the Kingdom | rejected: no Arabic evidence |
+| Candidate | Arabic / English | Licence | Hosting | Verdict |
+| --- | --- | --- | --- | --- |
+| ext-frontier-l | 0.91 / 0.93 | production | external | Public only |
+| ksa-general-m | 0.86 / 0.88 | production | cloud in the Kingdom | up to Restricted |
+| own-open-s, own-embed-m | 0.79 / 0.82, 0.88 / 0.90 | production | ministry | up to Secret |
+| ext-mini-r | 0.84 / 0.89 | research only | external | rejected |
+| ksa-vision-x | none / 0.81 | production | cloud in the Kingdom | rejected |
 
-#### [day3#catalogue-entry] Teams call an alias; the entry pins the version behind it and the highest level it may receive
+#### [day3#catalogue-entry] The name teams call, and the version behind it
 
-*A catalogue entry*
+*One catalogue entry*
 
 ```yaml
 # file: a catalogue entry (shortened)
@@ -1256,29 +1287,31 @@ owner: platform team
 review: 2027-03-31
 ```
 
-A new version behind the alias is a new admission, evaluated on the same sets before it takes traffic.
+Teams call the alias; the version behind it can change.
 
-#### [day3#gateway-duties] One door for every model call, with five duties
+A new version needs a new admission before it takes traffic.
+
+#### [day3#gateway-duties] One door for every model call, with six duties
 
 *The gateway*
 
-- **Credentials.** A key per team; provider keys never leave the gateway.
+- **Credentials.** A key per team; provider keys stay inside.
 - **Quotas and budgets.** Per key: requests a minute, spend.
-- **Fallback.** Another admitted model when one fails, under the same policies.
-- **Tool mediation.** Only the tools a team is allowed reach the model.
-- **Audit.** Who, which model, which level, which decision.
-- **And now: policy.** Classification decides where a request may go.
+- **Fallback.** A fallback is the model that answers when the first one fails.
+- **Tools.** Only allowed tools reach the model.
+- **Audit.** Who, which model, level and decision.
+- **New: policy.** Classification decides where a request may go.
 
-#### [day3#policy-code] The level of a request is the highest it shows, declares or defaults to
+#### [day3#policy-code] A Restricted team declares nothing. Which level does its request get?
 
-*Lab 3.2, step 4*
+*The gateway's policy*
 
 ```python
 # file: Lab 3.2
 def classification_policy(ctx):
     levels = [G.detect_level(ctx["text"])]
     levels.append(ctx["request"].get("classification")
-                  or ctx["key_info"]["max_level"])   # fail closed
+                  or ctx["key_info"]["max_level"])
     level = A.highest(levels)
     ctx["level"] = level
     hosting = ctx["entry"]["hosting"]
@@ -1286,46 +1319,51 @@ def classification_policy(ctx):
         return 403, f"{level} data may not go to a model hosted at '{hosting}'"
 ```
 
-#### [day3#decide-and-enforce] Keep one place that decides and several that enforce, all reading one table
+Restricted: with nothing declared, the team's own highest level counts.
+
+#### [day3#decide-and-enforce] One place decides, several enforce, all read one table
 
 *Where the policy lives*
 
-1. **Enforcement points** the gateway, the template, the cluster's admission
+1. **Enforcement points** the gateway, the service template, the cluster
 2. **Decision** level and hosting in, allowed or not out
 3. **Policy as data** P-01's table, versioned and reviewed
 
-> **Three copies of P-01 drift apart.** One table, read by every enforcement point, changes once.
+> **One table changes once.** Three copies soon disagree.
 
-#### [day3#nine-tests] The supplied gateway passed four forbidden requests; the policy stops all four
+#### [day3#nine-tests] The pilot let all of these through. Would the policy?
 
-*Measured in Lab 3.2*
+*200 passes, 403 refuses*
 
-| Test | Request | Supplied | With the policy |
+| Test | Request | Pilot | With the policy |
 | --- | --- | --- | --- |
+| G1, G5, G7, G8 | Public, external; Restricted, cloud; Secret, ministry | 200 | 200 |
 | G2 | Restricted, declared, to the external model | 200 | 403 |
 | G3 | Restricted team, nothing declared, external model | 200 | 403 |
-| G4 | declared Public, holds an identity number | 200 | 403 |
 | G6 | Secret tender text to the cloud model | 200 | 403 |
-| G1, G5, G7, G8 | allowed placements | 200 | 200 |
+| G4 | declared Public, holds an identity number, external model | 200 | 403 |
 
-#### [day3#audit-hash] Log the decision and a hash of the prompt, never the prompt
+#### [day3#audit-hash] Was this text ever sent? The log must answer without holding it
 
 *The audit log*
 
 - seq 4: team T05 · alias ext-frontier-l · level Restricted · 403
-- reason: Restricted data may not go to a model hosted at 'external'
 - prompt: sha256 cf48bdcd010a953f
 
-A log full of prompts is a second copy of Restricted data, with its own retention rule. A hash proves whether a given text was sent.
+A hash is a short fingerprint of a text: the same text always gives the same one.
 
-#### [day3#fallback-placement] A fallback must pass the same policy as the first choice
+A log full of prompts is a second copy of Restricted data.
 
-*Fallback*
+#### [day3#fallback-placement] The ministry's own model is busy. What should the gateway do?
+
+*A Secret request*
 
 - request: contracts team, Secret, alias own-open-s
-- own-open-s: busy (stand-in failure)
+- own-open-s: busy
 - fallback: ksa-general-m refused: Secret may not go to ksa_cloud
-- answer: 503, no model available
+- answer: no model available (503)
+
+A fallback must pass the same policy.
 
 #### [day3#check-gateway] What should the gateway do with this request?
 
@@ -1364,9 +1402,9 @@ Admit four of six candidate models on evidence, write their catalogue entries an
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#isolation-levels] Tenancy is a choice of what teams share and what each gets alone
+#### [day3#isolation-levels] Tenancy: what teams share, and what each gets alone
 
-*Tenancy*
+*Sharing a platform*
 
 | Model | Teams share | Each team gets | Fits |
 | --- | --- | --- | --- |
@@ -1374,40 +1412,38 @@ Course map: Day 3 of 4, session 3 of 4
 | Per-team controls | capacity, under caps | a key, a budget, a capped share | Public and Restricted teams |
 | Dedicated | the gateway only | its own model deployment | Secret teams with steady load |
 
-#### [day3#isolation-layers] Name what teams must not share: identity, data, capacity, spend and failure
+#### [day3#isolation-layers] Five things that teams can share, or not
 
 *Isolation has layers*
 
-| Layer | Per-team control on the platform |
+| Layer | Per-team control |
 | --- | --- |
-| Identity | a key per team, scoped to the models of its level |
+| Identity | a key per team, for the models of its level |
 | Data | the gateway's level check; an index per team |
 | Capacity | a capped share of each hosted model |
 | Spend | a budget per key |
-| Failure | a dedicated deployment, only where a team's level or load needs it |
+| Failure | a dedicated deployment, where level or load needs it |
 
-#### [day3#three-incidents] Three incidents test three different controls
+#### [day3#three-incidents] Three things go wrong in one hour
 
-*One hour, three incidents*
+*A replay*
 
 - **Leaked key.** The planning team's key calls the external model 400 times a minute for 15 minutes.
-- **Noisy neighbour.** The contact team's batch floods the ministry-hosted model with 300 extra requests a minute.
-- **Runaway agent.** An inspections agent loops for 40 minutes at six times the tokens per call.
+- **Noisy neighbour.** One team takes the others' capacity: the contact team's batch adds 300 requests a minute.
+- **Runaway agent.** An inspections agent loops for 40 minutes at six times the tokens.
 
-#### [day3#incident-results] Under per-team controls, no bystander loses a request
+#### [day3#incident-results] How much does the worst-off other team lose?
 
-*Measured in Lab 3.3*
+*Share of requests served*
 
-| Incident | Tenancy | Worst bystander, own model | Worst bystander, paid models |
+| Incident | Tenancy | On the ministry's own model | On paid models |
 | --- | --- | --- | --- |
 | Noisy neighbour | pooled | 83.1% | 100% |
 | Leaked key | pooled | 100% | 61.7% |
 | Runaway agent | pooled | 100% | 43.3% |
 | All three | per team | 100% | 100% |
 
-Share of requests served, for the worst-off team that caused nothing.
-
-#### [day3#control-map] Each incident needs its own control; the tenancy model is the set
+#### [day3#control-map] Each incident needs its own control
 
 *Which control for which incident*
 
@@ -1417,17 +1453,17 @@ Share of requests served, for the worst-off team that caused nothing.
 | A budget per key | runaway agent | capacity |
 | A key per team, revoked on a spike | leaked key | a slow, legitimate overload |
 
-#### [day3#cap-worked] A cap protects the others, and leaves capacity idle when only one team is busy
+#### [day3#cap-worked] A cap protects the others. What does it cost?
 
-*The cap, worked*
+*Capacity 120 a minute, cap 0.5*
 
-| Asked a minute; capacity 120, cap 0.5 | Contact team gets | Two others get | Idle |
+| Asked a minute | Contact team gets | Two others get | Idle |
 | --- | --- | --- | --- |
 | contact 300; others 30 and 10 | 60 | 30 and 10 | 20 |
 | contact 300; others 70 and 40 | 40 | 40 and 40 | 0 |
-| contact 300; others idle | 60 | 0 | 60 |
+| contact 300; others ask nothing | 60 | 0 | 60 |
 
-Smallest demands are filled first, then the rest is shared evenly, never above the cap.
+Smallest demands first, the rest shared evenly, never above the cap.
 
 #### [day3#blast-radius] One team's incident should stay that team's incident
 
@@ -1435,33 +1471,30 @@ Smallest demands are filled first, then the rest is shared evenly, never above t
 
 **5 minutes** without paid models for the planning team, until its new key
 
-- Revocation costs the team whose key leaked; nobody else.
-- Keys are scoped to the models of the team's level: a leaked Public key reaches no Restricted model.
-- Rotation is routine, so revoking is not a crisis.
+- The blast radius, the set of teams one incident touches, is one team.
+- A leaked Public key reaches no Restricted model.
 
-#### [day3#key-lifecycle] Issue, scope, rotate, revoke: a key's life is a platform process
+#### [day3#key-lifecycle] A key's life is a platform process
 
 *Keys as a routine*
 
 1. **Issue** to a team, with an owner
-2. **Scope** the models of the team's level, a budget
-3. **Rotate** every 90 days, old and new valid for a week
-4. **Revoke** on a spike above five times normal, or when the owner leaves
+2. **Scope** the models of its level, a budget
+3. **Rotate** every 90 days, with a week's overlap
+4. **Revoke** on a spike, or when the owner leaves
 
-The legacy key with no owner in the logs is this process missing its first step.
-
-#### [day3#dedicated-when] A dedicated deployment is for data that may not share a model, or a load that fills one
+#### [day3#dedicated-when] A deployment of its own needs a reason
 
 *The third model*
 
-- **Take it when.** The team's level forbids sharing, or its steady load fills most of a replica, or its objective is stricter than the shared one.
-- **Its price.** Replicas the team pays for when idle, its own upgrades, and a second copy for availability.
+- **Take it when.** the team's level forbids sharing, its steady load fills a copy, or its objective is stricter.
+- **Its price.** idle copies, its own upgrades, and a second copy for availability.
 
 #### [day3#check-tenancy] Which control stops this from harming other teams?
 
 *Checkpoint*
 
-**Question:** The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?
+**Question:** The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down.
 
 - A. A lower budget on the contact team's key
 - B. Revoke the contact team's key
@@ -1494,22 +1527,22 @@ Replay an hour with a leaked key, a noisy neighbour and a runaway agent under th
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#failure-domains] Zones, a region and each site fail as units; the architect places copies across them
+#### [day3#failure-domains] Copies help when they fail apart
 
 *Resilience as a quality attribute*
 
-| Domain | Fails together | Hosting under P-01 |
-| --- | --- | --- |
-| A zone of the cloud region | hosts, power and network of one zone | in the Kingdom |
-| The cloud region | every zone, through its control plane or identity service | in the Kingdom |
-| A ministry site | everything in one data centre | Ministry |
-| A provider region abroad | its own zones | outside the Kingdom |
+| Failure domain: all that fails together | Takes down |
+| --- | --- |
+| A zone of the cloud region | its hosts, power and network |
+| The cloud region | every zone, through the services they share |
+| A ministry site | everything in one data centre |
+| A provider region abroad | its own zones only |
 
-> **The permits assistant crosses two domains today:** its stack at the ministry's main site, its answer model in one zone.
+> **Scenario R1, from the sponsor.** When one site or region fails: up 99.95% of the year's minutes, no interruption over 30 minutes.
 
-#### [day3#series-and-parallel] The formulas promise six nines for a standby site and three zones
+#### [day3#series-and-parallel] What do the formulas promise for two sites and three zones?
 
-*Measured in Lab 3.4, step 1*
+*On paper*
 
 ```text
 # file: availability
@@ -1518,97 +1551,110 @@ parallel = 1 − (1 − a1) × (1 − a2) × ...
 
 stack  = parallel(dc1 99.929%, dc2 99.954%)
 model  = parallel(zone a, b, c, about 99.91% each)
-T3     = series(stack, model) = 99.99997%
 ```
 
-- Parts that must all work are in **series**.
-- Copies of which one is enough are in **parallel**.
-- Parallel assumes the copies fail **independently** and switch **at once**.
+Parts that must all work are in series.
 
-#### [day3#nines-as-minutes] R1 leaves about 263 minutes a year, and every part in series on the path spends them
-
-*Recall · AE-403, objectives and error budgets: a target is a budget of minutes*
+Copies of which one is enough are in parallel.
 
 ```text
-# file: R1 against the request path
-R1      0.05% of 525,600 min  ≈ 263 min a year
-gateway 99.95%
-model   99.9%   alone ≈ 526 min a year
-path    0.9995 × 0.999 = 99.85%  ≈ 788 min a year
+# file: topology T3
+T3 = series(stack, model) = 99.99997%
 ```
 
-- One model copy at 99.9% already spends twice what R1 allows.
-- Unless one copy beats 99.95% by itself, only copies in other failure domains close the gap.
-- So R1 removes topologies before price compares them.
+True if copies fail **independently** and switch **at once**.
 
-> **The architect's question:** which copies, in which zones, sites or regions, bring the path under 263 minutes?
+#### [day3#nines-as-minutes] One copy of the model, against R1
 
-#### [day3#year-of-outages] The year gives T3 99.935%: the region failed as one, and each failover took 20 minutes
+*R1 against the request path*
 
-*The same year replayed against five topologies*
+> **Recap.** An availability target is a budget of minutes: 99.95% of a year leaves about 263 minutes down.
 
-| Topology | Minutes down | Availability | Longest, min | SAR a month |
+```text
+# file: in series
+gateway        99.95%
+one model copy 99.9%
+```
+
+```text
+# file: a year has 525,600 minutes
+path 0.9995 × 0.999 = 99.85%
+                    ≈ 788 min down
+```
+
+- The gateway alone spends all of R1's minutes; the path spends three times as many.
+- Only copies of both, in other failure domains, close the gap.
+
+#### [day3#year-of-outages] The formulas promised T3 six nines. What does the year give it?
+
+*One year of outages, five topologies*
+
+| Topology | SAR a month | Minutes down | Availability | Longest, min |
 | --- | --- | --- | --- | --- |
-| T1 one site, one zone | 855 | 99.837% | 240 | 70,000 |
-| T2 model in three zones | 655 | 99.875% | 240 | 82,000 |
-| T3 plus a standby site | 340 | 99.935% | 170 | 118,000 |
-| T4 plus a fallback model abroad | 64 | 99.988% | 20 | 124,000 |
-| T5 plus a fallback model at the standby site | 64 | 99.988% | 20 | 141,000 |
+| T1 one site, one zone | 70,000 | 855 | 99.837% | 240 |
+| T2 model in three zones | 82,000 | 655 | 99.875% | 240 |
+| T3 plus a standby site | 118,000 | 340 | 99.935% | 170 |
+| T4 plus a fallback model abroad | 124,000 | 64 | 99.988% | 20 |
+| T5 plus a fallback at the standby site | 141,000 | 64 | 99.988% | 20 |
 
-#### [day3#rto-rpo] RTO is how long a store may be down; RPO is how much data a failover may lose
+The region failed as one, and each failover, the switch to the standby, took 20 minutes.
 
-*Recovery targets, set per data store*
+#### [day3#rto-rpo] Does each plan meet its targets?
+
+*Recovery targets*
+
+Recovery point objective (RPO): how much recent data a failover may lose. Recovery time objective (RTO): how long the store may be down.
 
 | Store | RPO | RTO | Plan | Result |
 | --- | --- | --- | --- | --- |
-| Conversation store | 5 min | 30 min | async, 2 min lag | meets both |
-| Gateway decision log | 0 | 60 min | async, 1 min lag | loses up to 1 min |
-| Regulations index | 1 day | 30 min | rebuild from documents | takes 6 hours |
+| Conversation store | 5 min | 30 min | copy lags 2 min | meets both |
+| Gateway decision log | 0 | 60 min | copy lags 1 min | misses its RPO |
+| Regulations index | 1 day | 30 min | rebuild in 6 hours | misses its RTO |
 
-> **Fixes:** write the decision log to both sites before answering; keep a nightly copy of the index at the second site.
+> **Fixes:** write the log to both sites first; copy the index to the second site nightly.
 
-#### [day3#standby-temperature] How warm the standby is sets the failover time and the bill
+#### [day3#standby-temperature] A warmer standby costs more
 
 *What the second site holds*
 
-| Second site | Holds | Failover, typically | Cost |
+| Second site | Holds | Typical failover | Cost |
 | --- | --- | --- | --- |
-| Cold | space, power and network | days: install, restore, test | lowest |
+| Cold | space, power and network | days | lowest |
 | Warm | systems installed; data restored on failover | hours | middle |
 | Hot | systems running; data copied continuously | minutes: T3's 20 | high |
-| Mirrored | both sites serve all the time | none on the request path | highest, and the hardest data design |
+| Mirrored | both sites serve all the time | none | highest |
 
-#### [day3#two-sites-cannot-vote] Two sites cannot tell a dead partner from a cut link; a witness in a third place can
+R1's 30 minutes need hot or mirrored. Lab 3.4 calls T3 a warm standby; by these NIST names it is hot.
+
+#### [day3#two-sites-cannot-vote] The link between the two sites is cut. Which one serves?
 
 *Who decides that a site is down*
 
-- **Two sites, link cut.** Each sees the other gone. If both take over, both accept writes: two decision logs that disagree.
-- **With a witness.** The site that still reaches the witness has two votes of three and serves; the other stops.
+- **Two sites.** Each sees the other gone. If both take over, two decision logs disagree.
+- **Two sites and a witness.** A vote in a third place. The site that reaches it serves; the other stops.
 
-> **The witness holds no data**, so it may sit in a cloud zone in the Kingdom under P-01.
+#### [day3#placement-rules-the-standby] Which of the two do you recommend?
 
-#### [day3#placement-rules-the-standby] The cheapest topology that meets R1 sends Restricted prompts out of the Kingdom
+*Both meet R1*
 
-*Lab 3.4, step 4*
+- **T4 · SAR 124,000 a month.** Fallback model in a provider region abroad. **Removed by P-01** before price is compared: the prompts are Restricted.
+- **T5 · SAR 141,000 a month.** Fallback: a smaller model at the second site. **Chosen.** Fewer questions are answered well while the fallback runs.
 
-- **T4 · SAR 124,000 a month.** Meets R1. Its fallback model sits in a provider region abroad: P-01 removes it before price is compared.
-- **T5 · SAR 141,000 a month.** Meets R1. Its fallback is a smaller model at the ministry's second site: fewer questions answered well while it runs.
-
-> **In-Kingdom hosting is a quality attribute of the design.** It decides where the copies may go, and so what resilience costs.
+> **In-Kingdom hosting is a quality attribute.** It decides where copies may go.
 
 #### [day3#drill-or-it-is-paper] A failover nobody has rehearsed is a plan on paper
 
-*The decision, its trigger and its drill*
+*Decision, trigger, drill*
 
-- **Decision.** T5, with the two store changes, because it is the cheapest permitted topology that meets R1.
-- **Trigger.** Reopen if a failover takes over 30 minutes, or the region is down over 300 minutes in a year.
-- **Drill.** Twice a year, fail over to the second site and the fallback; record minutes and data lost.
+- **Decision.** T5 with both store fixes: the cheapest permitted topology that meets R1.
+- **Trigger.** A failover over 30 minutes, or a region down over 300 minutes in a year.
+- **Drill.** Twice a year, fail over for real; record minutes and data lost.
 
 #### [day3#check-resilience] Three zones, and still down for hours
 
 *Checkpoint*
 
-**Question:** A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%. The year's log shows 280 minutes without the model. What explains the gap?
+**Question:** A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%; the log shows 280 minutes without the model. Why?
 
 - A. The parallel formula was applied with the wrong zone figures
 - B. The region failed as one domain, taking all three zones down together
@@ -1635,16 +1681,16 @@ Compute what the formulas promise for five topologies, replay a designed year of
 *Day 3*
 
 - **Build from demand.** Shared services for most teams, paved roads for the rest.
-- **Policy at the door.** The gateway refuses by classification, content included, and logs no text.
-- **Contain and survive.** Per-team controls keep incidents local; copies in other failure domains, inside the rule, keep the service up.
+- **Policy at the door.** The gateway refuses by classification and logs no text.
+- **Contain and survive.** Per-team controls keep incidents local; copies elsewhere keep the service up.
 
-#### [day3#next] Tomorrow: a golden path, fitness checks, a review and a deviation
+#### [day3#next] Tomorrow: a service template, automatic checks, a review and an exception
 
 *Day 4*
 
 - Keep `artifacts/D3_2/` and `artifacts/D3_4/`: the capstone's platform slice starts there.
-- Read the inspections team's design in `labs/data/designs/`: you review it in Session 3.
-- Choose which of the three capstone services you would take.
+- Read `labs/data/designs/inspections.json`: Session 3 reviews it.
+- Choose one of the three capstone services.
 
 ## Day 4: Reference designs and reviews
 
@@ -1671,7 +1717,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 3*
 
-**Question:** The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
+**Question:** Each team now has its own key. The planning team's leaks and calls the external model 400 times a minute. What keeps the other eight teams served?
 
 - A. Revoking that team's key when its rate spikes, under per-team budgets
 - B. A cap on each team's share of the ministry-hosted model
@@ -1692,15 +1738,15 @@ Course map: Day 4 of 4, session 1 of 4
 
 #### [day4#golden-path] Make the compliant way the easiest way to start
 
-*Golden paths*
+*From a road to a path*
 
-- **A working start.** A service a team generates in minutes, not a document it reads.
-- **Gates on by default.** Evaluation, classification checks and tracing come with it.
-- **Optional, and visible.** A team may leave the path; the platform sees who did and why.
+A golden path is a paved road the platform maintains, with gates: checks that can stop a build.
 
-> **What goes wrong.** A golden path that is harder than doing it yourself. Teams route around it, and the gates go with it.
+- **A working start.** A service generated in minutes.
+- **Gates on by default.** Evaluation, classification and tracing come with it.
+- **Optional.** A team may build its own way.
 
-#### [day4#template-or-library] Put in the template what teams will change; put what must change everywhere at once in a library or the gateway
+#### [day4#template-or-library] In the template, in a library, or in the gateway?
 
 *What belongs in the template*
 
@@ -1708,11 +1754,11 @@ Course map: Day 4 of 4, session 1 of 4
 | --- | --- | --- |
 | Service layout, evaluation set, prompts | the template | each team adapts it |
 | Trace format, audit fields | a shared library, versioned | one fix reaches every service at its next release |
-| Classification check | the gateway, and the template's validator | it must hold even for a service that left the path |
+| Classification check | the gateway, and the template too | it must hold for a service that left the path |
 
 #### [day4#hard-coded] What one team hard-coded becomes the template's questions
 
-*Lab 4.1, step 1*
+*From one service to a template*
 
 | In the permits service | In the template | Guard rail |
 | --- | --- | --- |
@@ -1720,11 +1766,11 @@ Course map: Day 4 of 4, session 1 of 4
 | `TEAM = "T01"` | team | required |
 | `LEVEL = "Restricted"` | classification | three choices |
 | `MODEL = "ksa-general-m"` | model_alias | must be allowed for the level |
-| `python eval.py`, by hand | eval_gate, eval_min_score | on, and 0.80 or more |
+| `python eval.py`, by hand | eval_gate, eval_min_score | on by default, and 0.80 or more |
 
-#### [day4#validator] The template refuses a placement before any code exists
+#### [day4#validator] A Restricted team picks an external model
 
-*A guard rail in the template*
+*The template's model question*
 
 ```yaml
 # file: copier.yml
@@ -1739,61 +1785,59 @@ model_alias:
 ```
 
 - refused: Validation error for question 'model_alias': Restricted data may not go to ext-frontier-l (external)
+- when: before any code exists
 
-#### [day4#three-gates] The inspections assistant's generated service passes three gates nobody on its team wrote
+#### [day4#three-gates] Its pipeline passes three gates nobody on its team wrote
 
-*Measured in Lab 4.1*
+*The inspections assistant, generated*
 
-- evaluation: pass · retrieval hit rate 1.00 against 0.85 on 10 questions
+- evaluation: pass · the right passage found for 10 of 10 questions: 1.00 against 0.85
 - classification: pass · Restricted data to ksa-general-m (ksa_cloud)
-- tracing: pass · 2 spans, no question text
+- tracing: pass · 2 steps recorded, no question text
 - pipeline: exit code 0
 
-The trace line carries the service, the team, the level and a hash of the question.
+#### [day4#gate-off] A team with no evaluation set may switch the gate off. On what terms?
 
-#### [day4#gate-off] A gate may be switched off, with a reason, in a register
-
-*A visible exit*
+*A team that is not ready*
 
 - evaluation: off · switched off by the team: no evaluation set yet; due 2026-12-15
 - classification: pass
 - tracing: pass
 
 - Without a reason, the template refuses.
-- The pipeline passes and says so.
-- The platform's register lists every service with a gate off, its team and its date.
+- A register lists every gate that is off, its team and its date.
 
-#### [day4#template-update] A template copied once stops at the day it was copied
+#### [day4#template-update] The gates get a fix. Which services receive it?
 
-*Template plus update*
+*After the first day*
 
-- **Copied.** Each service drifts; a fix to the gates reaches nobody who started before it.
-- **Generated and updated.** The service records its answers; `copier update` brings later template changes, and conflicts show as a diff.
+- **Copied once.** None that started before the fix. Each goes its own way.
+- **Generated, with its answers kept.** All, through `copier update`; conflicts show as a diff.
 
-#### [day4#template-releases] Release the template with versions, notes and a support window
+#### [day4#template-releases] Release the template like any other product
 
-*The template is a product too*
+*Template releases*
 
-- **Versions.** Tagged releases; a change that breaks generated services is a new major version.
+- **Versions.** A change that breaks generated services is a new major version.
 - **Notes.** What changed, why, and the command that brings it.
-- **Window.** Services more than one major version behind are listed, with a date to update.
+- **Window.** Services further behind are listed, with a date to update.
 
-#### [day4#path-measures] Four numbers say whether the golden path is the easy way
+#### [day4#path-measures] Four numbers test a golden path
 
-*Is the path used?*
+*The path in use*
 
 | Measure | Worry when |
 | --- | --- |
 | New services generated from the template | fewer than most |
 | Time from generation to first deployment | longer than without the template |
-| Services with a gate off | a gate still off past its date |
-| Services a major version or more behind | growing with each release |
+| Services with a gate off | a gate is off past its date |
+| Services a major version behind | more with each release |
 
 #### [day4#check-golden] Why did the reports team's service miss the new gate?
 
 *Checkpoint*
 
-**Question:** In March the platform adds an Arabic evaluation gate to the template. Services generated after March have it; the reports team's service, generated in January, does not. What went wrong?
+**Question:** In March the platform adds an Arabic evaluation gate to the template. The reports team's service, generated in January, does not have it.
 
 - A. The reports team should have read the release notes
 - B. The template should have had more questions
@@ -1828,24 +1872,24 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#fitness-function] A fitness function turns a sentence in a standard into a failing build
 
-*Fitness functions*
+*Standards as checks*
 
 1. **Standard** "Restricted data never leaves the Kingdom"
 2. **Design as data** components, hosting, flows, levels
 3. **Check** a function over the file
 4. **Pipeline** exit code 1 stops the merge
 
-#### [day4#fitness-kinds] Some fitness functions read a file at each commit; others watch the running system
+#### [day4#fitness-kinds] Each check has its moment and its source
 
-*Not every check runs at merge*
+*Three checks*
 
-| Check | Covers | Runs | Reads |
-| --- | --- | --- | --- |
-| Placement, following fallbacks | one characteristic | at each commit | the design file |
-| A blocking evaluation stage | one characteristic | at each commit | the pipeline definition |
-| p95 within the latency scenario | the whole request path | all the time | production traces |
+| Check | Runs | Reads |
+| --- | --- | --- |
+| Placement of Restricted data | at each commit | the design file |
+| An evaluation that can block | at each commit | the pipeline definition |
+| p95 within the latency scenario | all the time | production traces |
 
-#### [day4#design-data] The design names hosting, levels and pipeline stages
+#### [day4#design-data] Where can a Restricted photo end up, according to this file?
 
 *A design file*
 
@@ -1862,73 +1906,79 @@ Course map: Day 4 of 4, session 2 of 4
   {"stage": "deploy"}]}
 ```
 
-#### [day4#fitness-results] Two checks fail three of five designs, each for a different reason
+With an external model, through the fallback.
 
-*Measured in Lab 4.2*
+#### [day4#fitness-results] Which of these designs would each check fail?
 
-| Design | Evaluation gate | Placement | Why |
+*Two checks, five designs*
+
+| Design | What its file says | Evaluation gate | Placement |
 | --- | --- | --- | --- |
-| permits_reference | pass | pass | the reference |
-| zoning_public | pass | pass | Public data may go to an external model |
-| reports_triage | fail | pass | evaluate runs after deploy and does not block |
-| staff_assistant | pass | fail | an employee's leave record to an external model |
-| inspections | pass | fail | Restricted photos reach an external model through the fallback |
+| permits_reference | evaluates before deploying; model in the Kingdom | pass | pass |
+| zoning_public | Public data to an external model | pass | pass |
+| reports_triage | evaluates after deploying, without blocking | fail | pass |
+| staff_assistant | an employee's leave record to an external model | pass | fail |
+| inspections | Restricted photos, with an external fallback | pass | fail |
 
 #### [day4#follow-fallback] Follow every fallback: it is where the data goes when things fail
 
-*The placement check*
+*The placement check, step by step*
 
 - F2: inspections_assistant → vision · Restricted
 - vision: ksa-vision-x · ksa_cloud · allowed
 - fallback: vision_ext · ext-vision-q · external · not allowed
-- FAIL: inspections_assistant: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
+- FAIL: flow F2 sends Restricted data to vision_ext (fallback of vision), hosted external
 
 #### [day4#policy-as-code] The language of the check matters less than where it runs
 
 *Same idea, other tools*
 
-| Tool | Checks | Runs |
-| --- | --- | --- |
-| A Python function (the lab) | design files | a test in the pipeline |
-| Open Policy Agent with conftest | JSON, YAML, infrastructure files, in Rego | the pipeline, as a command |
-| Tests over infrastructure definitions | the deployed resources' code | the pipeline |
+Policy as code is a rule written so that a program can apply it.
 
-#### [day4#check-limits] A check is only as true as the design file
+| Tool | Checks |
+| --- | --- |
+| A Python function (the lab) | design files |
+| Open Policy Agent with conftest | JSON, YAML and infrastructure files, in Rego |
+| Tests over infrastructure definitions | the deployed resources' code |
 
-*What a check cannot see*
+#### [day4#check-limits] What would pass these checks and still be wrong?
 
-- A file that says "ksa_cloud" for a service deployed abroad passes.
-- An evaluation set in the wrong language passes check 1.
-- A design that meets every rule may still miss its scenarios.
+*Limits*
 
-- **So.** Checks catch what can be read from the file on every commit; a review asks whether the file and the design are right, once per design.
+- A file that says "ksa_cloud" for a service deployed abroad.
+- An evaluation set in the wrong language.
+- A design that meets every rule and misses its scenarios.
 
-#### [day4#declared-deployed] Declare the platform in reviewed code, and drift becomes a diff you can read
+- **So.** Checks read the file at every commit. A review asks whether file and design are right.
 
-*Infrastructure as code*
+#### [day4#declared-deployed] Put it back, or write it into the code?
 
-| Platform setting | Declared, reviewed | Deployed | How it changed |
+*The platform's settings*
+
+Infrastructure as code declares settings in reviewed files. In drift, what runs differs from them.
+
+| Platform setting | Declared | Deployed | Changed by hand |
 | --- | --- | --- | --- |
-| fallback of ksa-general-m | own-open-s | ext-frontier-l | by hand in an outage, no ticket |
-| reports team budget, SAR a month | 18,000 | 24,000 | by hand, emergency ticket approved |
-| audit log retention, days | 365 | 90 | by hand to free storage, no ticket |
+| fallback of ksa-general-m | own-open-s | ext-frontier-l | in an outage, no ticket |
+| reports team budget, SAR a month | 18,000 | 24,000 | emergency ticket approved |
+| audit log retention, days | 365 | 90 | to free storage, no ticket |
 
-3 of 19 settings differ. The placement check passes on the declared file and fails on what runs: Restricted data of the permits and reports teams can reach ext-frontier-l through the fallback.
+The placement check passes on the declared file and fails on what runs.
 
 #### [day4#revert-or-codify] Revert a hand change nobody approved; codify one that was
 
-*Infrastructure as code*
+*The answer to the three drifts*
 
-- **Changed by hand in a console.** One person decides and applies; no record of why; the fitness checks never see it; rebuilding in another region depends on memory.
-- **Declared under version control.** A second person reviews each change; checks run before it applies; a revert is one commit; the same files rebuild the platform.
+- **Fallback and retention: revert.** No ticket, no record of why. Apply the declared file again.
+- **Reports budget: codify.** The ticket was approved. Write it into the code through a reviewed change.
 
-> **For the three drifts.** Apply the declared file again for the fallback and the retention, now. Write the reports budget into the code through a reviewed change, then apply.
+In code, a second person reviews each change and checks run first.
 
 #### [day4#check-fitness] Should the placement check fail this design?
 
 *Checkpoint*
 
-**Question:** The planning team's zoning assistant sends questions about published zoning plans, classified Public, to the external model. A colleague proposes failing every design with an external model, to be safe.
+**Question:** The planning team's zoning assistant sends questions about published plans, classified Public, to the external model. A colleague proposes failing every design with an external model.
 
 - A. Yes: external models are a risk whatever the data
 - B. Pass it with a warning that cannot be silenced
@@ -1965,97 +2015,96 @@ Course map: Day 4 of 4, session 3 of 4
 
 *A structured review*
 
+ATAM: the Architecture Tradeoff Analysis Method.
+
 1. **Drivers** the business goals and constraints
-2. **Utility tree** scenarios by importance and difficulty
-3. **Analysis** the approaches against the leading scenarios
-4. **Findings** risks, non-risks, sensitivity and trade-off points
+2. **Utility tree** scenarios ranked by importance and difficulty
+3. **Analysis** the design against the leading scenarios
+4. **Findings** what holds and what may not
 5. **Risk themes** tied to the drivers
 
-#### [day4#atam-steps] ATAM has nine steps; the lab runs the utility tree, the analysis and the report
+#### [day4#atam-steps] ATAM has nine steps; the lab runs its core
 
-*The method in full, and the part the lab runs*
+*The method in full*
 
-| Step | What happens | In Lab 4.3 |
+| Step | What happens | In the lab |
 | --- | --- | --- |
-| 1–3 | present the method, the business drivers, the architecture | read the design file |
+| 1–3 | present the method, the drivers, the architecture | read the design file |
 | 4 | identify the architectural approaches | given |
 | 5–6 | build the utility tree; analyse the approaches against it | yes |
 | 7–8 | stakeholders add and rank scenarios; analyse again | not run |
 | 9 | present the results | the report |
 
-#### [day4#utility-tree] Three scenarios lead: Arabic quality, privacy and security
+#### [day4#utility-tree] Which scenarios should lead the review?
 
-*The inspections assistant's utility tree*
+*The inspections assistant*
 
-| Scenario | Attribute | Importance | Difficulty |
-| --- | --- | --- | --- |
-| Q1 · Arabic shop signs read correctly in 90% of the ministry's set | answer quality | H | H |
-| P1 · no photo with faces or plates processed outside the Kingdom | privacy | H | M |
-| S1 · a leaked key contained to one client within 30 minutes | security | H | M |
-| O1 · every filed report approved by its inspector | oversight | H | L |
-| L1 · a draft on the tablet within 5 s at p95 on 4G | latency | M | H |
+| Scenario | Importance | Difficulty |
+| --- | --- | --- |
+| Q1 · Arabic shop signs read correctly in 90% of the ministry's set | High | High |
+| P1 · no photo with faces or plates processed outside the Kingdom | High | Medium |
+| S1 · a leaked key contained to one client within 30 minutes | High | Medium |
+| O1 · every filed report approved by its inspector | High | Low |
+| L1 · a draft on the tablet within 5 s at p95 on 4G | Medium | High |
 
-Five of eight scenarios; cost, availability and operability follow.
+#### [day4#reading-the-tree] Analyse first what is both important and hard
 
-#### [day4#reading-the-tree] Analyse first what is both important and hard; a tree of all highs decides nothing
-
-*Reading importance and difficulty*
+*Importance against difficulty*
 
 | Importance | Hard | Medium | Easy |
 | --- | --- | --- | --- |
 | High | **Q1: first** | P1, S1: next | O1: confirm quickly |
 | Medium | L1: if time allows |  |  |
 
-Each cell gets a share of the review's time; the empty ones tell the sponsor what was not looked at.
+Tell the sponsor what was not looked at.
 
-#### [day4#five-tags] Five tags, each telling the team something different to do
+#### [day4#five-tags] Each finding asks the team for something different
 
-*What a finding is*
+*Five observations about one design*
 
-| Tag | Means | Inspections-assistant example |
+| Observation | Tag | Meaning |
 | --- | --- | --- |
-| Non-compliance | breaks a written standard | R02 · photos fall back to an external model |
-| Risk | may keep a scenario from being met | R03 · evaluation in English only |
-| Sensitivity point | one parameter a scenario depends on | R04 · the vision call takes 3,800 of 5,000 ms |
-| Trade-off point | one decision, two attributes in opposite directions | R05 · compressing photos: faster, cheaper, worse at small Arabic text |
-| Non-risk | a decision that meets a scenario | R06 · the inspector approves every report |
+| R02 · photos fall back to an external model | Non-compliance | breaks a written standard |
+| R03 · evaluation in English only | Risk | a scenario may not be met |
+| R04 · the vision call takes 3,800 of 5,000 ms | Sensitivity point | a scenario rests on one parameter |
+| R05 · compressed photos: faster, cheaper, worse at small text | Trade-off point | helps one attribute, hurts another |
+| R06 · the inspector approves every report | Non-risk | a decision that meets a scenario |
 
-#### [day4#writing-a-finding] A finding names its scenario, its evidence, its consequence and who acts
+#### [day4#writing-a-finding] A finding names its scenario, evidence, consequence and owner
 
 *One finding, written so a team can act*
 
-| Field | R04 |
+| Field | R04, a sensitivity point |
 | --- | --- |
-| Tag | sensitivity point |
-| Scenario | L1: a draft on the tablet within 5 s at p95 on 4G |
+| Scenario | L1: a draft within 5 s at p95 on 4G |
 | Evidence | the vision call takes 3,800 of the 5,000 ms |
 | Consequence | any slowdown of the vision call breaks L1 first |
 | Action, owner | measure the call over 4G before go-live; the inspections team |
 
-#### [day4#r01-r03] A checklist finds the broken rule; a reviewer finds the empty gate
+#### [day4#r01-r03] A checklist finds broken rules; a reviewer finds empty gates
 
 *Two findings about Arabic*
 
-- **R01 · non-compliance.** The vision model was not admitted: no Arabic evaluation evidence. Any checklist catches it.
-- **R03 · risk.** An evaluation gate exists and blocks. It runs on English, and the signs are Arabic. Only someone who read Q1 sees it.
+- **R01 · non-compliance.** The vision model was not admitted: no Arabic evidence.
+- **R03 · risk.** A gate exists and blocks. It runs on English; the signs are Arabic. Only someone who read Q1 sees it.
 
-#### [day4#findings-become-checks] A finding a check could have caught becomes a check, so no reviewer has to find it twice
+#### [day4#findings-become-checks] No reviewer should have to find the same thing twice
 
 *After the review*
 
 | Finding | Check for every design |
 | --- | --- |
 | R03 · evaluation in English only | the blocking stage includes an Arabic set |
-| R10 · one key for two clients | each client in the design has its own key |
+| R10 · one key for two clients | each client has its own key |
 | R08 · no owner for prompt templates | every prompt template names an owner |
 
-What stays for reviewers is judgement: whether the scenarios are the right ones.
+Judgement stays with reviewers.
 
-#### [day4#verdict] Not approved, with the four themes that would change the verdict
+#### [day4#verdict] "Not approved." What does the team need to read next?
 
-*Measured in Lab 4.3*
+*The board's report*
 
-**2 · 3 · 2 · 2 · 3** non-compliance, risks, sensitivity points, trade-off points, non-risks
+**12 findings** 2 non-compliance, 3 risks, 2 sensitivity points, 2 trade-off points, 3 non-risks
 
 - **Q1** Arabic quality unproven: R01, R03
 - **P1** photos can leave the Kingdom: R02
@@ -2099,76 +2148,79 @@ Review the inspections team's design: order its scenarios in a utility tree, tag
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#deviation] A deviation is a decision record with an expiry
+#### [day4#deviation] A deviation is a decision record with three more fields
 
-*Deviations*
+*An exception to a standard*
 
 - **Conditions.** Each with a number a reviewer can check.
-- **Residual risk.** In numbers, and who accepts it.
+- **Residual risk.** What is left once the conditions hold, in numbers, and who accepts it.
 - **Expiry.** A date, and the events that reopen it sooner.
 
-> **What goes wrong.** A deviation without an expiry becomes the new standard by default, with nobody having decided that.
+#### [day4#request-numbers] The request names no cost. What does each answer cost?
 
-#### [day4#request-numbers] The request has a cost either way, and the request names neither
-
-*Measured in Lab 4.4*
+*Inspection photos to a model abroad*
 
 - **SAR 96,000** a month of inspector time if refused: 800 hours
 - **5,445** Restricted photos a month abroad if approved as asked
-- **about 90** a month still abroad if only photos the detector passes are sent
+- **about 90** a month abroad if a detector on the tablet holds back the rest
 
-#### [day4#residual-range] Two misses in 121 photos means about 90 a month, and plausibly anywhere from 25 to 320
+#### [day4#residual-range] How sure is "about 90 photos a month"?
 
-*Residual risk with its uncertainty*
+*Two misses in 121 photos*
+
+A 95% range holds the values that the sample leaves plausible.
 
 | Sample | Miss rate | 95% range | Photos abroad a month |
 | --- | --- | --- | --- |
 | 2 of 121 Restricted photos | 1.7% | 0.5% to 5.8% | about 25 to 320 |
 | 17 of 1,000, if the rate holds | 1.7% | 1.1% to 2.7% | about 60 to 150 |
 
-The data owner accepts the range, not the point. The 1,000-photo condition exists to narrow it.
+The data owner has to accept the range, not the 90.
 
-#### [day4#three-options] Approve with conditions, until the evidence in the Kingdom arrives
+#### [day4#three-options] Which answer would you give the inspections team?
 
 *Three answers*
 
 | Answer | Gives | Costs |
 | --- | --- | --- |
-| Refuse | the rule kept whole | SAR 96,000 a month of inspector time, until February 2027 at least |
+| Refuse | the rule kept whole | SAR 96,000 a month |
 | Approve as asked | drafts for every photo | 5,445 Restricted photos a month abroad, for twelve months |
-| Approve with conditions, until 31 March 2027 | drafts for about 65% of photos | about 90 a month through detector misses, accepted by the data owner |
+| Approve with conditions, until 31 March 2027 | drafts for about 65% of photos | about 90 a month abroad |
 
-#### [day4#verifiable-conditions] A condition counts only if someone can check it, by a date, against a number
+The board approves with conditions, if the data owner accepts the range.
+
+#### [day4#verifiable-conditions] In March, how would anyone know that each condition was met?
 
 *Writing the conditions*
 
 | As first written | As approved |
 | --- | --- |
-| The detector runs on every photo | The gateway refuses a photo without a detector verdict; the weekly report counts refusals |
-| Misses are monitored | A miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
-| Data is handled carefully abroad | The provider's terms: no retention, no training on prompts, checked before the first call |
+| The detector runs on every photo | The gateway refuses a photo without a detector verdict |
+| Misses are monitored | Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
+| Data is handled carefully abroad | Provider's terms: no retention, no training on prompts, checked before use |
 
-#### [day4#sponsor-page] The decision first, the trade-off in numbers, and a date it ends
+#### [day4#sponsor-page] The decision first, the trade-off in numbers, and an end date
 
 *One page for a sponsor*
 
 - The recommendation in the first sentence.
-- What it gives and what it risks, in hours, riyals and photos.
-- What she is asked to accept, by name.
-- When and how it ends.
+- What it gives and risks, in hours, riyals and photos.
+- What she is asked to accept, by name, and when it ends.
 
-- **Left out on purpose.** Gateway, fallback, p95, fitness check. The lab's self-check fails the page if any of them appear, or if it runs past 250 words.
+- **Left out on purpose.** Gateway, fallback, p95, fitness check.
 
-#### [day4#deviation-policy] A deviation the gateway enforces ends on its date
+#### [day4#deviation-policy] Which of these four calls should the gateway let through?
 
-*The stretch of Lab 4.4*
+*The deviation, written as a policy*
 
-- 200: inspections key, photo the detector passed, December 2026
-- 403: inspections key, flagged photo
-- 403: another team's key, photo the detector passed
-- 403: inspections key, photo the detector passed, 1 April 2027: expired
+| Key | Photo | Date | Gateway |
+| --- | --- | --- | --- |
+| inspections | passed by the detector | December 2026 | 200 |
+| inspections | flagged | December 2026 | 403 |
+| another team | passed by the detector | December 2026 | 403 |
+| inspections | passed by the detector | 1 April 2027 | 403, expired |
 
-#### [day4#deviation-register] Keep every deviation in one register, and read the register as feedback on the standards
+#### [day4#deviation-register] Keep every deviation in one register
 
 *Deviations as a set*
 
@@ -2176,16 +2228,16 @@ The data owner accepts the range, not the point. The 1,000-photo condition exist
 | --- | --- | --- | --- | --- |
 | DR-2026-07 | P-01, photos | inspections | 2027-03-31 | conditions being met |
 
-- Reviewed monthly: anything past its date is closed or decided again.
-- Several deviations from one standard say the standard, or the platform, needs to change.
+- Reviewed monthly: past its date, close it or decide again.
+- Several deviations from one standard: the standard may need to change.
 
 #### [day4#capstone-choice] Choose one of three services; all run on the platform
 
 *Your capstone*
 
-- **Citizen reports.** 95,000 reports a month, routing and replies. Restricted: phones, locations, photos.
-- **Call summaries.** 40,000 calls a month. Restricted: voices, names, identity numbers read aloud.
-- **Staff policies.** 6,000 questions a month. Public policies, Restricted employee records.
+- **Citizen reports.** 95,000 reports a month, routing and replies.
+- **Call summaries.** 40,000 calls a month.
+- **Staff policies.** 6,000 questions a month.
 
 #### [day4#check-deviation] What is missing from this approval?
 
@@ -2216,17 +2268,17 @@ Measure the inspections team's request to send photos to an external vision mode
 
 *Day 4*
 
-- **Paths, not documents.** A template with its gates on is a standard teams actually follow.
-- **Checks and reviews.** Checks catch what the file shows, every commit; a review asks whether the design is right.
-- **Bounded exceptions.** A deviation has conditions, a residual someone accepts and a date it ends.
+- **Paths, not documents.** A template with gates is a standard teams follow.
+- **Checks and reviews.** Checks read the file at every commit; a review asks whether the design is right.
+- **Bounded exceptions.** Conditions, a residual risk someone accepts, and a date it ends.
 
 #### [day4#next] Next: build your service's architecture and defend it before the panel
 
 *Capstone day*
 
-- Start a public repository from `labs/capstone/README.md`; commit early, the history counts.
-- Bring a peer's design to review: the review is 15% of the rubric.
-- Prepare for the panel to change one classification level or the volume forecast.
+- Start a public repository from `labs/capstone/README.md`; commit early.
+- Bring a peer's design to review: 15% of the rubric.
+- Expect the panel to change one classification level or the forecast.
 
 ## Capstone: Capstone project presentations
 
@@ -2316,13 +2368,13 @@ Clone your repository into a new folder and run its pipeline. If the checks or t
 - **The best refusal.** Whose gateway or check refused the most with the least code?
 - **The cheapest option that won.** Where did the non-generative option hold its own?
 
-#### [capstone#what-next] The follow-up task, and the AE Expert badge
+#### [capstone#what-next] The follow-up task, and where to go next
 
 *After the course*
 
 - **Follow-up task.** Within a month, write three decision records for a system from your own work, each with good and bad consequences and a review trigger.
-- **Keep the repository.** It is the evidence the AE Expert badge looks at.
-- **Next in the track:** AE-401 Inference Performance and Cost Engineering, and AE-403 Reliability Engineering for AI Services.
+- **Keep the repository.** It shows how you decide, with dates.
+- **Next in the track:** AE-401 Inference Performance and Cost Engineering.
 
 #### [capstone#thanks] Thank you
 

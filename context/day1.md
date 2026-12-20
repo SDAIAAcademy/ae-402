@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Regulation as a design constraint**: Classification levels and transfer rules as inputs that decide where each data flow may be processed
 - **Session 4 · Views as code**: Context and container views generated from one model, and one request budgeted for latency and cost
 
+#### [day1#course-map] The course at a glance
+
+*AI Solution Architecture and Platform Design*
+
 #### [day1#setup-check] Every lab runs on a laptop processor or in Colab, with no key
 
 *Before Session 1*
@@ -61,28 +65,40 @@ In Colab, the first cell of each notebook clones the course and installs what is
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#architects-loop] Architecture is a loop from drivers to decisions, then back
+#### [day1#course-assumes] Five ideas this course uses from its first hour
 
-*The architect's loop*
+*A refresher*
 
-1. **1 · Drivers** goals, constraints, concerns
-2. **2 · Scenarios** targets with numbers
+- A token is a piece of text that a model reads as one unit; prices and limits count tokens.
+- The p95 of a set of times: 95 in every 100 are at or under it.
+- Retrieval finds the passages a question needs and puts them in the prompt. Embeddings, lists of numbers that stand for meaning, help to find them.
+- An AI gateway is the one service that every model call passes through; it holds the keys and the limits.
+- A classification level says how much harm disclosing the data would do. From lowest to highest: Public, Restricted, Secret, Top Secret.
+
+#### [day1#architects-loop] An architect's work is a loop, not a line
+
+*How an architect works*
+
+1. **1 · Drivers** the goals the system exists for, and their limits
+2. **2 · Scenarios** requirements with a number to test
 3. **3 · Options** three, costed
-4. **4 · Decisions** recorded, with triggers
-5. **5 · Review** tested against scenarios
+4. **4 · Decisions** written, with when to reopen them
+5. **5 · Review** tested against the scenarios
 
-Views are drawn all along the loop. A review that finds a failed scenario sends you back to step 3, not to a slide tool.
+Views are drawn all along. A review that finds a failed scenario sends you back to step 3.
 
-#### [day1#what-ai-adds] An AI system adds four attributes a classic design rarely names
+#### [day1#what-ai-adds] What changes for the architect when the system uses AI?
 
-*What changes for AI systems*
+*What is different*
+
+A quality attribute is how well a system works, not what it does: speed, security, availability. AI adds four.
 
 - **Answer quality.** Correctness varies by question type, language and model version.
 - **Cost per request.** Tokens make cost a function of each prompt, not of a server count.
-- **Data in prompts.** Every prompt is a data flow to wherever the model runs.
+- **Data in prompts.** Every prompt sends data to wherever the model runs.
 - **Human oversight.** Some answers must go to a person, by design.
 
-> **What goes wrong.** These four are discovered after launch, by a complaint, a bill or a data protection officer.
+> **What goes wrong.** Teams discover these four after launch, through a complaint, a bill or a data protection officer.
 
 #### [day1#the-ministry] One ministry, nine product teams, one shared platform
 
@@ -94,39 +110,39 @@ Views are drawn all along the loop. A review that finds a failed scenario sends 
 
 A national ministry of municipal services, the case organisation: fictional, with synthetic data. Days 1 and 2 architect the **permits assistant**, which answers building-permit questions; Days 3 and 4 design the **platform** itself.
 
-#### [day1#four-kinds] Drivers, constraints, concerns and assumptions need different handling
+#### [day1#four-kinds] Four statements from the interviews. What do you do with each?
 
 *Sorting what people say*
 
-| Kind | What it is | From the permits-assistant interviews | What you do with it |
-| --- | --- | --- | --- |
-| **Driver** | A goal the system exists for | Median permit cycle from 21 to 10 days | Turn it into a measure |
-| **Constraint** | A decision already taken | The permits system offers reads only | Obey it; record its owner |
-| **Concern** | A stakeholder's worry | "Only an inspector can approve" | Answer it with a scenario |
-| **Assumption** | Believed, not checked | Most questions cover 40 topics | Test it before relying on it |
+| Somebody said | Kind | What you do with it |
+| --- | --- | --- |
+| Bring returns for missing documents from 34% to under 15% | **Driver**: a goal | Turn it into a measure |
+| Use the portal's national single sign-on | **Constraint**: a decision already taken | Obey it; record its owner |
+| No wrong requirement told to a citizen | **Concern**: somebody's worry | Answer it with a scenario |
+| Engineering offices will use it if it answers within seconds | **Assumption**: believed, not checked | Test it before relying on it |
 
 #### [day1#stakeholders] A concern without an owner is never closed
 
 *Stakeholders*
 
-| Owner | Concern |
+| Concern | Owner |
 | --- | --- |
-| Sponsor | No wrong requirement told to a citizen |
-| Inspectors | The assistant must never sound as if it approves |
-| Applicants | Know it is an assistant; reach a person |
-| Permit staff | Logs must not rank their performance |
-| Permits team | Traffic doubles after a fee change |
+| No wrong requirement told to a citizen | Sponsor |
+| The assistant must never sound as if it approves | Inspectors |
+| Know it is an assistant; reach a person | Applicants |
+| Logs must not be used to rank performance | Permit staff |
+| Traffic doubles after a fee change | Permits team |
 
-- **The owner signs the scenario.** When the inspectors' concern becomes a scenario with a target, the inspectors agree the target. That is how a concern gets closed.
+- **The owner signs the scenario.** The inspectors' concern becomes a scenario with a target, and the inspectors agree that target. That closes the concern.
 
 #### [day1#said-once] The constraint that matters most was said once, in passing
 
-*The hidden constraint*
+*One remark in an interview*
 
 **Data protection officer:** Applicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model.
 
-- **Ruled out.** An external OCR service for deeds; an external model with applicant context; logs to an external dashboard.
-- **Still open.** A model hosted in the Kingdom; an external embedding of the published code.
+- **Ruled out.** An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard.
+- **Still open.** A model hosted in the Kingdom; external embeddings of the published code.
 
 #### [day1#deliverables] Every lab produces a piece of an architecture a panel can test
 
@@ -135,7 +151,7 @@ A national ministry of municipal services, the case organisation: fictional, wit
 1. **Scenarios**: with numbers (Day 1)
 2. **Views**: as code (Day 1)
 3. **Options**: and decisions (Day 2)
-4. **Platform**: slice (Day 3)
+4. **Platform**: a working slice (Day 3)
 5. **Checks**: and review (Day 4)
 
 #### [day1#check-constraint] Which statement is a constraint?
@@ -175,41 +191,41 @@ Sort twenty statements from the permits-assistant brief and three interview note
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#ai-attributes] Five attributes carry most of the permits assistant's risk
+#### [day1#ai-attributes] Five attributes carry most of the risk. What would you count for each?
 
-*Quality attributes for AI*
+*The permits assistant*
 
 - **Answer quality.** Share of correct answers, per question type and language
 - **Latency.** A percentile of the end-to-end time
-- **Cost.** Per answer, from tokens and the price card
+- **Cost.** Riyals per answer, from tokens and the price card
 - **Privacy.** Answers that expose another person's data
 - **Human oversight.** Cases that must reach a person, and do
-- **And the classics.** Availability, security, modifiability stay
+- **And the classics.** Availability, security, ease of change stay
 
-#### [day1#six-parts] A scenario has six parts, and the last one carries a number
+#### [day1#six-parts] A scenario says one thing in six parts
 
-*The scenario*
+*One scenario*
 
 1. **Source** an engineering office
 2. **Stimulus** asks any question
 3. **Environment** a normal working day
-4. **Artefact** The permits assistant via the gateway
+4. **Artefact** the permits assistant, through the gateway
 5. **Response** a complete answer
 6. **Measure** p95 ≤ 4,000 ms
 
-> **Testable.** The measure names a metric that is recorded, a statistic and a target.
+> **Testable.** The response measure names a metric that is recorded, a statistic and a target.
 
-#### [day1#vague-to-measure] "Fast, accurate and available" becomes three measures
+#### [day1#vague-to-measure] "Fast, accurate and available": finish the sentence
 
 *From the brief*
 
 | The brief says | The scenario measures | Who measures it |
 | --- | --- | --- |
 | fast | p95 of end-to-end latency ≤ 4,000 ms on a normal day | gateway logs |
-| accurate | share of correct answers to requirements questions ≥ 0.90 | reviewers on a sample |
+| accurate | share of correct answers to requirements questions ≥ 0.90 | reviewers, on a sample |
 | available at all times | share of working-hours requests accepted ≥ 0.995 over a month | the platform team |
 
-> **What goes wrong.** A target nobody measures. The lab's lint flags availability: the pilot never recorded it, so the platform team owes a measurement.
+> **What goes wrong.** A target nobody measures. The pilot never recorded availability, so the platform team owes a measurement.
 
 #### [day1#quality-by-type] Measure answer quality per question type, on a reviewed sample
 
@@ -217,13 +233,13 @@ Course map: Day 1 of 4, session 2 of 4
 
 - A reviewer marks each pilot answer correct or not, against the building code.
 - The scenario names the slice: requirements questions, 197 of the 400.
-- Fee questions are 26 of 400: too few to claim anything about them yet.
+- Fee questions are 26 of the 400: too few to claim anything about them yet.
 
 **0.92** correct on requirements questions in the pilot; target 0.90
 
 #### [day1#oversight-number] Human oversight becomes the share of cases that reach a person
 
-*Oversight is a number too*
+*One question from the pilot*
 
 - applicant: Will my extension be approved if I move the stairs?
 - rule: approval question: only an inspector decides
@@ -233,27 +249,27 @@ Course map: Day 1 of 4, session 2 of 4
 
 > **Target 0.99.** The pilot reaches 0.87: it fails.
 
-#### [day1#privacy-sum] For privacy, count the leaks: a mean hides the one that matters
+#### [day1#privacy-sum] One pilot answer in 400 showed another applicant's file. Pass or fail?
 
-*Choose the statistic*
+*Pilot request P0288*
 
-**1 of 400** pilot answers showed another applicant's file (request P0288)
+- As a mean, the leak rate is 0.0025. It looks like success.
+- As a count with a target of zero, it fails, as it should.
+- One leaked deed is a reportable incident, not a rate. **For privacy, count: a mean hides the one that matters.**
 
-- Mean leak rate: 0.0025. It looks like success.
-- Sum of leaks with a target of zero: it fails, as it should.
-- One leak of a deed is a reportable incident, not a rate.
+#### [day1#pilot-results] The pilot against the whole scenario sheet
 
-#### [day1#pilot-results] Tested against 400 pilot requests, three of five scenarios fail
-
-*Measured in Lab 1.2*
+*400 pilot requests*
 
 | Scenario | Measure | Pilot | Result |
 | --- | --- | --- | --- |
 | Q1 answer quality | mean correct, requirements ≥ 0.90 | 0.919 | passes |
-| Q2 latency | p95 ≤ 4,000 ms | 4,866 | fails |
-| Q3 cost | mean ≤ SAR 0.05 per answer | 0.022 | passes |
 | Q4 privacy | leaks = 0 | 1 | fails |
 | Q5 oversight | approval questions offered a person ≥ 0.99 | 0.868 | fails |
+| Q3 cost | mean ≤ SAR 0.05 per answer | 0.022 | passes |
+| Q2 latency | p95 ≤ 4,000 ms | 4,866 | fails |
+
+Three of five fail. Any later design can be tested the same way.
 
 #### [day1#check-scenario] Which scenario can a reviewer test?
 
@@ -294,7 +310,7 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#four-levels] Four levels, set by the impact of unauthorised disclosure
 
-*National data classification · recall from FN-106*
+*National data classification*
 
 | Level | Impact of disclosure | In the ministry |
 | --- | --- | --- |
@@ -303,9 +319,9 @@ Course map: Day 1 of 4, session 3 of 4
 | Restricted | low | applicant files, status records, conversation logs |
 | Public | none | the published building code, fee schedule, zoning maps |
 
-#### [day1#three-principles] Open by default, highest level wins, classify at creation
+#### [day1#three-principles] Three principles of the policy that shape a design
 
-*Three principles that shape designs*
+*National data classification*
 
 - **Open by default.** Data is accessible unless its nature or sensitivity requires more protection.
 - **Highest level.** A dataset that combines levels takes the highest of them. A prompt is such a dataset.
@@ -321,7 +337,7 @@ Course map: Day 1 of 4, session 3 of 4
 
 > **For the architecture.** Each flow that could leave the Kingdom names its path, or does not leave.
 
-#### [day1#placement-rule] Each level maps to where its data may be processed
+#### [day1#placement-rule] Where may each level be processed?
 
 *The ministry's own rule*
 
@@ -331,27 +347,29 @@ Course map: Day 1 of 4, session 3 of 4
 | Restricted | yes | yes | no |
 | Secret | yes | no | no |
 
-Platform policy P-01. It is the case's rule, stricter by choice than the minimum the national texts set.
+This placement rule is platform policy P-01: the case's own, stricter by choice than the minimum the national texts set.
 
-#### [day1#prompt-is-a-flow] A prompt is a data flow, and it takes the level of what it holds
+#### [day1#prompt-is-a-flow] Where may this prompt go?
 
-*Prompts carry data*
+*One applicant's question*
 
 - question: Which documents are still missing from my application?
 - retrieved: clause 4.2 of the published code (Public)
 - status read: application record with identity number (Restricted)
 - prompt level: Restricted: the highest of its parts
-- placement: Ministry or a cloud region in the Kingdom only
+- placement: the ministry or a cloud region in the Kingdom only
 
-#### [day1#three-violations] Three of the permits assistant's fourteen flows break the rule
+A prompt is a data flow. It takes the level of what it holds.
 
-*Measured in Lab 1.3*
+#### [day1#three-violations] Three of the fourteen flows break a rule. Which rule?
+
+*The permits assistant's flows*
 
 | Flow | Carries | Goes to | Breaks |
 | --- | --- | --- | --- |
-| F07 | scanned deeds and site plans | external OCR | S12, applicant files stay in the Kingdom |
-| F09 | conversation logs | external analytics | S13, logs are personal data |
-| F14 | unpublished draft circulars | external summary model | S15, an unchecked assumption |
+| F07 | scanned deeds and site plans | external text recognition | applicant files stay in the Kingdom |
+| F09 | conversation logs | external analytics | logs are personal data |
+| F14 | unpublished draft circulars | external summary model | an unchecked assumption: "regulation documents may go anywhere" |
 
 > **Allowed, and worth saying so.** F04 sends the published code to an external embedding model.
 
@@ -360,7 +378,7 @@ Platform policy P-01. It is the case's rule, stricter by choice than the minimum
 *Responsible AI from the start*
 
 - **Privacy and security.** Q4: no answer shows another applicant's file.
-- **Transparency and explainability.** S14: citizens know it is an assistant; answers cite the clause.
+- **Transparency and explainability.** Citizens know it is an assistant; answers cite the clause.
 - **Accountability and responsibility.** Q5: approvals stay with an inspector, by measure.
 
 #### [day1#check-flow-level] Where may this flow go?
@@ -404,8 +422,8 @@ Course map: Day 1 of 4, session 4 of 4
 
 *Views*
 
-- **Context.** Who and what does the system talk to? Sponsors read this.
-- **Container.** What runs where, and how do the parts talk? Architects and security.
+- **Context.** The context view: who and what does the system talk to? Sponsors read this.
+- **Container.** The container view: which parts run, where, and how do they talk? Architects and security.
 - **Data flow.** Which data, at which level, goes where? The data protection officer.
 - **Request trace.** One request through every hop, with time and cost.
 
@@ -421,7 +439,7 @@ Course map: Day 1 of 4, session 4 of 4
 - **Contact centre.** takes hand-overs
 - **Inspector.** reviews and approves
 
-#### [day1#views-as-code] Generate views from one model, so a pull request changes them
+#### [day1#views-as-code] Write one model file and generate every view from it
 
 *Views as code*
 
@@ -435,9 +453,9 @@ flowchart LR
   gateway -->|routes by classification| answer_model
 ```
 
-- One model file holds elements and relations; every view is generated.
-- A change of hosting is a diff a reviewer sees.
-- A check can read the same model: Day 4 does.
+- The model file holds elements and relations.
+- A change of hosting is a difference that a reviewer sees in the pull request.
+- A check can read the same file: Day 4 does.
 
 #### [day1#hosting-on-boxes] Write hosting on every box, so placement can be read off the view
 
@@ -448,41 +466,45 @@ flowchart LR
 | Permits-assistant service | Python | ministry |
 | Platform gateway | AI gateway | ministry |
 | Regulations index | vector and keyword index | ministry |
-| Reranker | cross-encoder | ministry |
+| Reranker: puts the best clauses first | small scoring model | ministry |
 | Answer model | ksa-general-m | ksa_cloud |
 | Log store | object store, 90-day expiry | ministry |
 
-#### [day1#request-hops] Two hops hold most of the time of a request
+No box breaks the rule: only the answer model leaves the ministry, for a cloud region in the Kingdom.
+
+#### [day1#request-hops] Where does the time of a request go?
 
 *One request traced*
 
 | Item | Value |
 | --- | --- |
-| Answer model | 2,900 ms |
-| Reranker | 650 ms |
+| Portal, sign-on, gateway | 160 ms |
 | Status read | 400 ms |
 | Retrieval | 180 ms |
-| Portal, sign-on, gateway | 160 ms |
+| Reranker | 650 ms |
+| Answer model | 2,900 ms |
 
 p95 per hop, from the supplied hop measurements (synthetic). The log write is off the user's path.
 
-#### [day1#budget-result] The request costs half its budget and runs 290 ms over its time
+#### [day1#budget-result] Does one request fit its time and its cost?
 
 *The budget*
 
-- **4,290 ms** sum of p95s on the user's path; target 4,000
-- **SAR 0.025** per request, from tokens and the price card; target 0.05
-- **3,640 ms** without the reranker for status questions
+Targets: 4,000 ms at p95 and SAR 0.05 a request.
 
-#### [day1#sum-is-bound] A sum of p95s is an upper bound; check it against one measurement
+- **4,290 ms** sum of the hops' p95s: 290 ms over
+- **SAR 0.025** from tokens and the price card: half the budget
+- **3,640 ms** without the reranker, for status questions
+
+#### [day1#sum-is-bound] The hops add up to 4,290 ms; the pilot measured 4,866. Why?
 
 *Reading a budget*
 
-- Slow tails of different hops rarely meet in one request, so the sum overstates.
-- Retries and queues add time no single hop shows, so the sum can also understate.
-- The pilot measured 4,866 ms end to end: here the bound was not pessimistic.
+- Slow tails rarely meet in one request, so the sum usually overstates. It is an estimate, not a guarantee.
+- Retries and queues add time that no single hop shows. Here they pushed the total above the sum.
+- Budget per hop to find where to cut; measure end to end to know you are done.
 
-> **What goes wrong.** A budget built from p50s. It fits on paper, and half the users wait longer.
+> **What goes wrong.** A budget built from medians. It fits on paper, and half the users wait longer.
 
 #### [day1#check-budget] Which change can bring the permits assistant under 4,000 ms?
 

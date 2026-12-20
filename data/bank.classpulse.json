@@ -63,9 +63,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
-      "slide": 12
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
+      "slide": 14
     },
     {
       "id": "check-scenario-q1",
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
-      "slide": 22
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
+      "slide": 24
     },
     {
       "id": "check-flow-level-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
-      "slide": 32
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
+      "slide": 34
     },
     {
       "id": "check-budget-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
-      "slide": 42
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
+      "slide": 44
     },
     {
       "id": "review-day1-q1",
@@ -208,8 +208,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 3
     },
     {
@@ -220,7 +220,7 @@
         "A classifier trained on the labelled reports",
         "Retrieval over past reports, then a generated answer",
         "An agent that reads the report and calls department tools",
-        "A frontier model with a routing prompt"
+        "The strongest generative model, with a routing prompt"
       ],
       "key": {
         "indices": [
@@ -244,8 +244,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 13
     },
     {
@@ -280,8 +280,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 22
     },
     {
@@ -316,8 +316,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 32
     },
     {
@@ -352,14 +352,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 41
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Lab 2.2 found that volume moves the three-year cost by half and token price by 3%. What should its trigger watch first?",
+      "prompt": "Decision record 1 hosts the permits assistant's model in a cloud region of the Kingdom. Volume moves the three-year cost by half, token price by 3%. What should its trigger watch first?",
       "options": [
         "The provider's token price",
         "Monthly requests, against a threshold below the crossover",
@@ -388,14 +388,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 3
     },
     {
       "id": "check-phase-q1",
       "type": "single",
-      "prompt": "Only the inspections team uses vision, and its candidate model has no Arabic evaluation. The team asks the platform to offer vision to everyone. What does the platform do first?",
+      "prompt": "Only the inspections team uses vision, and its candidate model has no Arabic evaluation. The team asks the platform to offer vision to everyone.",
       "options": [
         "Build a shared vision service for all nine teams",
         "Refuse, since vision is not in phase 1",
@@ -414,7 +414,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "One team's need is served by a golden path the team owns; the catalogue waits for the evidence.",
+      "explanation": "One team's need is served by a paved road; the catalogue waits for the evidence.",
       "misconceptions": [
         "Builds from one team's request: shared services carry shared cost and an owner for nine teams",
         "Treats team-owned as unsupported: the team still needs the gateway and a template",
@@ -424,8 +424,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 14
     },
     {
@@ -450,7 +450,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The level is the highest the gateway can see; the identity number makes it Restricted, which may not go to an external model.",
+      "explanation": "The identity number makes it Restricted, which may not go to an external model.",
       "misconceptions": [
         "Trusts the label over the content: labels are what the caller remembered to send",
         "Fixes the data after the fact: masking in the log does not stop the text reaching the model",
@@ -460,14 +460,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 26
     },
     {
       "id": "check-tenancy-q1",
       "type": "single",
-      "prompt": "The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down. Which control fixes it?",
+      "prompt": "The contact team's nightly batch moves to working hours and asks the ministry-hosted model for more than twice its capacity. Budgets are untouched; the other teams' answers slow down.",
       "options": [
         "A lower budget on the contact team's key",
         "Revoke the contact team's key",
@@ -496,14 +496,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 38
     },
     {
       "id": "check-resilience-q1",
       "type": "single",
-      "prompt": "A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%. The year's log shows 280 minutes without the model. What explains the gap?",
+      "prompt": "A model runs in three zones of one cloud region, each zone up 99.9% of the year. The formulas promise far better than 99.99%; the log shows 280 minutes without the model. Why?",
       "options": [
         "The parallel formula was applied with the wrong zone figures",
         "The region failed as one domain, taking all three zones down together",
@@ -522,7 +522,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Parallel copies help only against failures they do not share. A region outage is shared by every zone in it.",
+      "explanation": "Parallel copies help only against failures they do not share.",
       "misconceptions": [
         "Blames the arithmetic: the formula is right for copies that fail independently",
         "",
@@ -532,14 +532,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 50
     },
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "The platform moves from one shared key to per-team keys. The planning team's key leaks and calls the external model 400 times a minute. What keeps the other eight teams served?",
+      "prompt": "Each team now has its own key. The planning team's leaks and calls the external model 400 times a minute. What keeps the other eight teams served?",
       "options": [
         "Revoking that team's key when its rate spikes, under per-team budgets",
         "A cap on each team's share of the ministry-hosted model",
@@ -558,7 +558,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A per-team key can be revoked without touching anyone else, and a per-team budget bounds the spend until it is.",
+      "explanation": "A per-team key can be revoked alone; its budget bounds the spend until then.",
       "misconceptions": [
         "",
         "Contains capacity incidents; the leak spends money on a paid model and takes no shared capacity",
@@ -568,14 +568,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 3
     },
     {
       "id": "check-golden-q1",
       "type": "single",
-      "prompt": "In March the platform adds an Arabic evaluation gate to the template. Services generated after March have it; the reports team's service, generated in January, does not. What went wrong?",
+      "prompt": "In March the platform adds an Arabic evaluation gate to the template. The reports team's service, generated in January, does not have it.",
       "options": [
         "The reports team should have read the release notes",
         "The template should have had more questions",
@@ -604,14 +604,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 14
     },
     {
       "id": "check-fitness-q1",
       "type": "single",
-      "prompt": "The planning team's zoning assistant sends questions about published zoning plans, classified Public, to the external model. A colleague proposes failing every design with an external model, to be safe.",
+      "prompt": "The planning team's zoning assistant sends questions about published plans, classified Public, to the external model. A colleague proposes failing every design with an external model.",
       "options": [
         "Yes: external models are a risk whatever the data",
         "Pass it with a warning that cannot be silenced",
@@ -640,8 +640,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 26
     },
     {
@@ -676,8 +676,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 38
     },
     {
@@ -712,8 +712,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000,
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000,
       "slide": 50
     },
     {
@@ -748,8 +748,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-hidden-constraint",
@@ -783,8 +783,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-scenario-driver",
@@ -818,8 +818,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-measure-oversight",
@@ -853,8 +853,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-privacy-stat",
@@ -888,8 +888,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-p95-reading",
@@ -923,8 +923,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-flow-level",
@@ -958,8 +958,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-combined-level",
@@ -993,8 +993,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-budget-bound",
@@ -1018,9 +1018,9 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The sum of p95s bounds the hops; retries and queueing between hops add time the per-hop numbers miss.",
+      "explanation": "The sum of p95s is an estimate built from the hops; retries and queueing between hops add time the per-hop numbers miss.",
       "misconceptions": [
-        "Trusts the bound over the measurement",
+        "Trusts the estimate over the measurement",
         "",
         "Adds a hop users never wait for",
         "A sum of medians understates the tail even more"
@@ -1028,8 +1028,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-views-hosting",
@@ -1063,8 +1063,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d1-hop-budget",
@@ -1098,8 +1098,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-pattern-letters",
@@ -1133,8 +1133,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-pattern-reports",
@@ -1168,8 +1168,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-unanswered-cost",
@@ -1203,8 +1203,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-sensitivity",
@@ -1238,8 +1238,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-tco-lines",
@@ -1273,8 +1273,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-crossover-gap",
@@ -1308,8 +1308,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-flip-weight",
@@ -1343,8 +1343,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-requirement",
@@ -1378,8 +1378,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-facade-hold",
@@ -1413,8 +1413,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-exit-terms",
@@ -1448,8 +1448,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-adr-trigger",
@@ -1483,8 +1483,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d2-record-revision",
@@ -1518,8 +1518,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-phase",
@@ -1553,8 +1553,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-demand-phase",
@@ -1588,8 +1588,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-admit",
@@ -1623,8 +1623,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-label",
@@ -1658,8 +1658,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-audit",
@@ -1693,8 +1693,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-gateway-label",
@@ -1728,8 +1728,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-admission-evidence",
@@ -1764,8 +1764,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-tenancy",
@@ -1799,8 +1799,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-tenancy-case",
@@ -1834,8 +1834,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-series-path",
@@ -1869,8 +1869,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-rpo-plan",
@@ -1904,8 +1904,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-rpo-meaning",
@@ -1939,8 +1939,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-parallel-assumption",
@@ -1974,8 +1974,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d3-region-case",
@@ -2010,8 +2010,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-golden-default",
@@ -2045,8 +2045,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-template-validator",
@@ -2080,8 +2080,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-golden-quick",
@@ -2115,8 +2115,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-fallback",
@@ -2150,8 +2150,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-eval-order",
@@ -2185,8 +2185,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-drift-codify",
@@ -2220,8 +2220,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-fitness-fallback",
@@ -2255,8 +2255,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-sensitivity",
@@ -2290,8 +2290,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-utility-tree",
@@ -2325,8 +2325,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-tradeoff-point",
@@ -2360,8 +2360,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-deviation",
@@ -2395,8 +2395,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     },
     {
       "id": "d4-deviation-case",
@@ -2430,8 +2430,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797342186000,
-      "updatedAt": 1797342186000
+      "createdAt": 1797730215000,
+      "updatedAt": 1797730215000
     }
   ]
 }
