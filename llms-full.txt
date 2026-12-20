@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.4.1"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -2312,7 +2312,7 @@ AI Engineering Track · 4 teaching days + capstone day · 10 min talk and demo �
 | Fitness checks | 15% |
 | Review | 15% |
 
-> **Pass:** 70% overall, and at least 60% on this rubric and on the supervised checks. The repository is 60% of the result, the defence 20%, the supervised checks 20%.
+> **Pass:** 70% overall, and at least 60% on this rubric. The repository is 75% of the result, the defence 25%.
 
 #### [capstone#format] Ten minutes of architecture, then eight minutes of questions
 

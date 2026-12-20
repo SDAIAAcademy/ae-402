@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T06:55:39Z",
-    "version": "2027.4.1",
-    "commit": "1c31f38"
+    "at": "2026-12-20T13:34:35Z",
+    "version": "2027.5.0",
+    "commit": "1be4082"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1806,7 +1806,7 @@
       "n": 3,
       "session": 0,
       "title": "Five criteria, 100 points",
-      "text": "How the repository is scored Five criteria, 100 points Scenarios and views 20% Options and decisions 25% Platform slice 25% Fitness checks 15% Review 15% Pass: 70% overall, and at least 60% on this rubric and on the supervised checks. The repository is 60% of the result, the defence 20%, the supervised checks 20%.",
+      "text": "How the repository is scored Five criteria, 100 points Scenarios and views 20% Options and decisions 25% Platform slice 25% Fitness checks 15% Review 15% Pass: 70% overall, and at least 60% on this rubric. The repository is 75% of the result, the defence 25%.",
       "href": "../slides/capstone.html#rubric"
     },
     {
