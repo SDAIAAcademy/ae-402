@@ -76,19 +76,16 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 ## Pre-work, assessment and follow-up
 
-- **Guided pre-work (about two hours):** open `labs/D1_1_drivers.ipynb` in Google Colab, or run `uv sync` in
+- **Guided pre-work (less than an hour):** open `labs/D1_1_drivers.ipynb` in Google Colab, or run `uv sync` in
   `labs/`, and run its first two cells (no key is needed); read the case brief in `labs/data/case/brief.md` and
   the three interview notes in `labs/data/case/interviews/`; look up the four national data classification levels.
   Bring one decision from your own work that nobody wrote down.
-- **Supervised entry and exit checks, without AI (20%):** write a scenario, find the missing consequence in a
-  decision record, place a classified data flow.
-- **Capstone rubric (60%) and panel defence (20%).** Passing needs 70% overall and at least 60% on both the
-  capstone rubric and the supervised checks. The panel reads the commit history, the dated decision records and
-  the gateway logs, and during the defence changes a classification level or the volume forecast: you name the
-  decisions it reopens.
-- **AI use:** off for the supervised checks and the first scenario draft; a tutor in the labs that questions
-  assumptions and points to missing views but does not write decisions; allowed in the capstone, which is
-  defended before the panel.
+- **Capstone rubric (75%) and panel defence (25%).** Passing needs 70% overall and at least 60% on the capstone
+  rubric. The panel reads the commit history, the dated decision records and the gateway logs, and during the
+  defence changes a classification level or the volume forecast: you name the decisions it reopens.
+- **AI use:** off for the first sort of statements in Lab 1.1 and the first scenario draft in Lab 1.2; a tutor in
+  the other labs that questions assumptions and points to missing views but does not write decisions; allowed in
+  the capstone, which is defended before the panel.
 - **Follow-up task:** within a month of the capstone, write three decision records for a system from your own
   work, each with good and bad consequences and a review trigger.
 

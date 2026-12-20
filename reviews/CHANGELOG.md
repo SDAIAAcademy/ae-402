@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course promises only what it has. No slide id, checkpoint key, outcome, lab result or data file changed.
+
+- The supervised entry and exit checks are no longer promised, because the course has no paper for them. Their 20% goes to the other two parts in proportion: the capstone rubric is now 75% of the result and the panel defence 25%. The points inside the rubric stay.
+- Passing is 70% overall and at least 60% on the capstone rubric.
+- AI stays off for the first sort of Lab 1.1 and the first scenario draft of Lab 1.2. The text of Lab 1.1 and the notes of its slide no longer mention the check.
+- The pre-work stays. Its time is now given as less than an hour, which fits what it asks for; it said about two hours.
+
 ## 2027.4.1 (2026-12-20)
 
 Corrections after a check of every figure and claim against the labs and the official documents. No answer key, outcome, lab result or data file changed.

@@ -15,7 +15,7 @@
 # **Reference state.** `data/case/brief.md`, three notes in `data/case/interviews/` and twenty statements in
 # `data/case/statements.csv`, each tagged `[Sxx]` in the text where it was said. Nothing from another lab.
 #
-# **AI policy.** Do this first sort without an assistant: it is the judgement the supervised check tests.
+# **AI policy.** Do this first sort without an assistant: the judgement is yours to practise.
 #
 # **Tasks**
 # - [ ] 1 · Read the brief and the three notes (5')
