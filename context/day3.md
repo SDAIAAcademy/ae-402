@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -218,7 +218,7 @@ licence: government production use
 evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20}
 data_terms: {retention_days: 0, trains_on_prompts: false}
 owner: platform team
-review: 2027-03-31
+review: 2027-05-17
 ```
 
 Teams call the alias; the version behind it can change.

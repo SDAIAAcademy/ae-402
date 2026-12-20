@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -141,7 +141,7 @@ A national ministry of municipal services, the case organisation: fictional, wit
 
 **Data protection officer:** Applicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model.
 
-- **Ruled out.** An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard.
+- **Ruled out.** An external service that reads scanned deeds; an external model with applicant context.
 - **Still open.** A model hosted in the Kingdom; external embeddings of the published code.
 
 #### [day1#deliverables] Every lab produces a piece of an architecture a panel can test
@@ -493,7 +493,7 @@ p95 per hop, from the supplied hop measurements (synthetic). The log write is of
 Targets: 4,000 ms at p95 and SAR 0.05 a request.
 
 - **4,290 ms** sum of the hops' p95s: 290 ms over
-- **SAR 0.025** from tokens and the price card: half the budget
+- **SAR 0.025** at the pilot's token prices: half the budget
 - **3,640 ms** without the reranker, for status questions
 
 #### [day1#sum-is-bound] The hops add up to 4,290 ms; the pilot measured 4,866. Why?

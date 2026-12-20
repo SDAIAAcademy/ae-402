@@ -6,7 +6,7 @@
     "code": "AE-402",
     "title": "AI Solution Architecture and Platform Design",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.4.1"
   },
   "questions": [
     {
@@ -112,11 +112,11 @@
       "correct": [
         3
       ],
-      "explanation": "The reranker's 650 ms and the context size are the levers in the architect's hands, and the sum drops to 3,640 ms; answer quality must then be re-tested.",
+      "explanation": "The architect controls the reranker and the context size. The sum drops to 3,640 ms; then re-test answer quality.",
       "misconceptions": [
-        "Optimises a hop that is off the user's path: the log write is asynchronous and adds nothing users wait for",
-        "Optimises the p50 instead of the tail: a faster median retrieval moves the p95 sum by tens of milliseconds",
-        "Adds a hop for safety without measuring its cost: a second check adds time, it does not remove it",
+        "Optimises a hop off the user's path: nobody waits for the asynchronous log write",
+        "Optimises the p50, not the tail: it moves the p95 sum by tens of milliseconds",
+        "Adds a hop without measuring its cost: a second check adds time",
         ""
       ],
       "lo": [
@@ -134,7 +134,7 @@
       "type": "single",
       "prompt": "Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?",
       "options": [
-        "The request costs SAR 0.025, half of its cost target",
+        "At the pilot's prices a request costs SAR 0.025, half of its target",
         "The reranker takes 650 ms of the p95",
         "Prompts with applicant context are Restricted and stay in the Kingdom",
         "One pilot answer showed another applicant's file"
@@ -196,7 +196,7 @@
       "options": [
         "Negotiating the token price",
         "Cutting the build cost of O1",
-        "Choosing O3 because it is cheapest to run",
+        "Choosing O3 because it costs least to build, run and staff",
         "The volume forecast, how many questions each option answers, and the team each needs"
       ],
       "correct": [
@@ -206,7 +206,7 @@
       "misconceptions": [
         "Debates the input with the least effect: the token price barely moves the ranking at this volume",
         "Ignores that build is a small share of three years and similar across options",
-        "Treats O3 as cheapest because it is cheapest to run: its unanswered calls dominate",
+        "Treats O3 as cheapest because its build, run and staff cost least: its unanswered calls dominate",
         ""
       ],
       "lo": [
@@ -582,7 +582,7 @@
       "type": "single",
       "prompt": "The sponsor says: run costs for the first year are capped at SAR 1.2 million, the approved budget line. How do you record it?",
       "options": [
-        "As a driver, with a scenario that measures spend",
+        "As a driver, the goal the assistant is built to reach",
         "As a constraint, with the sponsor as its owner",
         "As a concern of the finance and cost lead",
         "As an assumption to test with the pilot"
@@ -642,7 +642,7 @@
       "type": "single",
       "prompt": "Notes from interviews for a building-permits assistant:\nSponsor: first-year run cost may not exceed SAR 1.2 million;\nData office: applicant files are Restricted and stay in the Kingdom;\nContact-centre lead: about 40% of 6,000 weekly calls ask which documents a permit needs;\nEngineering lead: the team would like to keep the web framework it knows.\nWhich statement should become a scenario with a measure that the design is tested against, rather than a constraint or a concern?",
       "options": [
-        "The sponsor's: the cap becomes a scenario that measures each month's spend against it",
+        "The sponsor's: the cap becomes a target that a better design may exceed",
         "The data office's: hosting in the Kingdom becomes a scenario traded against latency",
         "The engineering lead's: the familiar framework becomes a scenario the design must maximise",
         "The contact-centre lead's: a goal the design must reach, measured as questions answered"
@@ -970,7 +970,7 @@
     {
       "id": "d2-unanswered-cost",
       "type": "single",
-      "prompt": "Option O3 has the lowest build and run cost but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
+      "prompt": "Option O3 costs the least to build, run and staff but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
       "options": [
         "Its build cost is paid every year",
         "Unanswered questions become calls the ministry also pays for",
@@ -1240,7 +1240,7 @@
     {
       "id": "d2-record-revision",
       "type": "single",
-      "prompt": "A decision record says: host the assistant's model with a provider in the Kingdom, because it is cheapest over 3 years. Its consequences list three benefits and no drawbacks. Its review trigger reads: revisit if the situation changes. The options paper showed that the ranking flips if the exit-cost weight rises from 0.10 to 0.13, or if volume reaches 810,000 requests a month. What should the reviewer ask for?",
+      "prompt": "A decision record says: host the assistant's model with a provider in the Kingdom, because it is cheapest over 3 years. Its consequences list three benefits and no drawbacks. Its review trigger reads: revisit if the situation changes. The options paper showed that the ranking flips if the exit-cost weight rises from 0.10 to 0.13, or if volume reaches 810,000 requests a month at double today's token price. What should the reviewer ask for?",
       "options": [
         "Name the fragile ranking as a drawback, and a trigger of 600,000 requests a month in the logs",
         "Add a fourth option, so that the record shows that more alternatives were weighed",

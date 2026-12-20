@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:30:15Z",
-    "version": "2027.4.0",
-    "commit": "cceabb1"
+    "at": "2026-12-20T06:55:39Z",
+    "version": "2027.4.1",
+    "commit": "1c31f38"
   },
   "lang": "en",
   "dir": "ltr",
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 1,
       "title": "The constraint that matters most was said once, in passing",
-      "text": "One remark in an interview The constraint that matters most was said once, in passing Data protection officerApplicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model. Ruled out An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard. Still open A model hosted in the Kingdom; external embeddings of the published code.",
+      "text": "One remark in an interview The constraint that matters most was said once, in passing Data protection officerApplicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model. Ruled out An external service that reads scanned deeds; an external model with applicant context. Still open A model hosted in the Kingdom; external embeddings of the published code.",
       "href": "../slides/day1.html#said-once"
     },
     {
@@ -384,7 +384,7 @@
       "n": 42,
       "session": 4,
       "title": "Does one request fit its time and its cost?",
-      "text": "The budget Does one request fit its time and its cost? Targets: 4,000 ms at p95 and SAR 0.05 a request. 4,290 ms sum of the hops' p95s: 290 ms over SAR 0.025 from tokens and the price card: half the budget 3,640 ms without the reranker, for status questions",
+      "text": "The budget Does one request fit its time and its cost? Targets: 4,000 ms at p95 and SAR 0.05 a request. 4,290 ms sum of the hops' p95s: 290 ms over SAR 0.025 at the pilot's token prices: half the budget 3,640 ms without the reranker, for status questions",
       "href": "../slides/day1.html#budget-result"
     },
     {
@@ -456,7 +456,7 @@
       "n": 3,
       "session": 0,
       "title": "Which finding of Day 1 changes the options you may draw today?",
-      "text": "Review of Day 1 Which finding of Day 1 changes the options you may draw today? Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model? The request costs SAR 0.025, half of its cost target The reranker takes 650 ms of the p95 Prompts with applicant context are Restricted and stay in the Kingdom One pilot answer showed another applicant's file",
+      "text": "Review of Day 1 Which finding of Day 1 changes the options you may draw today? Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model? At the pilot's prices a request costs SAR 0.025, half of its target The reranker takes 650 ms of the p95 Prompts with applicant context are Restricted and stay in the Kingdom One pilot answer showed another applicant's file",
       "href": "../slides/day2.html#review-day1"
     },
     {
@@ -627,7 +627,7 @@
       "n": 22,
       "session": 2,
       "title": "What should the options paper argue about?",
-      "text": "Checkpoint What should the options paper argue about? In Lab 2.2, doubling the token price moves O1's three-year total by 3%, staffing at 1.5 times by 19% and the high forecast by 54%; O3 loses on unanswered calls. Where should the sponsor's meeting spend its time? Negotiating the token price Cutting the build cost of O1 Choosing O3 because it is cheapest to run The volume forecast, how many questions each option answers, and the team each needs",
+      "text": "Checkpoint What should the options paper argue about? In Lab 2.2, doubling the token price moves O1's three-year total by 3%, staffing at 1.5 times by 19% and the high forecast by 54%; O3 loses on unanswered calls. Where should the sponsor's meeting spend its time? Negotiating the token price Cutting the build cost of O1 Choosing O3 because it costs least to build, run and staff The volume forecast, how many questions each option answers, and the team each needs",
       "href": "../slides/day2.html#check-tco"
     },
     {
@@ -996,7 +996,7 @@
       "n": 19,
       "session": 2,
       "title": "The name teams call, and the version behind it",
-      "text": "One catalogue entry The name teams call, and the version behind it alias: ksa-general-m version: 2026-09 hosting: ksa_cloud max_level: Restricted licence: government production use evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20} data_terms: {retention_days: 0, trains_on_prompts: false} owner: platform team review: 2027-03-31 Teams call the alias; the version behind it can change. A new version needs a new admission before it takes traffic.",
+      "text": "One catalogue entry The name teams call, and the version behind it alias: ksa-general-m version: 2026-09 hosting: ksa_cloud max_level: Restricted licence: government production use evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20} data_terms: {retention_days: 0, trains_on_prompts: false} owner: platform team review: 2027-05-17 Teams call the alias; the version behind it can change. A new version needs a new admission before it takes traffic.",
       "href": "../slides/day3.html#catalogue-entry"
     },
     {
@@ -1626,7 +1626,7 @@
       "n": 36,
       "session": 3,
       "title": "No reviewer should have to find the same thing twice",
-      "text": "After the review No reviewer should have to find the same thing twice Finding Check for every design R03 · evaluation in English only the blocking stage includes an Arabic set R10 · one key for two clients each client has its own key R08 · no owner for prompt templates every prompt template names an owner Judgement stays with reviewers.",
+      "text": "After the review No reviewer should have to find the same thing twice Finding Check for every design R01 · model not admitted every model is in the catalogue R03 · evaluation in English only the blocking stage includes an Arabic set R10 · one key for two clients each client has its own key Judgement stays with reviewers.",
       "href": "../slides/day4.html#findings-become-checks"
     },
     {
@@ -1707,7 +1707,7 @@
       "n": 45,
       "session": 4,
       "title": "In March, how would anyone know that each condition was met?",
-      "text": "Writing the conditions In March, how would anyone know that each condition was met? As first written As approved The detector runs on every photo The gateway refuses a photo without a detector verdict Misses are monitored Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation Data is handled carefully abroad Provider's terms: no retention, no training on prompts, checked before use",
+      "text": "Writing the conditions In March, how would anyone know that each condition was met? As first written As approved The detector runs on every photo The gateway refuses a photo without a detector verdict Misses are monitored Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation Data is handled carefully abroad Provider's terms, checked before use: photos kept 30 days at most, no training",
       "href": "../slides/day4.html#verifiable-conditions"
     },
     {

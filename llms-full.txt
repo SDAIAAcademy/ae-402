@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -157,7 +157,7 @@ A national ministry of municipal services, the case organisation: fictional, wit
 
 **Data protection officer:** Applicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model.
 
-- **Ruled out.** An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard.
+- **Ruled out.** An external service that reads scanned deeds; an external model with applicant context.
 - **Still open.** A model hosted in the Kingdom; external embeddings of the published code.
 
 #### [day1#deliverables] Every lab produces a piece of an architecture a panel can test
@@ -509,7 +509,7 @@ p95 per hop, from the supplied hop measurements (synthetic). The log write is of
 Targets: 4,000 ms at p95 and SAR 0.05 a request.
 
 - **4,290 ms** sum of the hops' p95s: 290 ms over
-- **SAR 0.025** from tokens and the price card: half the budget
+- **SAR 0.025** at the pilot's token prices: half the budget
 - **3,640 ms** without the reranker, for status questions
 
 #### [day1#sum-is-bound] The hops add up to 4,290 ms; the pilot measured 4,866. Why?
@@ -590,7 +590,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **Question:** Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?
 
-- A. The request costs SAR 0.025, half of its cost target
+- A. At the pilot's prices a request costs SAR 0.025, half of its target
 - B. The reranker takes 650 ms of the p95
 - C. Prompts with applicant context are Restricted and stay in the Kingdom
 - D. One pilot answer showed another applicant's file
@@ -809,7 +809,7 @@ O1's three-year total against its base of SAR 6.79 million.
 
 - A. Negotiating the token price
 - B. Cutting the build cost of O1
-- C. Choosing O3 because it is cheapest to run
+- C. Choosing O3 because it costs least to build, run and staff
 - D. The volume forecast, how many questions each option answers, and the team each needs
 
 #### [day2#lab-2-2] Three options over three years
@@ -1284,7 +1284,7 @@ licence: government production use
 evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20}
 data_terms: {retention_days: 0, trains_on_prompts: false}
 owner: platform team
-review: 2027-03-31
+review: 2027-05-17
 ```
 
 Teams call the alias; the version behind it can change.
@@ -2094,9 +2094,9 @@ Tell the sponsor what was not looked at.
 
 | Finding | Check for every design |
 | --- | --- |
+| R01 · model not admitted | every model is in the catalogue |
 | R03 · evaluation in English only | the blocking stage includes an Arabic set |
 | R10 · one key for two clients | each client has its own key |
-| R08 · no owner for prompt templates | every prompt template names an owner |
 
 Judgement stays with reviewers.
 
@@ -2197,7 +2197,7 @@ The board approves with conditions, if the data owner accepts the range.
 | --- | --- |
 | The detector runs on every photo | The gateway refuses a photo without a detector verdict |
 | Misses are monitored | Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
-| Data is handled carefully abroad | Provider's terms: no retention, no training on prompts, checked before use |
+| Data is handled carefully abroad | Provider's terms, checked before use: photos kept 30 days at most, no training |
 
 #### [day4#sponsor-page] The decision first, the trade-off in numbers, and an end date
 

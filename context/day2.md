@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -38,7 +38,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **Question:** Day 1 produced a scenario sheet, fourteen classified flows and a request budget. Which finding most limits today's options for the permits assistant's answer model?
 
-- A. The request costs SAR 0.025, half of its cost target
+- A. At the pilot's prices a request costs SAR 0.025, half of its target
 - B. The reranker takes 650 ms of the p95
 - C. Prompts with applicant context are Restricted and stay in the Kingdom
 - D. One pilot answer showed another applicant's file
@@ -257,7 +257,7 @@ O1's three-year total against its base of SAR 6.79 million.
 
 - A. Negotiating the token price
 - B. Cutting the build cost of O1
-- C. Choosing O3 because it is cheapest to run
+- C. Choosing O3 because it costs least to build, run and staff
 - D. The volume forecast, how many questions each option answers, and the team each needs
 
 #### [day2#lab-2-2] Three options over three years

@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -413,9 +413,9 @@ Tell the sponsor what was not looked at.
 
 | Finding | Check for every design |
 | --- | --- |
+| R01 · model not admitted | every model is in the catalogue |
 | R03 · evaluation in English only | the blocking stage includes an Arabic set |
 | R10 · one key for two clients | each client has its own key |
-| R08 · no owner for prompt templates | every prompt template names an owner |
 
 Judgement stays with reviewers.
 
@@ -516,7 +516,7 @@ The board approves with conditions, if the data owner accepts the range.
 | --- | --- |
 | The detector runs on every photo | The gateway refuses a photo without a detector verdict |
 | Misses are monitored | Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation |
-| Data is handled carefully abroad | Provider's terms: no retention, no training on prompts, checked before use |
+| Data is handled carefully abroad | Provider's terms, checked before use: photos kept 30 days at most, no training |
 
 #### [day4#sponsor-page] The decision first, the trade-off in numbers, and an end date
 
