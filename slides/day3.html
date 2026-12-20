@@ -198,7 +198,7 @@ licence: government production use
 evaluation: {arabic: 0.86, english: 0.88, date: 2026-09-20}
 data_terms: {retention_days: 0, trains_on_prompts: false}
 owner: platform team
-review: 2027-03-31</code></pre>
+review: 2027-05-17</code></pre>
   <p class="small mt-s">Teams call the <dfn data-term="alias|aliases">alias</dfn>; the version behind it can change.</p>
   <p class="small frag">A new version needs a new admission before it takes traffic.</p>
   <aside class="notes"><p>Walk the entry. Ask: the provider brings out a better version under the same name; may the platform switch to it tonight? Press 1: not before the new version is evaluated on the same sets and admitted.</p><p>The alias is what teams write in code; the version is what the evaluation measured. The review date is when the entry is checked again even if nothing changed.</p></aside>
@@ -215,7 +215,7 @@ review: 2027-03-31</code></pre>
     <div class="card c-coral frag" data-frag="3"><h4>Audit</h4><p class="small mb0">Who, which model, level and decision.</p></div>
     <div class="card c-navy frag" data-frag="4"><h4>New: policy</h4><p class="small mb0">Classification decides where a request may go.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: credentials and quotas. Press 2: fallback and tools. Press 3: audit. Press 4: the duty the pilot's gateway did not have.</p><p>Products in this slot: LiteLLM's proxy offers virtual keys with budgets and rate limits per key, fallbacks, and guardrails that run before or after a call; agentgateway proxies model, agent and MCP traffic. The lab's gateway is 150 lines of Python with the same ideas, so participants can read all of it. Depth on budgets and kill switches for agents is in AE-305.</p><p>Sources: LiteLLM documentation (virtual keys, guardrails, fallbacks); agentgateway documentation.</p></aside>
+  <aside class="notes"><p>Press 1: credentials and quotas. Press 2: fallback and tools. Press 3: audit. Press 4: the duty the pilot's gateway did not have.</p><p>Products in this slot: LiteLLM's proxy offers virtual keys with budgets and rate limits per key, fallbacks, and guardrails that run before or after a call; agentgateway proxies model, agent and MCP traffic. The lab's gateway is about 130 lines of Python with the same ideas, so participants can read all of it. Depth on budgets and kill switches for agents is in AE-305.</p><p>Sources: LiteLLM documentation (virtual keys, guardrails, fallbacks); agentgateway documentation.</p></aside>
 </section>
 
 <section class="slide" id="policy-code" data-lo="LO4" data-label="The policy">

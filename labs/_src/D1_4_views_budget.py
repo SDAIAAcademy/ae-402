@@ -12,7 +12,7 @@
 # latency and its cost against scenario Q2 (p95 under 4,000 ms) and Q3 (under SAR 0.05).
 #
 # **Reference state.** `data/case/permits_assistant_model.json` (people, external systems, containers, relations) and
-# `data/case/request_hops.csv` (measured p50 and p95 per hop, tokens, the case's price card). Nothing from
+# `data/case/request_hops.csv` (measured p50 and p95 per hop, tokens, the pilot's token prices). Nothing from
 # earlier labs.
 #
 # **Tasks**
@@ -148,7 +148,7 @@ print("saved views/context.mmd and views/containers.mmd: paste either into any M
 # token check, a status read, retrieval, reranking, the gateway and the answer model; the log is written
 # afterwards, off the user's path. ✏️ **Exercise** · Write `budget(hops)`: the sum of p50 and of p95 over the
 # hops on the user's path (leave out the asynchronous one), and the cost of the request from tokens and the
-# price card. Return a dict with `p50_sum_ms`, `p95_sum_ms` and `cost_sar`.
+# pilot's prices. Return a dict with `p50_sum_ms`, `p95_sum_ms` and `cost_sar`.
 
 # %%
 def budget(h: pd.DataFrame) -> dict:

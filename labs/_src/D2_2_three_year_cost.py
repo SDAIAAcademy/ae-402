@@ -157,8 +157,8 @@ if "build" in base:
 
 # %% [markdown]
 # 🔍 **Look at** O1's lines. Its people cost about twelve times its tokens over three years, and the cost to leave
-# it is larger than three years of its token bill. Then O3: the cheapest to build and to run, and the most expensive
-# in total, because 30% of questions go unanswered and a share of them become calls. The non-generative baseline is
+# it is larger than three years of its token bill. Then O3: the cheapest to build, run and staff taken together, and the
+# most expensive in total, because 30% of questions go unanswered and a share of them become calls. The non-generative baseline is
 # a real option for the permits assistant and it loses here on coverage, the way the generative router lost to the classifier in
 # Lab 2.1.
 #

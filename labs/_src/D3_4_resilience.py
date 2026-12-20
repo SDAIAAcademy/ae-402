@@ -184,7 +184,7 @@ print(year.to_string())
 A.check(all(year.loc[t, "down_min"] == ref["replay"][t]["down_min"] for t in TOPOLOGIES), "the replay matches the reference")
 
 # %% [markdown]
-# 🔍 **Look at** T3: 340 minutes down, not the half minute the formulas promised. The region failed twice and took
+# 🔍 **Look at** T3: 340 minutes down, not the ten seconds the formulas promised. The region failed twice and took
 # all three zones with it, and every failover to dc2 cost 20 minutes. Copies in one failure domain are not
 # independent, and a switch takes time.
 

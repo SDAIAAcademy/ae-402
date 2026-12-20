@@ -68,7 +68,7 @@ except NotImplementedError:
     print("(using the reference exit costs)")
 print({k: A.sar(v) for k, v in exits.items()})
 A.check(all(abs(exits[k] - v) < 1 for k, v in A.reference("exit_cost").items()), "exit costs match the reference")
-A.check(max(exits, key=exits.get) == "O1", "O1, the cheapest option to run, is the most expensive to leave")
+A.check(max(exits, key=exits.get) == "O1", "O1, the cheapest option over three years, is the most expensive to leave")
 
 # %% [markdown]
 # 🔍 **Look at** where O1's exit cost comes from: the managed vector store with no bulk export (6 person-months
@@ -206,7 +206,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. O1 costs least to run and most to leave. Does that rule it out?
+# 1. O1 costs least over three years and most to leave. Does that rule it out?
 # 2. Why scale the other weights when you raise one?
 # 3. Which of O1's factors does an OpenAI-compatible interface not touch?
 #

@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Corrections after a check of every figure and claim against the labs and the official documents. No answer key, outcome, lab result or data file changed.
+
+- Cost of one request: SAR 0.025 is at the pilot's token prices (SAR 6 and 18 per million), not at the prices Day 2 uses (SAR 8 and 24). `budget-result` (day 1), `review-day1` (day 2) and Lab 1.4 now say so; the notes give the figure at Day 2's prices, SAR 0.034. Q3 passes either way.
+- O3 costs the least to build, run and staff taken together; O1 is the cheapest to build and the cheapest over three years. Corrected in the text of Labs 2.2 and 2.3, `check-tco` (day 2) and question `d2-unanswered-cost`.
+- `said-once` (day 1) lists only the two designs the officer's remark on applicant files rules out; the external dashboard falls to the remark on logs (S13). The notes of `three-violations` follow.
+- Lab 1.3, checkpoint answer 3: F14 would become allowed too. Lab 2.1: the generative router costs less than SAR 200 a month. Lab 3.4: the formulas promised T3 ten seconds of downtime, not half a minute.
+- Day 3: the review date in `catalogue-entry` is the one Lab 3.2 writes, 2027-05-17. The lab's gateway is about 130 lines.
+- Day 4: `verifiable-conditions` gives the provider's terms as Lab 4.4 does, photos kept 30 days at most. `findings-become-checks` shows R01 in place of R08, which Lab 4.3 leaves to a person. The notes of `golden-path` no longer say that the CNCF paper speaks of a paved road.
+- Questions: `d2-record-revision` says that the 810,000 crossover is at double the token price. One weak option each in `d1-scenario-driver` and `d1-sort-budget-cap` is reworded so that only the key can be defended.
+- `check-budget` (day 1): a shorter explanation, so that the answered checkpoint fits its slide.
+
 ## 2027.4.0 (2026-12-20)
 
 - Pace: each teaching day is between 1,900 and 2,600 words on its slides (2,547, 2,517, 2,597 and 2,600). Days 3 and 4 were 3,038 and 2,949; wording was tightened and explanations moved to the notes. No slide, checkpoint answer, lab or question was removed and no figure was changed; a few figures moved from the slides to the notes.

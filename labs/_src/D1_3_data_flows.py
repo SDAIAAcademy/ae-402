@@ -206,8 +206,8 @@ except NotImplementedError:
 #
 # 1. Restricted: the highest level of what it carries.
 # 2. The level follows the impact of disclosure, assessed by the data owner; a name is a claim, not an assessment.
-# 3. F07 and F09 would become allowed by the rule, and the transfer conditions of the national regulation
-#    would then apply to the personal data in them.
+# 3. F07, F09 and F14 would become allowed by the rule, and the transfer conditions of the national regulation
+#    would then apply to the personal data in F07 and F09.
 # </details>
 #
 # **Carry forward.** `artifacts/D1_3/flows_classified.csv`. Lab 1.4 starts from the supplied model of the permits assistant.

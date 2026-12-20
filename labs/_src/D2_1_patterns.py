@@ -167,7 +167,7 @@ print(result.to_string(index=False))
 A.check(result.accuracy.iloc[0] > result.accuracy.iloc[1], "the classifier is more accurate on these 600 reports")
 
 # %% [markdown]
-# 🔍 **Look at** the cost column. A few hundred riyals a month is not why the classifier wins: it wins on
+# 🔍 **Look at** the cost column. Less than SAR 200 a month is not why the classifier wins: it wins on
 # accuracy, on latency, and on a property the table does not show: it gives the same answer twice. The cost
 # argument becomes real at the volume of all nine teams, and in Lab 2.2.
 #

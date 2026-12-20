@@ -7,7 +7,7 @@
       "type": "single",
       "prompt": "The sponsor says: run costs for the first year are capped at SAR 1.2 million, the approved budget line. How do you record it?",
       "options": [
-        "As a driver, with a scenario that measures spend",
+        "As a driver, the goal the assistant is built to reach",
         "As a constraint, with the sponsor as its owner",
         "As a concern of the finance and cost lead",
         "As an assumption to test with the pilot"
@@ -65,7 +65,7 @@
       "type": "single",
       "prompt": "Notes from interviews for a building-permits assistant:\nSponsor: first-year run cost may not exceed SAR 1.2 million;\nData office: applicant files are Restricted and stay in the Kingdom;\nContact-centre lead: about 40% of 6,000 weekly calls ask which documents a permit needs;\nEngineering lead: the team would like to keep the web framework it knows.\nWhich statement should become a scenario with a measure that the design is tested against, rather than a constraint or a concern?",
       "options": [
-        "The sponsor's: the cap becomes a scenario that measures each month's spend against it",
+        "The sponsor's: the cap becomes a target that a better design may exceed",
         "The data office's: hosting in the Kingdom becomes a scenario traded against latency",
         "The engineering lead's: the familiar framework becomes a scenario the design must maximise",
         "The contact-centre lead's: a goal the design must reach, measured as questions answered"
@@ -382,7 +382,7 @@
     {
       "id": "d2-unanswered-cost",
       "type": "single",
-      "prompt": "Option O3 has the lowest build and run cost but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
+      "prompt": "Option O3 costs the least to build, run and staff but answers 70% of questions, against 92% for O1. Why can its three-year cost still be the highest?",
       "options": [
         "Its build cost is paid every year",
         "Unanswered questions become calls the ministry also pays for",
@@ -643,7 +643,7 @@
     {
       "id": "d2-record-revision",
       "type": "single",
-      "prompt": "A decision record says: host the assistant's model with a provider in the Kingdom, because it is cheapest over 3 years. Its consequences list three benefits and no drawbacks. Its review trigger reads: revisit if the situation changes. The options paper showed that the ranking flips if the exit-cost weight rises from 0.10 to 0.13, or if volume reaches 810,000 requests a month. What should the reviewer ask for?",
+      "prompt": "A decision record says: host the assistant's model with a provider in the Kingdom, because it is cheapest over 3 years. Its consequences list three benefits and no drawbacks. Its review trigger reads: revisit if the situation changes. The options paper showed that the ranking flips if the exit-cost weight rises from 0.10 to 0.13, or if volume reaches 810,000 requests a month at double today's token price. What should the reviewer ask for?",
       "options": [
         "Name the fragile ranking as a drawback, and a trigger of 600,000 requests a month in the logs",
         "Add a fourth option, so that the record shows that more alternatives were weighed",

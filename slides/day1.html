@@ -125,10 +125,10 @@ uv run jupyter lab</code></pre>
     <div class="msg user"><span class="who">Data protection officer</span>Applicant files hold national identity numbers, deeds and site plans. They are Restricted, and they do not leave the Kingdom: not for storage, not for processing, not for a quick look by a model.</div>
   </div>
   <div class="cols cols-2 mt-s">
-    <div class="card c-coral flat frag"><h4>Ruled out</h4><p class="small mb0">An external service that reads scanned deeds; an external model with applicant context; logs to an external dashboard.</p></div>
+    <div class="card c-coral flat frag"><h4>Ruled out</h4><p class="small mb0">An external service that reads scanned deeds; an external model with applicant context.</p></div>
     <div class="card c-teal flat frag"><h4>Still open</h4><p class="small mb0">A model hosted in the Kingdom; external embeddings of the published code.</p></div>
   </div>
-  <aside class="notes"><p>Read the remark aloud, then ask: name a design that this sentence has just ruled out. Press 1: the three it rules out. Ask: what could still go to an external service? Press 2: what stays open.</p><p>Lab 1.1, step 4, works on this. The point is the habit: read interview notes for constraints before reading them for features.</p></aside>
+  <aside class="notes"><p>Read the remark aloud, then ask: name a design that this sentence has just ruled out. Press 1: the two it rules out. Ask: what could still go to an external service? Press 2: what stays open.</p><p>Lab 1.1, step 4, works on this. It adds a third design, logs to an external dashboard, which falls to the officer's remark about conversation logs (S13). The point is the habit: read interview notes for constraints before reading them for features.</p></aside>
 </section>
 
 <section class="slide" id="deliverables" data-lo="LO1" data-label="What you produce">
@@ -369,7 +369,7 @@ uv run jupyter lab</code></pre>
     <tr><td>F14</td><td>unpublished draft circulars</td><td>external summary model</td><td class="frag" data-frag="2">an unchecked assumption: "regulation documents may go anywhere"</td></tr>
   </table>
   <div class="callout tip mt-s frag"><b>Allowed, and worth saying so.</b> F04 sends the published code to an external embedding model.</div>
-  <aside class="notes"><p>The first two rows recall the officer's remark of Session 1: have the room name the rule quickly. Press 1: F07 and F09. Then the new one, and ask: F14 carries no personal data, so what is wrong with it? Press 2: the drafts are not published yet, and somebody assumed they were free to go. Press 3: a flow that may leave.</p><p>From the solution run of Lab 1.3. The data protection officer made that assumption (S15), and drafts are regulation documents too. The fixes: text recognition in the Kingdom, aggregate the dashboard inside, summarise drafts with a model in the Kingdom.</p></aside>
+  <aside class="notes"><p>The first two rows recall the officer's remarks in the interview note: have the room name the rule quickly. Press 1: F07 and F09. Then the new one, and ask: F14 carries no personal data, so what is wrong with it? Press 2: the drafts are not published yet, and somebody assumed they were free to go. Press 3: a flow that may leave.</p><p>From the solution run of Lab 1.3. The data protection officer made that assumption (S15), and drafts are regulation documents too. The fixes: text recognition in the Kingdom, aggregate the dashboard inside, summarise drafts with a model in the Kingdom.</p></aside>
 </section>
 
 <section class="slide" id="ethics-inputs" data-lo="LO1" data-label="Ethics as inputs">
@@ -492,10 +492,10 @@ uv run jupyter lab</code></pre>
   <p class="lead">Targets: 4,000 ms at p95 and SAR 0.05 a request.</p>
   <div class="cols cols-3">
     <div class="stat frag"><div class="big">4,290 ms</div><div class="lbl">sum of the hops' p95s: 290 ms over</div></div>
-    <div class="stat frag"><div class="big">SAR 0.025</div><div class="lbl">from tokens and the price card: half the budget</div></div>
+    <div class="stat frag"><div class="big">SAR 0.025</div><div class="lbl">at the pilot's token prices: half the budget</div></div>
     <div class="stat frag"><div class="big">3,640 ms</div><div class="lbl">without the reranker, for status questions</div></div>
   </div>
-  <aside class="notes"><p>Have the room add up the hops of the previous slide, then ask: are we inside 4,000 ms? Press 1: 290 ms over. Press 2: the cost, at half its budget. Ask: which hop would you drop, and for which questions? Press 3: the reranker, for status questions.</p><p>All three numbers are from the solution run of Lab 1.4 (the third is the stretch). Dropping the reranker fits the time budget and reopens Q1: answer quality must be tested again on those questions. That trade-off is a decision record on Day 2.</p></aside>
+  <aside class="notes"><p>Have the room add up the hops of the previous slide, then ask: are we inside 4,000 ms? Press 1: 290 ms over. Press 2: the cost, at half its budget. Ask: which hop would you drop, and for which questions? Press 3: the reranker, for status questions.</p><p>All three numbers are from the solution run of Lab 1.4 (the third is the stretch). Dropping the reranker fits the time budget and reopens Q1: answer quality must be tested again on those questions. That trade-off is a decision record on Day 2.</p><p>The hop measurements use the pilot's prices, SAR 6 and 18 per million input and output tokens. The options of Day 2 are costed at SAR 8 and 24; at those prices the same request costs SAR 0.034, two thirds of the budget. Q3 passes either way.</p></aside>
 </section>
 
 <section class="slide" id="sum-is-bound" data-lo="LO2" data-label="Two totals">
@@ -523,7 +523,7 @@ uv run jupyter lab</code></pre>
       <div class="opt" data-why="Adds a hop for safety without measuring its cost: a second check adds time, it does not remove it">Add a second gateway check before the model</div>
       <div class="opt" data-ok>Skip reranking for status questions and send fewer clauses</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The reranker's 650 ms and the context size are the levers in the architect's hands, and the sum drops to 3,640 ms; answer quality must then be re-tested.</div>
+    <div class="callout tip why"><b>Why.</b> The architect controls the reranker and the context size. The sum drops to 3,640 ms; then re-test answer quality.</div>
   </div>
   <aside class="notes"><p>Answer: D. Keep the follow-up for Day 2: dropping a hop is a decision with a bad consequence (answer quality on some questions), so it gets a record with a review trigger.</p></aside>
 </section>

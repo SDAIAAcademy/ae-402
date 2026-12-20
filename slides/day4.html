@@ -33,7 +33,7 @@
     <div class="card c-cyan frag"><h4>Gates on by default</h4><p class="small mb0">Evaluation, classification and tracing come with it.</p></div>
     <div class="card c-purple frag"><h4>Optional</h4><p class="small mb0">A team may build its own way.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: what a team gets. Press 2: what comes with it. Press 3: nobody is forced. Ask for a paved road in their own organisation that people walk around, and why they do. What goes wrong: a golden path that is harder than doing it yourself; teams route around it, and the gates go with it.</p><p>The CNCF platforms paper calls these templates and documentation for a paved road. Backstage software templates and Copier fill the same slot: Backstage when there is a developer portal, Copier when a command line and a repository are enough. The platform has no portal, so the lab uses Copier.</p><p>Sources: CNCF Platforms White Paper; Backstage software templates; Copier documentation.</p></aside>
+  <aside class="notes"><p>Press 1: what a team gets. Press 2: what comes with it. Press 3: nobody is forced. Ask for a paved road in their own organisation that people walk around, and why they do. What goes wrong: a golden path that is harder than doing it yourself; teams route around it, and the gates go with it.</p><p>The CNCF platforms paper lists golden-path templates and documentation among the capabilities of a platform. Backstage software templates and Copier fill the same slot: Backstage when there is a developer portal, Copier when a command line and a repository are enough. The platform has no portal, so the lab uses Copier.</p><p>Sources: CNCF Platforms White Paper; Backstage software templates; Copier documentation.</p></aside>
 </section>
 
 <section class="slide" id="template-or-library" data-lo="LO5" data-label="Where it goes">
@@ -412,12 +412,12 @@
   <h2>No reviewer should have to find the same thing twice</h2>
   <table class="t small">
     <tr><th>Finding</th><th>Check for every design</th></tr>
+    <tr><td>R01 · vision model not admitted</td><td class="frag">every model is in the catalogue</td></tr>
     <tr><td>R03 · evaluation in English only</td><td class="frag">the blocking stage includes an Arabic set</td></tr>
     <tr><td>R10 · one key for two clients</td><td class="frag">each client has its own key</td></tr>
-    <tr><td>R08 · no owner for prompt templates</td><td class="frag">every prompt template names an owner</td></tr>
   </table>
   <p class="small mt-s frag">Judgement stays with reviewers.</p>
-  <aside class="notes"><p>Ask: for each finding, which check would have caught it? Press 1, Press 2 and Press 3: one check a row. Press 4: what no check takes over, such as whether the scenarios are the right ones.</p><p>The stretch of Lab 4.3 asks this question. The loop between Sessions 2 and 3 is the point: reviews find what checks miss, and checks take over what reviews have found.</p></aside>
+  <aside class="notes"><p>Ask: for each finding, which check would have caught it? Press 1, Press 2 and Press 3: one check a row. Press 4: what no check takes over, such as whether the scenarios are the right ones, or who should own the prompt templates (R08).</p><p>The stretch of Lab 4.3 asks this question. The loop between Sessions 2 and 3 is the point: reviews find what checks miss, and checks take over what reviews have found.</p></aside>
 </section>
 
 <section class="slide" id="verdict" data-lo="LO6" data-label="The report">
@@ -514,7 +514,7 @@
     <tr><th>As first written</th><th>As approved</th></tr>
     <tr><td>The detector runs on every photo</td><td class="frag">The gateway refuses a photo without a detector verdict</td></tr>
     <tr><td>Misses are monitored</td><td class="frag">Miss rate measured on 1,000 labelled photos within 30 days; above 3% reopens the deviation</td></tr>
-    <tr><td>Data is handled carefully abroad</td><td class="frag">Provider's terms: no retention, no training on prompts, checked before use</td></tr>
+    <tr><td>Data is handled carefully abroad</td><td class="frag">Provider's terms, checked before use: photos kept 30 days at most, no training</td></tr>
   </table>
   <aside class="notes"><p>Read the left column aloud and ask the heading's question; have pairs rewrite one condition each. Press 1, Press 2 and Press 3: one row at a time; for the first, a weekly report counts the refusals. A condition counts only if someone can check it, by a date, against a number.</p></aside>
 </section>
