@@ -518,9 +518,9 @@ uv run jupyter lab</code></pre>
   <div class="quiz" data-type="single" data-lo="LO2">
     <p class="lead">The sum of p95s is 4,290 ms: model 2,900, reranker 650, status read 400, the rest 340. Which single change most likely brings the p95 under 4,000 ms without a new model?</p>
     <div class="opts">
-      <div class="opt" data-why="Optimises a hop that is off the user's path: the log write is asynchronous and adds nothing users wait for">Write the conversation log faster</div>
-      <div class="opt" data-why="Optimises the p50 instead of the tail: a faster median retrieval moves the p95 sum by tens of milliseconds">Tune the index for a faster median query</div>
-      <div class="opt" data-why="Adds a hop for safety without measuring its cost: a second check adds time, it does not remove it">Add a second gateway check before the model</div>
+      <div class="opt" data-why="Optimises a hop off the user's path: nobody waits for the asynchronous log write">Write the conversation log faster</div>
+      <div class="opt" data-why="Optimises the p50, not the tail: it moves the p95 sum by tens of milliseconds">Tune the index for a faster median query</div>
+      <div class="opt" data-why="Adds a hop without measuring its cost: a second check adds time">Add a second gateway check before the model</div>
       <div class="opt" data-ok>Skip reranking for status questions and send fewer clauses</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The architect controls the reranker and the context size. The sum drops to 3,640 ms; then re-test answer quality.</div>
