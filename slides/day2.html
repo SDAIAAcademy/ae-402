@@ -83,7 +83,7 @@
     <div class="card c-cyan frag"><h4>Batch</h4><p class="small mb0">Thirty district summaries a night: run them together at off-peak capacity and retry failures. Nobody sees a latency.</p></div>
     <div class="card c-amber frag"><h4>Event-driven</h4><p class="small mb0">A status change publishes an event; a notifier reacts. 40,000 notices a month, and no applicant has to ask.</p></div>
   </div>
-  <p class="small mt frag">A notice can replace a status call: the sponsor's goal of fewer calls is met by an event, not by a chat.</p>
+  <p class="small mt frag">A notice can replace a status call: the sponsor's goal of fewer calls can be met by an event, not by a chat.</p>
   <aside class="notes"><p>Press 1: batch, the backlog summaries of the table of six needs. Press 2: event-driven, its status-change notices. Press 3: what they mean for the sponsor, who wants the 9,000 status calls a month halved (S02). Then ask: 40,000 notices against 9,000 calls; how would you find out how many calls the notices save?</p><p>Not by counting notices: most of them reach people who would not have called. Count the status calls on the contact line before and after, month by month.</p></aside>
 </section>
 
@@ -203,7 +203,7 @@
     <div class="row"><span>High volume forecast</span><div class="bar c-coral frag" data-frag="3" style="--w:100%"></div><span class="val frag" data-frag="3">+54%</span></div>
   </div>
   <p class="caption">O1's three-year total against its base of SAR 6.79 million.</p>
-  <aside class="notes"><p>Ask each table to rank the five rows. Press 1: token price, the one everybody argues about. Press 2: staffing, six times as strong. Press 3: volume.</p><p>From Lab 2.2, step 4. Base 6,791,418; high volume 10,446,174; people at 1.5 times 8,051,418; low volume 5,524,171; double price 7,001,933; half price 6,686,161. People at 1.5 times stands for contractors or market salaries for skills the ministry does not have; O2 needs the most of them. The lesson: debate the forecast, the share answered and the team, not the token price, at this volume.</p></aside>
+  <aside class="notes"><p>Ask each table to rank the five rows. Press 1: token price, the one everybody argues about. Press 2: staffing, six times as strong. Press 3: volume.</p><p>From Lab 2.2, step 4. Base 6,791,418; high volume 10,446,174; people at 1.5 times 8,051,418; low volume 5,524,171; double price 7,001,933; half price 6,686,161. Exactly, double price is +3.10% and half price -1.55%; the bars show them rounded. People at 1.5 times stands for contractors or market salaries for skills the ministry does not have; O2 needs the most of them. The lesson: debate the forecast, the share answered and the team, not the token price, at this volume.</p></aside>
 </section>
 
 <section class="slide" id="crossover" data-lo="LO3" data-label="When O2 wins">
@@ -212,14 +212,14 @@
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat center frag"><div class="big">250,000</div><div class="lbl">tokens against servers only</div></div>
-      <div class="stat center frag"><div class="big">810,000</div><div class="lbl">build, people, usage, unanswered work and exit</div></div>
+      <div class="stat center frag"><div class="big">810,000</div><div class="lbl">build, run, people, usage, unanswered work and exit</div></div>
     </div>
     <ul class="bullets small">
       <li class="frag">That volume is the <dfn>crossover</dfn>. The high forecast passes it only in its last months.</li>
       <li class="frag">At today's price there is none below three million a month. So watch volume first, then price.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Press 1: the answer of a running-cost comparison. Ask: it counts one line of the six; with all six, does the number go up or down, and how far? Press 2: up, to more than three times as many. Press 3: the name, and how close the forecast comes. Press 4: at today's price, and what to watch.</p><p>From the stretch of Lab 2.2; depth on the first comparison is in AE-312. The gap between the two numbers is the architect's part: O2 costs a bigger build, half a person more every year and a server bought in steps. Decision record 1 reopens at 600,000 requests a month or an input price above SAR 12 per million, before the crossover is reached.</p><p>If someone asks whether O2 stays cheaper after 810,000: not at once. Servers come in steps, so 810,000 is the first crossing. On the lab's grid of 10,000, O2 is cheaper from 810,000 to 900,000, O1 again from 910,000 to 1,040,000 and O2 from 1,050,000.</p></aside>
+  <aside class="notes"><p>Press 1: the answer of a running-cost comparison. Ask: it counts one line of the six; with all six, does the number go up or down, and how far? Press 2: up, to more than three times as many. Press 3: the name, and how close the forecast comes. Press 4: at today's price, and what to watch.</p><p>From the stretch of Lab 2.2; depth on the first comparison is in AE-312. The gap between the two numbers is the architect's part: O2 costs a bigger build, half a person more every year and a server bought in steps. Decision record 1 reopens at 600,000 requests a month or an input price above SAR 12 per million, before the crossover is reached.</p><p>If someone asks whether O2 stays cheaper after 810,000: not at once. Servers come in steps, so 810,000 is the first crossing. On the lab's grid of 10,000, O2 is cheaper from 810,000 to 900,000, O1 again from 910,000 to 1,040,000 and O2 from 1,050,000. The 250,000 is a first crossing too: on tokens against servers only, the second server makes O1 cheaper again from 460,000 to 490,000, and O2 is cheaper from 500,000.</p></aside>
 </section>
 
 <section class="slide" id="ranges-not-points" data-lo="LO3" data-label="Ranges">
@@ -362,7 +362,7 @@
     <tr><td>appeals, 0%</td><td class="num">none / 0.865</td><td class="num">none / 0.105</td><td class="frag" data-frag="3">wait</td></tr>
   </table>
   <p class="small mt">200 graded answers per path. Advance when the new path is within 0.01 of the legacy one and hands over no more; roll back when it is more than 0.02 below.</p>
-  <aside class="notes"><p>Read the rule at the bottom first, then ask the room to decide each row. Press 1: documents and fees. Press 2: setbacks. Press 3: status and appeals.</p><p>Setbacks is the point: at 25% only 225 questions a week went the new way, and the flip sends them back without a release. Status has had no legacy traffic for four weeks and its rollback window has closed, so its legacy lookup is switched off; the permits assistant now carries 80% of the 9,900 weekly enquiries.</p><p>Figures from labs/_tools/enquiry_facade.py (seed 402), which writes labs/data/migration/.</p></aside>
+  <aside class="notes"><p>Read the rule at the bottom first. Recall the two conditions for retiring from the last slide, and give the one that the table does not show: the rollback window for status has closed. Then ask the room to decide each row. Press 1: documents and fees. Press 2: setbacks. Press 3: status and appeals.</p><p>Setbacks is the point: at 25% only 225 questions a week went the new way, and the flip sends them back without a release. Status has had no legacy traffic for four weeks and its rollback window has closed, so its legacy lookup is switched off; the permits assistant now carries 80% of the 9,900 weekly enquiries.</p><p>Figures from labs/_tools/enquiry_facade.py (seed 402), which writes labs/data/migration/.</p></aside>
 </section>
 
 <section class="slide" id="check-lockin" data-lo="LO3">

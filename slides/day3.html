@@ -480,7 +480,7 @@ model  = parallel(zone a, b, c, about 99.91% each)</code></pre>
       <p class="small mb0 frag">True if copies fail <b>independently</b> and switch <b>at once</b>.</p>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: in series. Press 2: in parallel. Ask for a guess: how many nines for the whole path? Press 3: six. Press 4: what the formula takes for granted. The last slide already gave a reason to doubt "independently". Ask for a reason to doubt "at once", and leave the answers open until the year of outages.</p><p>T3 is the third of five topologies, that is, choices of which copies run where: a standby site for the stack, three zones for the model. Each site's availability is its share of the year's minutes up, from the designed year of outages; a zone counts the region's outages as its own. Lab 3.4, step 1.</p></aside>
+  <aside class="notes"><p>Press 1: in series. Press 2: in parallel. Ask for a guess: how many nines for the whole path? Press 3: six. Say the word on the label: a topology is a choice of which copies run where, and T3 is the third of five. Press 4: what the formula takes for granted. The last slide already gave a reason to doubt "independently". Ask for a reason to doubt "at once", and leave the answers open until the year of outages.</p><p>T3 has a standby site for the stack, three zones for the model. Each site's availability is its share of the year's minutes up, from the designed year of outages; a zone counts the region's outages as its own. Lab 3.4, step 1.</p></aside>
 </section>
 
 <section class="slide" id="nines-as-minutes" data-lo="LO4" data-label="R1 in minutes">
@@ -491,8 +491,8 @@ model  = parallel(zone a, b, c, about 99.91% each)</code></pre>
     <div class="stack">
     <pre class="code s" data-file="in series"><code class="language-text">gateway        99.95%
 one model copy 99.9%</code></pre>
-    <pre class="code s frag" data-frag="1" data-file="a year has 525,600 minutes"><code class="language-text">path 0.9995 × 0.999 = 99.85%
-                    ≈ 788 min down</code></pre>
+    <div class="frag" data-frag="1"><pre class="code s" data-file="a year has 525,600 minutes"><code class="language-text">path 0.9995 × 0.999 = 99.85%
+                    ≈ 788 min down</code></pre></div>
     </div>
     <ul class="bullets small">
       <li class="frag" data-frag="1">The gateway alone spends all of R1's minutes; the path spends three times as many.</li>
@@ -542,7 +542,7 @@ one model copy 99.9%</code></pre>
     <tr><td>Mirrored</td><td>both sites serve all the time</td><td class="frag" data-frag="1">none</td><td class="frag" data-frag="1">highest</td></tr>
   </table>
   <p class="small mt-s frag">R1's 30 minutes need hot or mirrored. Lab 3.4 calls T3 a warm standby; by these NIST names it is hot.</p>
-  <aside class="notes"><p>Press 1: what each choice gives and costs. Ask: which rows can still meet R1? Press 2: hot and mirrored only, and a word on names.</p><p>Lab 3.4 and one practice question say "warm standby" for a second site that takes over in 20 minutes, as many teams do. In the NIST names of this table such a site is hot: its systems run and its data is copied all the time. Judge a standby by its failover time, not by its name.</p><p>NIST SP 800-34 Rev. 1 describes cold, warm and hot sites and mirrored sites as alternate-site options. A mirrored site is also the hardest data design. The regulations index has a 30-minute RTO of its own, so a rebuild on failover is too slow for it as well: hence the nightly copy.</p><p>Sources: NIST SP 800-34 Rev. 1.</p></aside>
+  <aside class="notes"><p>Press 1: what each choice gives and costs. Ask: which rows can still meet R1? Press 2: hot and mirrored only, and a word on names.</p><p>Lab 3.4 and one practice question say "warm standby" for a second site that takes over in 20 minutes, as many teams do. In the NIST names of this table such a site is hot: it is fully equipped and takes over quickly. Judge a standby by its failover time, not by its name.</p><p>NIST SP 800-34 Rev. 1 describes cold, warm and hot sites and mirrored sites as alternate-site options. The names are NIST's; the failover times are typical figures, and the "Holds" column is this course's wording. NIST rates setup only as long, medium or short, and names real-time mirroring as the mark of mirrored sites. A mirrored site is also the hardest data design. The regulations index has a 30-minute RTO of its own, so a rebuild on failover is too slow for it as well: hence the nightly copy.</p><p>Sources: NIST SP 800-34 Rev. 1.</p></aside>
 </section>
 
 <section class="slide" id="two-sites-cannot-vote" data-lo="LO4" data-label="A cut link">
@@ -552,7 +552,7 @@ one model copy 99.9%</code></pre>
     <div class="card c-coral frag"><h4>Two sites</h4><p class="small mb0">Each sees the other gone. If both take over, two decision logs disagree.</p></div>
     <div class="card c-teal frag"><h4>Two sites and a <dfn>witness</dfn></h4><p class="small mb0">A vote in a third place. The site that reaches it serves; the other stops.</p></div>
   </div>
-  <aside class="notes"><p>Ask: you are the second site, and all you can see is that the main one has gone silent; do you take over? Press 1: from inside you cannot tell a dead site from a cut link, and both may take over. Press 2: the third vote; the site that reaches the witness has two votes of three. The witness holds no data, so P-01 lets it sit in a cloud zone in the Kingdom.</p><p>This is quorum: a majority of an odd number of voters. It matters most for the decision log, which may lose nothing; a store that splits in two is worse than one that is down for 20 minutes.</p></aside>
+  <aside class="notes"><p>Ask: you are the second site, and all you can see is that the main one has gone silent; do you take over? Press 1: from inside you cannot tell a dead site from a cut link, and both may take over. Press 2: the third vote; the site that reaches the witness has two votes of three. The witness holds no data, and a cloud zone in the Kingdom is a third failure domain that P-01 allows in any case.</p><p>This is quorum: a majority of an odd number of voters. It matters most for the decision log, which may lose nothing; a store that splits in two is worse than one that is down for 20 minutes.</p></aside>
 </section>
 
 <section class="slide" id="placement-rules-the-standby" data-lo="LO4" data-label="Two left">

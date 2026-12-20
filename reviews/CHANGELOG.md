@@ -2,14 +2,14 @@
 
 ## 2027.4.0 (2026-12-20)
 
-- Pace: each teaching day is between 1,900 and 2,600 words on its slides (2,547, 2,515, 2,597 and 2,600). Days 3 and 4 were 3,038 and 2,949; wording was tightened and explanations moved to the notes. No slide, checkpoint answer, lab or question was removed and no figure was changed; a few figures moved from the slides to the notes.
+- Pace: each teaching day is between 1,900 and 2,600 words on its slides (2,547, 2,517, 2,597 and 2,600). Days 3 and 4 were 3,038 and 2,949; wording was tightened and explanations moved to the notes. No slide, checkpoint answer, lab or question was removed and no figure was changed; a few figures moved from the slides to the notes.
 - Terms: `course.json` lists 61 terms, each defined once on a slide before its first use.
 - Added: `course-map` and `course-assumes` (day 1), the plan of the course and the ideas it assumes, in one line each. Later assumed ideas have a recap line where they are used.
 - Steps: content slides reveal their points in up to five steps, and the notes say what each step shows. Headings that gave an answer away are now questions or neutral statements.
 - Correction: the notes of `standby-temperature` (day 3) said the regulations index could be rebuilt on failover; its recovery time objective is 30 minutes and a rebuild takes 6 hours, so it needs the nightly copy at the second site, as `rto-rpo` says.
 - Correction: a sum of p95s was called an upper bound. It is an estimate that usually overstates, and it can be too low. Changed in `sum-is-bound` (day 1), the text of Lab 1.4 (no code) and the explanation of question `d1-budget-bound` (same answer).
 - Correction: `nines-as-minutes` (day 3) now says that the gateway at 99.95% spends all of R1's minutes by itself, so the gateway needs a second copy as well as the model.
-- `standby-temperature` (day 3) says that the standby Lab 3.4 calls warm is hot in the NIST names of the table.
+- `standby-temperature` (day 3) says that the standby Lab 3.4 calls warm is hot in the NIST names of the table. Its notes say which parts of the table are NIST's names and which are typical figures.
 - Scenario R1 (availability when a site or region fails) is now stated on `failure-domains` (day 3) before it is used.
 - Closing slide: AE-403 is a prerequisite, so it is no longer listed as a next course. Pre-work no longer points to a day of another course.
 
