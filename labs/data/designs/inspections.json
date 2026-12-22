@@ -111,6 +111,9 @@
  ],
  "photos": {
   "compressed_on_tablet": true,
-  "retention_days_at_provider": 30
+  "retention_days_at_provider": {
+   "vision": 0,
+   "vision_ext": 30
+  }
  }
 }

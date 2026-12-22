@@ -1098,7 +1098,7 @@ def day4(rng: random.Random) -> None:
             {"oversight": {"inspector_approves_every_report": True, "sample_review_pct": 10},
              "latency_budget_ms": {"p95_total": 5000, "vision_p95": 3800},
              "keys": [{"key": "k-t03-a", "used_by": ["tablet app", "nightly batch"]}],
-             "photos": {"compressed_on_tablet": True, "retention_days_at_provider": 30}}),
+             "photos": {"compressed_on_tablet": True, "retention_days_at_provider": {"vision": 0, "vision_ext": 30}}}),
     }
     for k, d in designs.items():
         write_json(f"designs/{k}.json", d)
@@ -1156,8 +1156,9 @@ def day4(rng: random.Random) -> None:
         ("R11", "Hosting a vision model in the ministry data centre would remove the placement question, and add a "
                 "hardware purchase with a nine-month lead time.", "trade-off point", "P1",
          "Privacy against cost and time to service."),
-        ("R12", "The cloud provider keeps photos 30 days and does not train on them, within the admission limit.",
-         "non-risk", "P1", "The data terms meet the catalogue's criteria."),
+        ("R12", "The provider of ksa-vision-x keeps no photos; that of ext-vision-q keeps them 30 days. Neither trains "
+                "on them. Both meet the admission limit.",
+         "non-risk", "P1", "The data terms of both models meet the catalogue's criteria. Where the backup model runs is R02."),
     ]
     write_csv("review/notes.csv", [{"id": i, "observation": t} for i, t, _, _, _ in notes])
     ref("review_key", {"tags": {i: c for i, _, c, _, _ in notes}, "scenario": {i: s for i, _, _, s, _ in notes},

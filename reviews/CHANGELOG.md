@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+One approved point: how long a provider keeps the inspection photos. No tag, verdict, price or slide changed.
+
+- The Kingdom-hosted vision model keeps no photos, as the list of model candidates says; the 30 days belong to the external backup model. The design in `inspections.json` now gives both periods, and observation R12 of Lab 4.3 names both. Both are within the platform's limit of 30 days, so R12 stays a non-risk.
+
 ## 2027.5.0 (2026-12-20)
 
 The course promises only what it has. No slide id, checkpoint key, outcome, lab result or data file changed.

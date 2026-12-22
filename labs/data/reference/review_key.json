@@ -39,7 +39,7 @@
   "R09": "If the sample rate falls, rubber-stamping becomes invisible: the oversight scenario rests on this number.",
   "R10": "A leak in either client means revoking both: the leak is not contained to one client.",
   "R11": "Privacy against cost and time to service.",
-  "R12": "The data terms meet the catalogue's criteria."
+  "R12": "The data terms of both models meet the catalogue's criteria. Where the backup model runs is R02."
  },
  "priority": [
   "Q1",
