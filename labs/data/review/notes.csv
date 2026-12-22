@@ -10,4 +10,4 @@ R08,No owner is named for the prompt templates.
 R09,A 10% sample review of approved reports is the only check that approvals are real.
 R10,The tablet app and the nightly batch share one gateway key.
 R11,"Hosting a vision model in the ministry data centre would remove the placement question, and add a hardware purchase with a nine-month lead time."
-R12,"The cloud provider keeps photos 30 days and does not train on them, within the admission limit."
+R12,The provider of ksa-vision-x keeps no photos; that of ext-vision-q keeps them 30 days. Neither trains on them. Both meet the admission limit.
