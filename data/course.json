@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-24T03:03:02Z",
-    "version": "2027.6.1",
-    "commit": "2581875"
+    "at": "2026-12-24T07:29:08Z",
+    "version": "2027.6.2",
+    "commit": "49ee2b5"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-402",
     "code": "AE-402",
-    "version": "2027.6.1",
+    "version": "2027.6.2",
     "title": "AI Solution Architecture and Platform Design",
     "tagline": "Turn requirements into tested scenarios, costed options and recorded decisions, then design the shared AI platform many teams build on",
     "description": "Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.",

@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.6.1"
+version: "2027.6.2"
 deck: "day4"
 day: 4
 language: "en"

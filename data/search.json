@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-24T03:03:02Z",
-    "version": "2027.6.1",
-    "commit": "2581875"
+    "at": "2026-12-24T07:29:08Z",
+    "version": "2027.6.2",
+    "commit": "49ee2b5"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1869,7 +1869,7 @@
       "n": 10,
       "session": 0,
       "title": "The follow-up task, and where to go next",
-      "text": "After the course The follow-up task, and where to go next Follow-up task. Within a month, write three decision records for a system from your own work, each with good and bad consequences and a review trigger. Keep the repository. It shows how you decide, with dates. Next in the track: AE-401 Inference Performance and Cost Engineering.",
+      "text": "After the course The follow-up task, and where to go next Follow-up task. Within four weeks, write three decision records for a system from your own work, each with good and bad consequences and a review trigger. Keep the repository. It shows how you decide, with dates. Next in the track: AE-401 Inference Performance and Cost Engineering.",
       "href": "../slides/capstone.html#what-next"
     },
     {

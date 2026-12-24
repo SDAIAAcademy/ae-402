@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.6.1"
+version: "2027.6.2"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -2372,7 +2372,7 @@ Clone your repository into a new folder and run its pipeline. If the checks or t
 
 *After the course*
 
-- **Follow-up task.** Within a month, write three decision records for a system from your own work, each with good and bad consequences and a review trigger.
+- **Follow-up task.** Within four weeks, write three decision records for a system from your own work, each with good and bad consequences and a review trigger.
 - **Keep the repository.** It shows how you decide, with dates.
 - **Next in the track:** AE-401 Inference Performance and Cost Engineering.
 

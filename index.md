@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.6.1"
+version: "2027.6.2"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-402/index.html"
@@ -213,4 +213,4 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 SDAIA Academy · AI Engineering Track · AI Solution Architecture and Platform Design
 
-Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit 2581875
+Course version 2027.6.2 · engine 1.1.2 · built 2026-12-24 · commit 49ee2b5

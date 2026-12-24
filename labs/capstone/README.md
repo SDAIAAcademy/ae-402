@@ -29,4 +29,4 @@ AI-full: you may use any assistant to build the repository. You defend every dec
 
 ## Follow-up task
 
-Within a month, write three decision records for a system from your own work, in the same template.
+Within four weeks, write three decision records for a system from your own work, in the same template.
