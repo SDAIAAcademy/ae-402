@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-402",
   "code": "AE-402",
-  "version": "2027.6.0",
+  "version": "2027.6.1",
   "lang": "en",
   "title": {
     "en": "AI Solution Architecture and Platform Design",
@@ -80,7 +80,7 @@
     "deviation|deviations",
     "residual risk"
   ],
-  "audience": "Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.",
+  "audience": "Practitioners. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.",
   "prerequisites": [
     "AE-305 Operating Machine Learning and Language Model Systems",
     "AE-308 Securing Language Model and Agent Applications",
