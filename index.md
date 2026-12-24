@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.6.0"
+version: "2027.6.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-402/index.html"
@@ -17,7 +17,7 @@ Turn requirements into tested scenarios, costed options and recorded decisions, 
 
 Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.
 
-**Who it is for:** Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
+**Who it is for:** Practitioners. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -213,4 +213,4 @@ An architecture for one ministry service and the platform slice it runs on (scen
 
 SDAIA Academy · AI Engineering Track · AI Solution Architecture and Platform Design
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-22 · commit b02db45
+Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit 2581875

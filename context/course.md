@@ -1,7 +1,7 @@
 ---
 course: "AI Solution Architecture and Platform Design"
 code: "AE-402"
-version: "2027.6.0"
+version: "2027.6.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Turn requirements into tested scenarios, costed options and recorded decisions, 
 
 Participants practise the architect's loop on AI systems and apply it to the shared platform many teams build on. For a fictional ministry of municipal services with nine product teams and data at three classification levels, they turn requirements into measurable scenarios, draw views as code, cost three options including a non-generative one, keep a decision log, design a model catalogue, gateway, tenancy model, golden paths and a topology that survives a failed site inside the placement rule, enforce a reference design with fitness checks, and review a peer's architecture. Serving optimisation is left to AE-401, the running cost of models and its attribution to AE-312, and the reliability engineering of running services to AE-403.
 
-- **Audience:** Specialists. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
+- **Audience:** Practitioners. Engineers who have completed the level 300 core or can show equivalent work: a production AI system they built, operated and can defend.
 - **Prerequisites:** AE-305 Operating Machine Learning and Language Model Systems; AE-308 Securing Language Model and Agent Applications; AE-311 Shaping the Build: Product Sense and Delivery Practice; AE-312 AI Cost Engineering and Model Routing; AE-403 Reliability Engineering for AI Services; Has built and deployed at least one AI service that other people used; Reads a cloud usage export or bill; Can name the four national data classification levels
 - **Case study:** A national ministry of municipal services: The case organisation is a fictional national ministry of municipal services whose nine product teams build on its shared AI platform, with data at three classification levels. Participants architect its building-permits assistant (scenarios, classified flows, views as code, three costed options and a decision log), then design the platform itself: a demand matrix, model admission, a gateway that refuses Restricted data to an external model, tenancy, a topology that survives a failed site, a golden path, fitness checks and a structured review of the inspections team's design. All data is synthetic and generated with a fixed seed.
 
