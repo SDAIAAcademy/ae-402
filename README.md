@@ -86,7 +86,7 @@ An architecture for one ministry service and the platform slice it runs on (scen
 - **AI use:** off for the first sort of statements in Lab 1.1 and the first scenario draft in Lab 1.2; a tutor in
   the other labs that questions assumptions and points to missing views but does not write decisions; allowed in
   the capstone, which is defended before the panel.
-- **Follow-up task:** within a month of the capstone, write three decision records for a system from your own
+- **Follow-up task:** within four weeks of the capstone, write three decision records for a system from your own
   work, each with good and bad consequences and a review trigger.
 
 ## Prerequisites
